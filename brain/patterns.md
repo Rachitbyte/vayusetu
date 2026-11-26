@@ -5,12 +5,13 @@
 ## 1. TypeScript & Validation
 
 - Enable `strict: true`, `noUnusedLocals`, and `noUnusedParameters` in TypeScript.
-- Validate all API inputs and external provider payloads at the Worker boundary. Reject `NaN`, `Infinity`, negative concentrations, invalid coordinates, and malformed timestamps.
+- Validate all API inputs and external provider payloads at the `api/` serverless boundary. Reject `NaN`, `Infinity`, negative concentrations, invalid coordinates, and malformed timestamps.
 - Never overwrite `observedAt` (source timestamp) with `fetchedAt` (retrieval timestamp).
+- Keep shared backend helpers inside `api/_lib/` (underscore-prefixed) so Vercel does not deploy helper modules as public Serverless Functions.
 
 ## 2. Security & Secrets
 
-- Secrets (`GEMINI_API_KEY`, `DATA_GOV_IN_API_KEY`, `OPENAQ_API_KEY`) live only in Cloudflare Worker secrets / local `.dev.vars`.
+- Secrets (`GEMINI_API_KEY`, `DATA_GOV_IN_API_KEY`, `OPENAQ_API_KEY`) live only in Vercel Project Environment Variables / local `.env.local`.
 - Never use `VITE_` prefix for any sensitive value.
 - Never log raw API keys, exact user coordinates, or full upstream error bodies in production responses.
 

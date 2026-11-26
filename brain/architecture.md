@@ -1,6 +1,6 @@
 # VayuSetu — Architecture
 
-> **Last Updated:** 2026-11-25 (Phase 0)
+> **Last Updated:** 2026-11-26 (Phase 1 — Vercel Deployment Architecture)
 
 ## 1. High-Level System Architecture
 
@@ -9,12 +9,11 @@ Phone / Tablet / Desktop Browser
           |
           | HTTPS
           v
-Render Web Service (server/index.ts -> dist/server.mjs)
-  [also compatible with Cloudflare Worker via wrangler.jsonc]
+Vercel Edge / Routing (vercel.json)
    |                         |
-   | serves dist/client      | /api/* -> worker/index.ts handleRequest()
+   | serves Vite dist/ SPA   | /api/* -> Serverless Functions (api/*.ts)
    v                         v
-React + Vite + TS UI    API Router & Validation
+React + Vite + TS UI    api/_lib/router.ts & Validation
                              |
                  +-----------+------------+
                  |           |            |
@@ -26,19 +25,20 @@ React + Vite + TS UI    API Router & Validation
 ## 2. Architectural Boundaries
 
 - **Frontend (`src/`):** Pure presentation, state, localization dictionaries, and client-side `localStorage` preferences/action log. Never holds API keys or calls Gemini/external AQI providers directly.
-- **Worker (`worker/`):** Handles `/api/*` routes, validates all inputs, fetches and normalizes upstream provider data, enforces timeouts/caching/rate limits, runs deterministic scoring and recommendation rules (Phases 3–6), and proxies constrained Gemini explanation requests (Phase 7).
-- **Shared Contracts (`src/types/` or shared types):** Normalized interfaces (`MonitoringStation`, `AirQualitySnapshot`, `PollutantReading`, `HealthResponse`) ensure frontend and backend share identical data shapes.
+- **Serverless API (`api/*.ts` + `api/_lib/`):** Public endpoints reside in `api/*.ts` (e.g., `api/health.ts`) while shared helpers, adapters, schemas, deterministic rules, and Gemini proxy logic reside in `api/_lib/` (ignored as standalone routes by Vercel so Hobby function limits stay clean).
+- **Local Dev Parity (`vite.config.ts`):** `localApiDevPlugin` forwards `/api/*` requests during `npm run dev` to `api/_lib/router.ts` using Vite's `ssrLoadModule`.
+- **Shared Contracts (`src/types/`):** Normalized interfaces (`MonitoringStation`, `AirQualitySnapshot`, `PollutantReading`, `HealthResponse`) ensure frontend and backend share identical data shapes.
 
 ## 3. Planned API Endpoints
 
-- `GET /api/health` — Service health & app metadata (Phase 0)
-- `GET /api/air/nearby?lat=&lon=` — Nearby station discovery & normalized snapshot (Phase 3–4)
-- `GET /api/air/search?q=` — Manual city/area/station search (Phase 4)
-- `GET /api/air/station/:id` — Station details & latest observations (Phase 3–4)
-- `POST /api/recommendations/explain` — Server-side Gemini explanation for validated rules (Phase 7)
-- `GET /api/content/aqi-guide` — Reviewed static AQI guidance (Phase 5/8)
+- `GET /api/health` (`api/health.ts`) — Service health & app metadata (Phase 0/1)
+- `GET /api/air/nearby?lat=&lon=` (`api/air/nearby.ts`) — Nearby station discovery & normalized snapshot (Phases 3–4)
+- `GET /api/air/search?q=` (`api/air/search.ts`) — Manual city/area/station search (Phase 4)
+- `GET /api/air/station/[id]` (`api/air/station/[id].ts`) — Station details & latest observations (Phases 3–4)
+- `POST /api/recommendations/explain` (`api/recommendations/explain.ts`) — Server-side Gemini explanation for validated rules (Phase 7)
+- `GET /api/content/aqi-guide` (`api/content/aqi-guide.ts`) — Reviewed static AQI guidance (Phases 5/8)
 
 ## 4. Storage Strategy (v1)
 
-- **Server:** No user database in v1. Transient response caching only (Cloudflare Cache API / in-isolate deduplication).
+- **Server:** No user database in v1. Transient response caching only (`Cache-Control` / in-memory or edge cache headers where appropriate).
 - **Client (`localStorage`):** Only `language`, `theme`, optional non-precise `preferredArea`, non-sensitive `activityPreferences`, and `LocalActionEvent[]`. No exact GPS coordinates persisted by default.

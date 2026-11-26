@@ -377,8 +377,8 @@ export const enDictionary: TranslationDictionary = {
       "No fabricated fallback data: When stations are far, stale, or unreachable, VayuSetu states that limitation clearly.",
     ],
     healthHeading: "Backend service status",
-    healthLoading: "Checking Worker health endpoint...",
-    healthReady: "Connected to Worker API",
+    healthLoading: "Checking API health endpoint...",
+    healthReady: "Connected to VayuSetu API",
     healthError: "Backend health check unavailable right now.",
   },
   footer: {

@@ -361,8 +361,8 @@ export const hiDictionary: TranslationDictionary = {
       "कोई नकली डेटा नहीं: स्टेशन दूर, पुराना या अनुपलब्ध होने पर वायुसेतु वह सीमा स्पष्ट बताता है।",
     ],
     healthHeading: "बैकएंड सेवा स्थिति",
-    healthLoading: "Worker स्वास्थ्य जाँच जारी है...",
-    healthReady: "Worker API से जुड़ा हुआ",
+    healthLoading: "API स्वास्थ्य जाँच जारी है...",
+    healthReady: "वायुसेतु API से जुड़ा हुआ",
     healthError: "बैकएंड स्वास्थ्य सेवा अभी उपलब्ध नहीं है।",
   },
   footer: {

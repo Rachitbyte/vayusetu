@@ -30,5 +30,11 @@
 
 ## 2026-11-26 — Render Web Service Deployment & Device-First Verification Workflow
 
-- **Decision:** Add a zero-dependency Node.js server adapter (`server/index.ts` + `render.yaml`) that serves `dist/client/` static assets and routes `/api/*` directly to `handleRequest()` in `worker/index.ts`. Shift routine phase checks to `typecheck`, `lint`, `format:check`, and `build`, with the owner testing live Render deployments on real devices after each GitHub push.
-- **Reason:** Render Static Sites cannot run server-side `/api/*` proxies for secret API keys; a Render Web Service preserves the exact security boundary while keeping the `handleRequest` contract portable across both Node (Render) and Cloudflare Workers. Skipping routine automated `test` / local Playwright runs speeds iteration per owner preference.
+- **Decision:** Add a zero-dependency Node.js server adapter (`server/index.ts` + `render.yaml`) that serves `dist/client/` static assets and routes `/api/*` directly to `handleRequest()` in `worker/index.ts`. Shift routine phase checks to `typecheck`, `lint`, `format:check`, and `build`, with the owner testing live deployments on real devices after each GitHub push.
+- **Reason:** Keep server-side `/api/*` proxies for secret API keys while letting the owner test real deployments on devices.
+
+## 2026-11-26 — Switch Deployment Platform to Vercel (Vite SPA + Serverless Functions)
+
+- **Decision:** Migrate from Cloudflare Workers / Render to **Vercel** (`vercel.json` + `api/*.ts` serverless routes + `api/_lib/` shared server modules), removing `@cloudflare/vite-plugin`, `@cloudflare/workers-types`, `wrangler`, `wrangler.jsonc`, and Render-specific adapters.
+- **Alternatives Considered:** Keeping Cloudflare Workers alongside Vercel; keeping Render Web Service.
+- **Reason:** Requested explicitly by the product owner after Cloudflare `npm ci` / deployment friction. Putting shared server logic in `api/_lib/` keeps all API keys server-side via `process.env`, uses pure Web `Request`/`Response` contracts via `vercelAdapter.ts`, avoids extra Vercel function slots, and removes heavy `workerd` dependencies so builds on Vercel are fast and clean. (Note: Vercel Hobby plan non-commercial terms still require review before any commercial public launch.)

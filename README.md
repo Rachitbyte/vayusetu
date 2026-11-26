@@ -7,11 +7,11 @@ VayuSetu turns verified nearby monitoring data into transparent daily guidance�
 ## Architecture
 
 - **Frontend:** React + Vite + TypeScript + Tailwind CSS (responsive single web app for desktop, tablet, and mobile)
-- **Backend API & Runtime:** Web-standard `/api/*` request router (`worker/index.ts`), served on **Render** via the Node.js Web Service adapter (`server/index.ts`) and also compatible with Cloudflare Workers (`wrangler.jsonc`)
+- **Backend API & Hosting (Vercel):** Static Vite SPA (`dist/`) served alongside Node.js Serverless Functions in `api/*.ts` (shared helper modules live in `api/_lib/` so they do not consume extra serverless function slots)
 - **Air-Quality Sources (Phases 2–3):**
   - `data.gov.in` (CPCB Real-time Air Quality Index)
   - OpenAQ API v3
-- **AI Layer (Phase 7):** Server-side Gemini API for constrained, grounded explanations of deterministic recommendations (never a source of AQI numbers or medical advice)
+- **AI Layer (Phase 7):** Server-side Gemini API (`api/recommendations/explain.ts`) for constrained, grounded explanations of deterministic recommendations (never a source of AQI numbers or medical advice)
 - **Local Storage:** Browser `localStorage` only for non-sensitive preferences (language, theme) and local action log
 
 ## Local Development
@@ -21,7 +21,7 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.dev.vars` (or `.env`) when configuring server-side API keys in Phase 2+. Never commit `.dev.vars` or `.env` files.
+For Phase 2+ API integration, copy `.env.example` to `.env.local` and add server-side keys. Never commit `.env` or `.env.local`, and never prefix secrets with `VITE_`.
 
 ## Verification Commands
 
@@ -32,22 +32,28 @@ npm run format:check
 npm run build
 ```
 
-## Deploying on Render (Web Service)
+## Deploying on Vercel
 
-Deploy as a **Web Service** (not a Static Site) so `/api/*` endpoints and server-side API keys remain protected on the server:
+Connect the GitHub repository to Vercel with the following project settings (also captured in [vercel.json](./vercel.json)):
 
-- **Runtime:** Node (`>=20`, `22` recommended via `NODE_VERSION=22`)
-- **Build Command:** `npm ci && npm run build`
-- **Start Command:** `npm start`
-- **Health Check Path:** `/api/health`
-- **Environment Variables:**
-  - `APP_ENV=production`
-  - `GEMINI_MODEL=gemini-2.5-flash`
-  - `GEMINI_API_KEY=` _(set in Phase 7)_
-  - `DATA_GOV_IN_API_KEY=` _(set in Phase 2)_
-  - `OPENAQ_API_KEY=` _(set in Phase 2)_
+- **Framework Preset:** `Vite`
+- **Root Directory:** `./` (repository root)
+- **Install Command:** `npm ci` _(or Vercel default)_
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+- **Node.js Version:** `20.x` or `22.x` (`engines.node >= 20.0.0`)
 
-A matching [render.yaml](./render.yaml) Blueprint is also included in the repository root.
+### Server-Side Environment Variables (Vercel Project Settings)
+
+Configure these in **Vercel Dashboard → Project → Settings → Environment Variables** (never expose them with a `VITE_` prefix):
+
+- `APP_ENV` = `production` _(optional; falls back to `VERCEL_ENV`)_
+- `GEMINI_MODEL` = `gemini-2.5-flash` _(Phase 7)_
+- `GEMINI_API_KEY` = _(Phase 7)_
+- `DATA_GOV_IN_API_KEY` = _(Phase 2)_
+- `OPENAQ_API_KEY` = _(Phase 2)_
+
+> **Note on Vercel Hobby Plan:** Review Vercel's current Hobby vs. Pro terms before opening a public commercial launch, as Hobby plans carry non-commercial restrictions.
 
 ## Project Documentation
 
