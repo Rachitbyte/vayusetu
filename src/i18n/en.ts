@@ -1,0 +1,392 @@
+import type { TranslationDictionary } from "./types";
+
+export const enDictionary: TranslationDictionary = {
+  brand: {
+    name: "VayuSetu",
+    nativeName: "वायुसेतु",
+    tagline: "Urban Air Quality Assistant",
+    shortBadge: "EN / हिं",
+  },
+  a11y: {
+    skipToContent: "Skip to main content",
+    primaryNavLabel: "Primary navigation",
+    mobileNavLabel: "Mobile navigation",
+    languageGroupLabel: "Language selection",
+    themeToggleLabel: "Switch color theme",
+    openAboutDialog: "Open data sources and privacy details",
+    closeDialog: "Close dialog",
+    backToTop: "Back to top",
+  },
+  nav: {
+    today: {
+      label: "Today",
+      shortLabel: "Today",
+      description: "Nearby air quality status and Smart Air Day Planner",
+    },
+    indoor: {
+      label: "Indoor Air",
+      shortLabel: "Indoor",
+      description: "Practical household guidance and filtration basics",
+    },
+    choices: {
+      label: "Better Choices",
+      shortLabel: "Choices",
+      description: "Lower-emission commute options and local action log",
+    },
+    learn: {
+      label: "Learn",
+      shortLabel: "Learn",
+      description: "Indian National AQI guide, pollutants, and FAQs",
+    },
+  },
+  controls: {
+    langEn: "English",
+    langHi: "हिन्दी",
+    themeLight: "Light",
+    themeDark: "Dark",
+    aboutData: "About data",
+    useMyLocation: "Use my location",
+    changeLocation: "Change location",
+    searchLabel: "Search city or area",
+    searchPlaceholder: "e.g., Bengaluru, Indiranagar, Patna",
+    searchButton: "Search",
+    refresh: "Refresh",
+  },
+  locationCard: {
+    eyebrow: "Location & Station Context",
+    title: "Understand the air near you — with verified station context",
+    subtitle:
+      "VayuSetu uses nearby monitoring-station data to turn current conditions into practical daily choices. Station name, distance, source, and update time are always shown.",
+    privacyNote:
+      "No login required. Location permission is only requested after you tap Use my location, and exact coordinates are not saved by default.",
+    pendingTitle: "Live station lookup starts in Phases 2–4",
+    pendingLocationClick:
+      "Location matching is not connected yet. In Phases 2–4, tapping Use my location will request browser coordinates and match the nearest fresh CPCB or OpenAQ monitoring station.",
+    pendingSearchSubmit:
+      "Manual city and area search will connect to verified station adapters in Phases 2–4. No sample station or placeholder AQI is shown.",
+    emptySearchWarning: "Enter a city or area name to search.",
+    currentSelectionLabel: "Selected area",
+    notSelectedYet: "No location selected yet (live feeds connect in Phases 2–4)",
+  },
+  today: {
+    statusCardTitle: "Nearby Air-Quality Snapshot",
+    unavailableBadge: "Live feed pending integration",
+    noReadingsHeading: "Live local data not connected yet",
+    noReadingsBody:
+      "VayuSetu never displays placeholder or fabricated AQI numbers. Once data.gov.in (CPCB) and OpenAQ v3 adapters are verified in Phases 2–4, live station readings will appear here with full provenance.",
+    stationLabel: "Station",
+    distanceLabel: "Distance",
+    sourceLabel: "Source",
+    observedLabel: "Observed at",
+    freshnessLabel: "Freshness",
+    confidenceLabel: "Confidence",
+    notConnectedValue: "Awaiting live provider connection",
+    plannerTitle: "Smart Air Day Planner",
+    plannerSubtitle:
+      "Once live station data is connected, deterministic rules will tailor these daily cards—explained in plain English or Hindi.",
+    plannerNotice:
+      "Activity cards below show the structured planner categories. Strong 'safe now' advice is withheld whenever live readings are unavailable or stale.",
+    plannerCategories: [
+      {
+        id: "outdoor-exercise",
+        title: "Outdoor exercise & morning walks",
+        detail:
+          "Compares validated PM2.5/PM10 and official CPCB AQI band against exertion guidance before suggesting outdoor workouts.",
+        caveat: "Wait for live station freshness before intense outdoor activity.",
+      },
+      {
+        id: "commute-travel",
+        title: "Commute & school travel",
+        detail:
+          "Surfaces practical exposure precautions and lower-emission options without inventing unverified traffic or route air scores.",
+        caveat: "Roadside exposure can differ from background monitoring stations.",
+      },
+      {
+        id: "windows-ventilation",
+        title: "Windows & home ventilation",
+        detail:
+          "Balances outdoor particulate levels with indoor cooking or smoke sources before suggesting opening or closing windows.",
+        caveat: "Outdoor station readings do not measure air inside your home.",
+      },
+      {
+        id: "family-care",
+        title: "Household precautions",
+        detail:
+          "Provides cautious public-health guidance for children and older adults without making medical diagnoses.",
+        caveat: "Follow your doctor's advice if anyone has breathing symptoms.",
+      },
+    ],
+    quickLinksTitle: "Explore practical guidance available now",
+    goToIndoor: "Open Indoor Air Coach",
+    goToChoices: "Explore Better Choices",
+    goToLearn: "Read Indian AQI Guide",
+  },
+  indoor: {
+    title: "Indoor Air Coach",
+    subtitle:
+      "Practical, affordable steps for Indian homes to reduce indoor particle buildup and smoke exposure.",
+    disclaimer:
+      "Important: Outdoor monitoring stations cannot measure the air inside your rooms. Cooking, incense, smoking, and ventilation strongly shape indoor air.",
+    coreActionsTitle: "Practical household actions",
+    actions: [
+      {
+        id: "indoor-smoke",
+        title: "Reduce indoor smoke and combustion",
+        detail:
+          "Use kitchen exhaust fans or open a nearby window while frying or tadka cooking, and avoid tobacco smoke, mosquito coils, or excess incense indoors where possible.",
+        caveat: "Even short cooking spikes can raise indoor PM2.5 temporarily.",
+      },
+      {
+        id: "wet-cleaning",
+        title: "Prefer wet mopping and damp dusting",
+        detail:
+          "Dry sweeping resuspends settled dust into breathing height. Damp mopping and wiping surfaces keeps dust particles out of the air.",
+      },
+      {
+        id: "ventilation-context",
+        title: "Ventilate with timing and context",
+        detail:
+          "Open windows when outdoor air is clearer or while actively venting indoor cooking smoke; keep windows closed during nearby burning or high outdoor pollution episodes.",
+        caveat: "Always weigh indoor smoke sources alongside outdoor station readings.",
+      },
+      {
+        id: "hepa-filtration",
+        title: "Mechanical HEPA filtration basics",
+        detail:
+          "If using an air purifier, choose mechanical true-HEPA filtration sized appropriately for the room's CADR, keep doors reasonably closed, and clean or replace pre-filters on schedule.",
+        caveat: "No purifier guarantees complete protection; sizing and maintenance matter.",
+      },
+    ],
+    mythsTitle: "What to avoid",
+    myths: [
+      {
+        id: "avoid-ozone",
+        title: "Avoid ozone-generating air cleaners",
+        detail:
+          "Devices advertised as 'ozone purifiers' or unverified ionizers can emit lung-irritating ozone indoors.",
+      },
+      {
+        id: "houseplants-limit",
+        title: "Do not rely on houseplants to clean room air",
+        detail:
+          "Indoor plants brighten a home, but studies show they do not meaningfully remove particulate pollution in normal occupied rooms.",
+      },
+    ],
+  },
+  choices: {
+    title: "Better Choices",
+    subtitle:
+      "Lower-emission daily habits for communities, paired with honest context on personal exposure.",
+    distinctionTitle: "Lower emissions vs. lower personal exposure",
+    distinctionBody:
+      "Choosing public transport, carpooling, or combining errands reduces tailpipe emissions for your city—even though standing at a busy roadside bus stop may still have higher short-term exhaust exposure than being inside a closed cabin. VayuSetu never labels a route 'cleaner' without verified route-level data.",
+    optionsTitle: "Practical everyday choices",
+    options: [
+      {
+        id: "public-transit",
+        title: "Use metro, bus, or carpooling when practical",
+        detail:
+          "Fewer single-occupant vehicles reduce urban PM2.5 and NO2 emissions across shared corridors.",
+        caveat: "Consider a well-fitting N95/N99 mask on high-pollution roadside commutes.",
+      },
+      {
+        id: "stop-idling",
+        title: "Switch off engines at long signals and pickups",
+        detail:
+          "Turning off vehicle engines during stops longer than 30 seconds avoids unnecessary fuel burn and localized exhaust near schools and markets.",
+      },
+      {
+        id: "combine-errands",
+        title: "Combine short errands into one trip",
+        detail:
+          "Cold-start vehicle trips produce disproportionately higher emissions per kilometre. Batching errands saves fuel and reduces neighbourhood exhaust.",
+      },
+      {
+        id: "no-burning",
+        title: "Avoid burning garden waste or trash",
+        detail:
+          "Open burning of dry leaves, plastics, or waste creates intense local smoke spikes that affect nearby homes immediately.",
+      },
+    ],
+    actionLogTitle: "Local Action Log",
+    actionLogEmpty:
+      "Interactive completion tracking and local summary counts will activate in Phase 8 alongside deterministic recommendations. All entries stay on this device.",
+    actionLogPrivacy: "Saved locally in your browser only — no account or cloud tracking.",
+  },
+  learn: {
+    title: "Learn & Indian AQI Guide",
+    subtitle:
+      "Reference guide to the CPCB National Air Quality Index, major pollutants, and monitoring limitations.",
+    bandsTitle: "Indian National AQI Categories (CPCB)",
+    bandsNote:
+      "VayuSetu only applies these bands to official or validated CPCB Indian AQI values—never to raw µg/m³ concentrations or US EPA AQI.",
+    rangeCol: "AQI Range",
+    categoryCol: "Category",
+    contextCol: "General public-health context",
+    bands: [
+      {
+        id: "good",
+        range: "0–50",
+        label: "Good",
+        summary: "Minimal impact for most people.",
+        swatchHex: "#15803d",
+        badgeClass:
+          "bg-[#dcfce7] text-[#14532d] border-[#86efac] dark:bg-[#143522] dark:text-[#bbf7d0] dark:border-[#166534]",
+      },
+      {
+        id: "satisfactory",
+        range: "51–100",
+        label: "Satisfactory",
+        summary: "May cause minor breathing discomfort to sensitive people.",
+        swatchHex: "#65a30d",
+        badgeClass:
+          "bg-[#ecfccb] text-[#365314] border-[#bef264] dark:bg-[#243310] dark:text-[#d9f99d] dark:border-[#4d7c0f]",
+      },
+      {
+        id: "moderate",
+        range: "101–200",
+        label: "Moderate",
+        summary:
+          "May cause breathing discomfort to people with lung or heart conditions, children, and older adults.",
+        swatchHex: "#ca8a04",
+        badgeClass:
+          "bg-[#fef9c3] text-[#713f12] border-[#fde047] dark:bg-[#382b0c] dark:text-[#fef08a] dark:border-[#a16207]",
+      },
+      {
+        id: "poor",
+        range: "201–300",
+        label: "Poor",
+        summary:
+          "May cause breathing discomfort to people on prolonged exposure, and discomfort to people with heart disease.",
+        swatchHex: "#ea580c",
+        badgeClass:
+          "bg-[#ffedd5] text-[#7c2d12] border-[#fdba74] dark:bg-[#3b1f0d] dark:text-[#fed7aa] dark:border-[#c2410c]",
+      },
+      {
+        id: "very_poor",
+        range: "301–400",
+        label: "Very Poor",
+        summary:
+          "May cause respiratory illness on prolonged exposure; effects may be more pronounced in people with lung and heart conditions.",
+        swatchHex: "#dc2626",
+        badgeClass:
+          "bg-[#fee2e2] text-[#7f1d1d] border-[#fca5a5] dark:bg-[#3b1414] dark:text-[#fecaca] dark:border-[#b91c1c]",
+      },
+      {
+        id: "severe",
+        range: "401–500",
+        label: "Severe",
+        summary:
+          "May affect healthy people and seriously impact those with existing respiratory or cardiovascular conditions.",
+        swatchHex: "#991b1b",
+        badgeClass:
+          "bg-[#fecaca] text-[#450a0a] border-[#f87171] dark:bg-[#450d0d] dark:text-[#fecaca] dark:border-[#991b1b]",
+      },
+    ],
+    pollutantsTitle: "Common monitored pollutants",
+    pollutants: [
+      {
+        code: "PM2.5",
+        name: "Fine Particulate Matter",
+        unit: "µg/m³",
+        description:
+          "Tiny airborne particles (≤ 2.5 µm) from vehicles, biomass burning, power generation, and dust that penetrate deep into lungs.",
+      },
+      {
+        code: "PM10",
+        name: "Coarse Particulate Matter",
+        unit: "µg/m³",
+        description:
+          "Larger inhalable particles (≤ 10 µm) often elevated by road dust, construction activity, and dry weather.",
+      },
+      {
+        code: "NO2",
+        name: "Nitrogen Dioxide",
+        unit: "µg/m³",
+        description:
+          "Traffic and combustion gas concentrated near busy roads and industrial corridors.",
+      },
+      {
+        code: "SO2",
+        name: "Sulfur Dioxide",
+        unit: "µg/m³",
+        description:
+          "Emitted primarily from coal/oil combustion and industrial processes; can irritate airways.",
+      },
+      {
+        code: "CO",
+        name: "Carbon Monoxide",
+        unit: "mg/m³",
+        description:
+          "Colorless gas from incomplete combustion in vehicles, generators, and unvented indoor fuels.",
+      },
+      {
+        code: "O3",
+        name: "Ground-Level Ozone",
+        unit: "µg/m³",
+        description:
+          "Secondary pollutant formed when sunlight reacts with vehicle and industrial emissions, often peaking in the afternoon.",
+      },
+      {
+        code: "NH3",
+        name: "Ammonia",
+        unit: "µg/m³",
+        description:
+          "Gas linked to agricultural emissions, waste, and some industrial sources; contributes to secondary fine particles.",
+      },
+    ],
+    limitationsTitle: "What monitoring stations can and cannot tell you",
+    limitations: [
+      "A monitoring station 5–15 km away reflects wider neighbourhood conditions, not the exact micro-air at a busy junction or inside your home.",
+      "Public feeds can lag by 1–6 hours or suffer temporary sensor dropouts; VayuSetu always displays observation time and freshness status.",
+      "Raw pollutant measurements (µg/m³) are never relabeled as CPCB AQI unless official AQI or validated CPCB calculation criteria are met.",
+    ],
+    faqTitle: "Frequently asked questions",
+    faqs: [
+      {
+        id: "faq-why-no-number",
+        question: "Why is no AQI number shown right now?",
+        answer:
+          "VayuSetu is currently in Phase 1 (Design System & Responsive Shell). Rather than showing fake or sample numbers, we keep readings honestly unavailable until live CPCB and OpenAQ adapters are verified in Phases 2–4.",
+      },
+      {
+        id: "faq-privacy",
+        question: "Does VayuSetu store my location or health information?",
+        answer:
+          "No. There is no login, no medical profile, and exact GPS coordinates are not stored by default. Only non-sensitive preferences like language and theme stay in your browser's localStorage.",
+      },
+      {
+        id: "faq-gemini",
+        question: "How will AI (Gemini) be used?",
+        answer:
+          "In Phase 7, Gemini will only be used server-side to explain already-verified readings and deterministic rule recommendations in simple English or Hindi. It will never invent AQI values or offer medical diagnoses.",
+      },
+    ],
+    medicalDisclaimerTitle: "Health & medical limitation",
+    medicalDisclaimer:
+      "VayuSetu provides general public-health information based on CPCB and NCDC guidance. It does not diagnose, treat, or predict medical conditions. Anyone experiencing breathing difficulty, chest pain, or worsening symptoms should consult a qualified clinician and follow official local health advisories.",
+  },
+  aboutModal: {
+    title: "About VayuSetu Data & Privacy",
+    intro:
+      "VayuSetu is designed around verifiable environmental transparency rather than opaque scores.",
+    points: [
+      "Planned primary data: Government of India Open Government Data (data.gov.in) CPCB real-time station resource.",
+      "Planned secondary coverage: OpenAQ API v3 with explicit attribution and separate provenance.",
+      "Privacy by default: No login required, no medical records collected, and no persistent storage of exact GPS coordinates.",
+      "No fabricated fallback data: When stations are far, stale, or unreachable, VayuSetu states that limitation clearly.",
+    ],
+    healthHeading: "Backend service status",
+    healthLoading: "Checking Worker health endpoint...",
+    healthReady: "Connected to Worker API",
+    healthError: "Backend health check unavailable right now.",
+  },
+  footer: {
+    promise: "VayuSetu (वायुसेतु) — Bilingual, privacy-first, zero fabricated AQI data",
+    phaseLabel: "Phase 1: Design System & Responsive Shell",
+    serviceLabel: "API Health",
+    serviceChecking: "Checking...",
+    serviceOk: "Online",
+    serviceDown: "Unavailable",
+  },
+};

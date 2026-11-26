@@ -1,0 +1,29 @@
+# VayuSetu — Engineering & UI Patterns
+
+> **Last Updated:** 2026-11-25 (Phase 0)
+
+## 1. TypeScript & Validation
+
+- Enable `strict: true`, `noUnusedLocals`, and `noUnusedParameters` in TypeScript.
+- Validate all API inputs and external provider payloads at the Worker boundary. Reject `NaN`, `Infinity`, negative concentrations, invalid coordinates, and malformed timestamps.
+- Never overwrite `observedAt` (source timestamp) with `fetchedAt` (retrieval timestamp).
+
+## 2. Security & Secrets
+
+- Secrets (`GEMINI_API_KEY`, `DATA_GOV_IN_API_KEY`, `OPENAQ_API_KEY`) live only in Cloudflare Worker secrets / local `.dev.vars`.
+- Never use `VITE_` prefix for any sensitive value.
+- Never log raw API keys, exact user coordinates, or full upstream error bodies in production responses.
+
+## 3. UI, Accessibility & Responsiveness
+
+- **No fake placeholders:** Loading states use structural skeletons or explicit loading text—never placeholder AQI numbers (e.g., no `AQI 120` mock).
+- **Semantic HTML:** Use `<header>`, `<nav>`, `<main>`, `<footer>`, proper heading hierarchy, and a skip-to-content link.
+- **Responsive design:** Mobile-first layout supporting `320px` through `1920px` with zero horizontal overflow and ≥ `44 × 44px` touch targets on interactive controls.
+- **Color + Text + Icon:** Never communicate AQI category or warning state by color alone.
+- **Bilingual safety:** Keep all critical UI text, warnings, and labels in reviewed dictionaries (`en` / `hi`), with reliable Devanagari font fallback.
+
+## 4. Testing Conventions
+
+- Unit tests live under `tests/unit/` (and/or colocated only when appropriate; prefer `tests/` structure per `master.md`).
+- Every deterministic calculation (Haversine, freshness, scoring, AQI breakpoints, rule engine) must have boundary tests.
+- Never claim tests pass unless run after the latest edit.

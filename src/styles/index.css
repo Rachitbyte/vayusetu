@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --vs-bg: #f6f8f5;
+  --vs-surface: #ffffff;
+  --vs-surface-subtle: #eff4f0;
+  --vs-border: #d3dfd8;
+  --vs-border-strong: #b6c8be;
+  --vs-text: #14201c;
+  --vs-text-secondary: #394d44;
+  --vs-text-muted: #50655b;
+  --vs-primary: #134e4a;
+  --vs-primary-hover: #0f3f3c;
+  --vs-primary-soft: #e6f4f1;
+  --vs-primary-soft-border: #b7ddd4;
+  --vs-on-primary: #ffffff;
+  --vs-focus: #0f766e;
+
+  --vs-amber-bg: #fef3c7;
+  --vs-amber-border: #f59e0b;
+  --vs-amber-text: #92400e;
+
+  --vs-red-bg: #fee2e2;
+  --vs-red-border: #ef4444;
+  --vs-red-text: #991b1b;
+
+  --vs-neutral-bg: #eef2ef;
+  --vs-neutral-border: #cbd5cf;
+  --vs-neutral-text: #3d4f47;
+}
+
+.dark {
+  --vs-bg: #0e1614;
+  --vs-surface: #15211e;
+  --vs-surface-subtle: #1b2b27;
+  --vs-border: #283d37;
+  --vs-border-strong: #38544c;
+  --vs-text: #edf4f0;
+  --vs-text-secondary: #bfd1c8;
+  --vs-text-muted: #98afa4;
+  --vs-primary: #2dd4bf;
+  --vs-primary-hover: #5eead4;
+  --vs-primary-soft: #133530;
+  --vs-primary-soft-border: #235950;
+  --vs-on-primary: #072320;
+  --vs-focus: #5eead4;
+
+  --vs-amber-bg: #3b2a0c;
+  --vs-amber-border: #d97706;
+  --vs-amber-text: #fde68a;
+
+  --vs-red-bg: #3b1414;
+  --vs-red-border: #dc2626;
+  --vs-red-text: #fecaca;
+
+  --vs-neutral-bg: #1e2c28;
+  --vs-neutral-border: #334842;
+  --vs-neutral-text: #c2d3cb;
+}
+
+@layer base {
+  html {
+    font-family:
+      "Inter",
+      "Noto Sans Devanagari",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--vs-bg);
+    color: var(--vs-text);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vs-focus);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  nav,
+  footer,
+  [data-no-print="true"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
