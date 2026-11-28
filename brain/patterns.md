@@ -8,6 +8,7 @@
 - Validate all API inputs and external provider payloads at the `api/` serverless boundary. Reject `NaN`, `Infinity`, negative concentrations, invalid coordinates, and malformed timestamps.
 - Never overwrite `observedAt` (source timestamp) with `fetchedAt` (retrieval timestamp).
 - Keep shared backend helpers inside `api/_lib/` (underscore-prefixed) so Vercel does not deploy helper modules as public Serverless Functions.
+- `tsconfig.api.json` uses `"module": "NodeNext"` and `"moduleResolution": "NodeNext"` to match `"type": "module"` in `package.json`. Always use explicit `.js` extensions on relative imports inside `api/` (e.g., `./_lib/router.js`).
 
 ## 2. Security & Secrets
 

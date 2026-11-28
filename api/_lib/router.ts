@@ -1,5 +1,5 @@
-import type { HealthResponse } from "../../src/types/air";
-import type { ServerEnv } from "./env";
+import type { HealthResponse } from "../../src/types/air.js";
+import type { ServerEnv } from "./env.js";
 
 const APP_VERSION = "0.1.0";
 
