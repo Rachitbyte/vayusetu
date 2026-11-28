@@ -1,0 +1,1308 @@
+{
+  "capturedAt": "2026-11-28T19:05:21.906Z",
+  "cities": {
+    "Delhi": {
+      "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+      "title": "Real time Air Quality Index from various locations",
+      "desc": "Real time Air Quality Index from various locations",
+      "org_type": "Central",
+      "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+      ],
+      "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+      ],
+      "source": "data.gov.in",
+      "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+      "visualizable": "1",
+      "active": "1",
+      "created": 1470249000,
+      "updated": 1795892553,
+      "created_date": "2016-04-08T00:00:00Z",
+      "updated_date": "2026-11-28T19:02:33Z",
+      "external_ws": 0,
+      "external_ws_url": "",
+      "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+      },
+      "field": [
+        {
+          "name": "country",
+          "id": "country",
+          "type": "keyword"
+        },
+        {
+          "name": "state",
+          "id": "state",
+          "type": "keyword"
+        },
+        {
+          "name": "city",
+          "id": "city",
+          "type": "keyword"
+        },
+        {
+          "name": "station",
+          "id": "station",
+          "type": "keyword"
+        },
+        {
+          "name": "last_update",
+          "id": "last_update",
+          "type": "keyword"
+        },
+        {
+          "name": "latitude",
+          "id": "latitude",
+          "type": "keyword"
+        },
+        {
+          "name": "longitude",
+          "id": "longitude",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_id",
+          "id": "pollutant_id",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_min",
+          "id": "min_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_max",
+          "id": "max_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_avg",
+          "id": "avg_value",
+          "type": "keyword"
+        }
+      ],
+      "message": "Resource lists",
+      "version": "2.2.0",
+      "status": "ok",
+      "total": 406,
+      "count": 100,
+      "limit": "100",
+      "offset": "0",
+      "records": [
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "Alipur, Delhi - DPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.815329",
+          "longitude": "77.15301",
+          "pollutant_id": "SO2",
+          "min_value": "6",
+          "max_value": "16",
+          "avg_value": "9"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "Mundka, Delhi - DPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.684678",
+          "longitude": "77.076574",
+          "pollutant_id": "PM10",
+          "min_value": "135",
+          "max_value": "460",
+          "avg_value": "277"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "Mundka, Delhi - DPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.684678",
+          "longitude": "77.076574",
+          "pollutant_id": "NH3",
+          "min_value": "5",
+          "max_value": "8",
+          "avg_value": "6"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "Uttam Nagar, Delhi-DPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.6375265",
+          "longitude": "77.0571176",
+          "pollutant_id": "PM10",
+          "min_value": "141",
+          "max_value": "263",
+          "avg_value": "187"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "Uttam Nagar, Delhi-DPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.6375265",
+          "longitude": "77.0571176",
+          "pollutant_id": "NO2",
+          "min_value": "40",
+          "max_value": "140",
+          "avg_value": "73"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "North Campus, DU, Delhi - IITM",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.689924",
+          "longitude": "77.214261",
+          "pollutant_id": "PM10",
+          "min_value": "184",
+          "max_value": "470",
+          "avg_value": "334"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "CRRI Mathura Road, Delhi - IITM",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.5512005",
+          "longitude": "77.2735737",
+          "pollutant_id": "NO2",
+          "min_value": "2",
+          "max_value": "136",
+          "avg_value": "34"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "CRRI Mathura Road, Delhi - IITM",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.5512005",
+          "longitude": "77.2735737",
+          "pollutant_id": "OZONE",
+          "min_value": "7",
+          "max_value": "45",
+          "avg_value": "15"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "Punjabi Bagh, Delhi - DPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.674045",
+          "longitude": "77.131023",
+          "pollutant_id": "OZONE",
+          "min_value": "3",
+          "max_value": "24",
+          "avg_value": "8"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "Dwarka-Sector 8, Delhi - DPCC ",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.5710274",
+          "longitude": "77.0719006",
+          "pollutant_id": "CO",
+          "min_value": "133",
+          "max_value": "185",
+          "avg_value": "165"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "Ashok Vihar, Delhi - DPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.695381",
+          "longitude": "77.181665",
+          "pollutant_id": "SO2",
+          "min_value": "21",
+          "max_value": "43",
+          "avg_value": "32"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "NSUT Jaffarpur, Delhi - DPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.594004",
+          "longitude": "76.909423",
+          "pollutant_id": "NO2",
+          "min_value": "31",
+          "max_value": "113",
+          "avg_value": "82"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "NSUT Jaffarpur, Delhi - DPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.594004",
+          "longitude": "76.909423",
+          "pollutant_id": "OZONE",
+          "min_value": "26",
+          "max_value": "86",
+          "avg_value": "54"
+        },
+        {
+          "country": "India",
+          "state": "Delhi",
+          "city": "Delhi",
+          "station": "Najafgarh, Delhi - DPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "28.570173",
+          "longitude": "76.933762",
+          "pollutant_id": "NH3",
+          "min_value": "5",
+          "max_value": "9",
+          "avg_value": "7"
+        }
+      ]
+    },
+    "Bengaluru": {
+      "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+      "title": "Real time Air Quality Index from various locations",
+      "desc": "Real time Air Quality Index from various locations",
+      "org_type": "Central",
+      "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+      ],
+      "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+      ],
+      "source": "data.gov.in",
+      "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+      "visualizable": "1",
+      "active": "1",
+      "created": 1470249000,
+      "updated": 1795892553,
+      "created_date": "2016-04-08T00:00:00Z",
+      "updated_date": "2026-11-28T19:02:33Z",
+      "external_ws": 0,
+      "external_ws_url": "",
+      "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+      },
+      "field": [
+        {
+          "name": "country",
+          "id": "country",
+          "type": "keyword"
+        },
+        {
+          "name": "state",
+          "id": "state",
+          "type": "keyword"
+        },
+        {
+          "name": "city",
+          "id": "city",
+          "type": "keyword"
+        },
+        {
+          "name": "station",
+          "id": "station",
+          "type": "keyword"
+        },
+        {
+          "name": "last_update",
+          "id": "last_update",
+          "type": "keyword"
+        },
+        {
+          "name": "latitude",
+          "id": "latitude",
+          "type": "keyword"
+        },
+        {
+          "name": "longitude",
+          "id": "longitude",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_id",
+          "id": "pollutant_id",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_min",
+          "id": "min_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_max",
+          "id": "max_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_avg",
+          "id": "avg_value",
+          "type": "keyword"
+        }
+      ],
+      "message": "Resource lists",
+      "version": "2.2.0",
+      "status": "ok",
+      "total": 56,
+      "count": 56,
+      "limit": "100",
+      "offset": "0",
+      "records": [
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "BTM Layout, Bengaluru - CPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "12.9135218",
+          "longitude": "77.5950804",
+          "pollutant_id": "PM10",
+          "min_value": "89",
+          "max_value": "158",
+          "avg_value": "113"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "BTM Layout, Bengaluru - CPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "12.9135218",
+          "longitude": "77.5950804",
+          "pollutant_id": "CO",
+          "min_value": "NA",
+          "max_value": "NA",
+          "avg_value": "NA"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "Hebbal, Bengaluru - KSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "13.029152",
+          "longitude": "77.585901",
+          "pollutant_id": "PM10",
+          "min_value": "26",
+          "max_value": "116",
+          "avg_value": "72"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "Hebbal, Bengaluru - KSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "13.029152",
+          "longitude": "77.585901",
+          "pollutant_id": "OZONE",
+          "min_value": "37",
+          "max_value": "73",
+          "avg_value": "54"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "Peenya, Bengaluru - CPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "13.0270199",
+          "longitude": "77.494094",
+          "pollutant_id": "PM10",
+          "min_value": "59",
+          "max_value": "109",
+          "avg_value": "84"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "Peenya, Bengaluru - CPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "13.0270199",
+          "longitude": "77.494094",
+          "pollutant_id": "NO2",
+          "min_value": "26",
+          "max_value": "30",
+          "avg_value": "29"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "Peenya, Bengaluru - CPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "13.0270199",
+          "longitude": "77.494094",
+          "pollutant_id": "CO",
+          "min_value": "32",
+          "max_value": "43",
+          "avg_value": "37"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "Silk Board, Bengaluru - KSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "12.917348",
+          "longitude": "77.622813",
+          "pollutant_id": "CO",
+          "min_value": "30",
+          "max_value": "47",
+          "avg_value": "36"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "BTM Layout, Bengaluru - CPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "12.9135218",
+          "longitude": "77.5950804",
+          "pollutant_id": "PM2.5",
+          "min_value": "53",
+          "max_value": "70",
+          "avg_value": "58"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "BTM Layout, Bengaluru - CPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "12.9135218",
+          "longitude": "77.5950804",
+          "pollutant_id": "NO2",
+          "min_value": "19",
+          "max_value": "20",
+          "avg_value": "19"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "BTM Layout, Bengaluru - CPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "12.9135218",
+          "longitude": "77.5950804",
+          "pollutant_id": "NH3",
+          "min_value": "2",
+          "max_value": "2",
+          "avg_value": "2"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "Jayanagar 5th Block, Bengaluru - KSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "12.920984",
+          "longitude": "77.584908",
+          "pollutant_id": "SO2",
+          "min_value": "13",
+          "max_value": "26",
+          "avg_value": "16"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "Hebbal, Bengaluru - KSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "13.029152",
+          "longitude": "77.585901",
+          "pollutant_id": "NO2",
+          "min_value": "14",
+          "max_value": "51",
+          "avg_value": "31"
+        },
+        {
+          "country": "India",
+          "state": "Karnataka",
+          "city": "Bengaluru",
+          "station": "Hebbal, Bengaluru - KSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "13.029152",
+          "longitude": "77.585901",
+          "pollutant_id": "SO2",
+          "min_value": "27",
+          "max_value": "39",
+          "avg_value": "34"
+        }
+      ]
+    },
+    "Patna": {
+      "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+      "title": "Real time Air Quality Index from various locations",
+      "desc": "Real time Air Quality Index from various locations",
+      "org_type": "Central",
+      "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+      ],
+      "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+      ],
+      "source": "data.gov.in",
+      "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+      "visualizable": "1",
+      "active": "1",
+      "created": 1470249000,
+      "updated": 1795892553,
+      "created_date": "2016-04-08T00:00:00Z",
+      "updated_date": "2026-11-28T19:02:33Z",
+      "external_ws": 0,
+      "external_ws_url": "",
+      "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+      },
+      "field": [
+        {
+          "name": "country",
+          "id": "country",
+          "type": "keyword"
+        },
+        {
+          "name": "state",
+          "id": "state",
+          "type": "keyword"
+        },
+        {
+          "name": "city",
+          "id": "city",
+          "type": "keyword"
+        },
+        {
+          "name": "station",
+          "id": "station",
+          "type": "keyword"
+        },
+        {
+          "name": "last_update",
+          "id": "last_update",
+          "type": "keyword"
+        },
+        {
+          "name": "latitude",
+          "id": "latitude",
+          "type": "keyword"
+        },
+        {
+          "name": "longitude",
+          "id": "longitude",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_id",
+          "id": "pollutant_id",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_min",
+          "id": "min_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_max",
+          "id": "max_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_avg",
+          "id": "avg_value",
+          "type": "keyword"
+        }
+      ],
+      "message": "Resource lists",
+      "version": "2.2.0",
+      "status": "ok",
+      "total": 42,
+      "count": 42,
+      "limit": "100",
+      "offset": "0",
+      "records": [
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "Muradpur, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.619651",
+          "longitude": "85.147382",
+          "pollutant_id": "NH3",
+          "min_value": "3",
+          "max_value": "4",
+          "avg_value": "4"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "Rajbansi Nagar, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.599486",
+          "longitude": "85.113666",
+          "pollutant_id": "NO2",
+          "min_value": "40",
+          "max_value": "60",
+          "avg_value": "50"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "Govt. High School Shikarpur, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.592539",
+          "longitude": "85.227158",
+          "pollutant_id": "PM10",
+          "min_value": "29",
+          "max_value": "158",
+          "avg_value": "75"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "Govt. High School Shikarpur, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.592539",
+          "longitude": "85.227158",
+          "pollutant_id": "SO2",
+          "min_value": "10",
+          "max_value": "10",
+          "avg_value": "10"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "Muradpur, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.619651",
+          "longitude": "85.147382",
+          "pollutant_id": "PM10",
+          "min_value": "121",
+          "max_value": "273",
+          "avg_value": "174"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "Muradpur, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.619651",
+          "longitude": "85.147382",
+          "pollutant_id": "SO2",
+          "min_value": "11",
+          "max_value": "13",
+          "avg_value": "12"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "DRM Office Danapur, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.586562",
+          "longitude": "85.043586",
+          "pollutant_id": "NO2",
+          "min_value": "11",
+          "max_value": "31",
+          "avg_value": "19"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "DRM Office Danapur, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.586562",
+          "longitude": "85.043586",
+          "pollutant_id": "NH3",
+          "min_value": "2",
+          "max_value": "4",
+          "avg_value": "3"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "Samanpura, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.596727",
+          "longitude": "85.085624",
+          "pollutant_id": "CO",
+          "min_value": "53",
+          "max_value": "58",
+          "avg_value": "55"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "Samanpura, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.596727",
+          "longitude": "85.085624",
+          "pollutant_id": "OZONE",
+          "min_value": "41",
+          "max_value": "53",
+          "avg_value": "43"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "Samanpura, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.596727",
+          "longitude": "85.085624",
+          "pollutant_id": "NH3",
+          "min_value": "8",
+          "max_value": "9",
+          "avg_value": "8"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "IGSC Planetarium Complex, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.610369",
+          "longitude": "85.132568",
+          "pollutant_id": "PM2.5",
+          "min_value": "NA",
+          "max_value": "NA",
+          "avg_value": "NA"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "IGSC Planetarium Complex, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.610369",
+          "longitude": "85.132568",
+          "pollutant_id": "SO2",
+          "min_value": "NA",
+          "max_value": "NA",
+          "avg_value": "NA"
+        },
+        {
+          "country": "India",
+          "state": "Bihar",
+          "city": "Patna",
+          "station": "Muradpur, Patna - BSPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "25.619651",
+          "longitude": "85.147382",
+          "pollutant_id": "CO",
+          "min_value": "26",
+          "max_value": "119",
+          "avg_value": "82"
+        }
+      ]
+    },
+    "Agartala": {
+      "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+      "title": "Real time Air Quality Index from various locations",
+      "desc": "Real time Air Quality Index from various locations",
+      "org_type": "Central",
+      "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+      ],
+      "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+      ],
+      "source": "data.gov.in",
+      "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+      "visualizable": "1",
+      "active": "1",
+      "created": 1470249000,
+      "updated": 1795892553,
+      "created_date": "2016-04-08T00:00:00Z",
+      "updated_date": "2026-11-28T19:02:33Z",
+      "external_ws": 0,
+      "external_ws_url": "",
+      "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+      },
+      "field": [
+        {
+          "name": "country",
+          "id": "country",
+          "type": "keyword"
+        },
+        {
+          "name": "state",
+          "id": "state",
+          "type": "keyword"
+        },
+        {
+          "name": "city",
+          "id": "city",
+          "type": "keyword"
+        },
+        {
+          "name": "station",
+          "id": "station",
+          "type": "keyword"
+        },
+        {
+          "name": "last_update",
+          "id": "last_update",
+          "type": "keyword"
+        },
+        {
+          "name": "latitude",
+          "id": "latitude",
+          "type": "keyword"
+        },
+        {
+          "name": "longitude",
+          "id": "longitude",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_id",
+          "id": "pollutant_id",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_min",
+          "id": "min_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_max",
+          "id": "max_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_avg",
+          "id": "avg_value",
+          "type": "keyword"
+        }
+      ],
+      "message": "Resource lists",
+      "version": "2.2.0",
+      "status": "ok",
+      "total": 7,
+      "count": 7,
+      "limit": "100",
+      "offset": "0",
+      "records": [
+        {
+          "country": "India",
+          "state": "Tripura",
+          "city": "Agartala",
+          "station": "Bardowali, Agartala - Tripura SPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "23.8175497",
+          "longitude": "91.2726974",
+          "pollutant_id": "CO",
+          "min_value": "44",
+          "max_value": "62",
+          "avg_value": "55"
+        },
+        {
+          "country": "India",
+          "state": "Tripura",
+          "city": "Agartala",
+          "station": "Bardowali, Agartala - Tripura SPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "23.8175497",
+          "longitude": "91.2726974",
+          "pollutant_id": "PM10",
+          "min_value": "39",
+          "max_value": "137",
+          "avg_value": "80"
+        },
+        {
+          "country": "India",
+          "state": "Tripura",
+          "city": "Agartala",
+          "station": "Bardowali, Agartala - Tripura SPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "23.8175497",
+          "longitude": "91.2726974",
+          "pollutant_id": "NH3",
+          "min_value": "NA",
+          "max_value": "NA",
+          "avg_value": "NA"
+        },
+        {
+          "country": "India",
+          "state": "Tripura",
+          "city": "Agartala",
+          "station": "Bardowali, Agartala - Tripura SPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "23.8175497",
+          "longitude": "91.2726974",
+          "pollutant_id": "OZONE",
+          "min_value": "1",
+          "max_value": "2",
+          "avg_value": "1"
+        },
+        {
+          "country": "India",
+          "state": "Tripura",
+          "city": "Agartala",
+          "station": "Bardowali, Agartala - Tripura SPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "23.8175497",
+          "longitude": "91.2726974",
+          "pollutant_id": "PM2.5",
+          "min_value": "17",
+          "max_value": "63",
+          "avg_value": "38"
+        },
+        {
+          "country": "India",
+          "state": "Tripura",
+          "city": "Agartala",
+          "station": "Bardowali, Agartala - Tripura SPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "23.8175497",
+          "longitude": "91.2726974",
+          "pollutant_id": "NO2",
+          "min_value": "12",
+          "max_value": "12",
+          "avg_value": "12"
+        },
+        {
+          "country": "India",
+          "state": "Tripura",
+          "city": "Agartala",
+          "station": "Bardowali, Agartala - Tripura SPCB",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "23.8175497",
+          "longitude": "91.2726974",
+          "pollutant_id": "SO2",
+          "min_value": "23",
+          "max_value": "25",
+          "avg_value": "24"
+        }
+      ]
+    },
+    "Leh": {
+      "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+      "title": "Real time Air Quality Index from various locations",
+      "desc": "Real time Air Quality Index from various locations",
+      "org_type": "Central",
+      "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+      ],
+      "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+      ],
+      "source": "data.gov.in",
+      "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+      "visualizable": "1",
+      "active": "1",
+      "created": 1470249000,
+      "updated": 1795892553,
+      "created_date": "2016-04-08T00:00:00Z",
+      "updated_date": "2026-11-28T19:02:33Z",
+      "external_ws": 0,
+      "external_ws_url": "",
+      "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+      },
+      "field": [
+        {
+          "name": "country",
+          "id": "country",
+          "type": "keyword"
+        },
+        {
+          "name": "state",
+          "id": "state",
+          "type": "keyword"
+        },
+        {
+          "name": "city",
+          "id": "city",
+          "type": "keyword"
+        },
+        {
+          "name": "station",
+          "id": "station",
+          "type": "keyword"
+        },
+        {
+          "name": "last_update",
+          "id": "last_update",
+          "type": "keyword"
+        },
+        {
+          "name": "latitude",
+          "id": "latitude",
+          "type": "keyword"
+        },
+        {
+          "name": "longitude",
+          "id": "longitude",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_id",
+          "id": "pollutant_id",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_min",
+          "id": "min_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_max",
+          "id": "max_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_avg",
+          "id": "avg_value",
+          "type": "keyword"
+        }
+      ],
+      "message": "Resource lists",
+      "version": "2.2.0",
+      "status": "ok",
+      "total": 7,
+      "count": 7,
+      "limit": "100",
+      "offset": "0",
+      "records": [
+        {
+          "country": "India",
+          "state": "Ladakh",
+          "city": "Leh",
+          "station": "Skara Yokma, Leh - LPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "34.147096",
+          "longitude": "77.55709",
+          "pollutant_id": "NO2",
+          "min_value": "NA",
+          "max_value": "NA",
+          "avg_value": "NA"
+        },
+        {
+          "country": "India",
+          "state": "Ladakh",
+          "city": "Leh",
+          "station": "Skara Yokma, Leh - LPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "34.147096",
+          "longitude": "77.55709",
+          "pollutant_id": "PM10",
+          "min_value": "NA",
+          "max_value": "NA",
+          "avg_value": "NA"
+        },
+        {
+          "country": "India",
+          "state": "Ladakh",
+          "city": "Leh",
+          "station": "Skara Yokma, Leh - LPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "34.147096",
+          "longitude": "77.55709",
+          "pollutant_id": "SO2",
+          "min_value": "NA",
+          "max_value": "NA",
+          "avg_value": "NA"
+        },
+        {
+          "country": "India",
+          "state": "Ladakh",
+          "city": "Leh",
+          "station": "Skara Yokma, Leh - LPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "34.147096",
+          "longitude": "77.55709",
+          "pollutant_id": "OZONE",
+          "min_value": "1",
+          "max_value": "96",
+          "avg_value": "49"
+        },
+        {
+          "country": "India",
+          "state": "Ladakh",
+          "city": "Leh",
+          "station": "Skara Yokma, Leh - LPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "34.147096",
+          "longitude": "77.55709",
+          "pollutant_id": "NH3",
+          "min_value": "NA",
+          "max_value": "NA",
+          "avg_value": "NA"
+        },
+        {
+          "country": "India",
+          "state": "Ladakh",
+          "city": "Leh",
+          "station": "Skara Yokma, Leh - LPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "34.147096",
+          "longitude": "77.55709",
+          "pollutant_id": "PM2.5",
+          "min_value": "NA",
+          "max_value": "NA",
+          "avg_value": "NA"
+        },
+        {
+          "country": "India",
+          "state": "Ladakh",
+          "city": "Leh",
+          "station": "Skara Yokma, Leh - LPCC",
+          "last_update": "29-11-2026 00:00:00",
+          "latitude": "34.147096",
+          "longitude": "77.55709",
+          "pollutant_id": "CO",
+          "min_value": "1",
+          "max_value": "1",
+          "avg_value": "1"
+        }
+      ]
+    },
+    "Rishikesh": {
+      "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+      "title": "Real time Air Quality Index from various locations",
+      "desc": "Real time Air Quality Index from various locations",
+      "org_type": "Central",
+      "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+      ],
+      "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+      ],
+      "source": "data.gov.in",
+      "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+      "visualizable": "1",
+      "active": "1",
+      "created": 1470249000,
+      "updated": 1795892553,
+      "created_date": "2016-04-08T00:00:00Z",
+      "updated_date": "2026-11-28T19:02:33Z",
+      "external_ws": 0,
+      "external_ws_url": "",
+      "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+      },
+      "field": [
+        {
+          "name": "country",
+          "id": "country",
+          "type": "keyword"
+        },
+        {
+          "name": "state",
+          "id": "state",
+          "type": "keyword"
+        },
+        {
+          "name": "city",
+          "id": "city",
+          "type": "keyword"
+        },
+        {
+          "name": "station",
+          "id": "station",
+          "type": "keyword"
+        },
+        {
+          "name": "last_update",
+          "id": "last_update",
+          "type": "keyword"
+        },
+        {
+          "name": "latitude",
+          "id": "latitude",
+          "type": "keyword"
+        },
+        {
+          "name": "longitude",
+          "id": "longitude",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_id",
+          "id": "pollutant_id",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_min",
+          "id": "min_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_max",
+          "id": "max_value",
+          "type": "keyword"
+        },
+        {
+          "name": "pollutant_avg",
+          "id": "avg_value",
+          "type": "keyword"
+        }
+      ],
+      "message": "Resource lists",
+      "version": "2.2.0",
+      "status": "ok",
+      "total": 0,
+      "count": 0,
+      "limit": "100",
+      "offset": "0",
+      "records": []
+    }
+  }
+}

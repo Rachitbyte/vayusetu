@@ -29,14 +29,23 @@ React + Vite + TS UI    api/_lib/router.ts & Validation
 - **Local Dev Parity (`vite.config.ts`):** `localApiDevPlugin` forwards `/api/*` requests during `npm run dev` to `api/_lib/router.ts` using Vite's `ssrLoadModule`.
 - **Shared Contracts (`src/types/`):** Normalized interfaces (`MonitoringStation`, `AirQualitySnapshot`, `PollutantReading`, `HealthResponse`) ensure frontend and backend share identical data shapes.
 
-## 3. Planned API Endpoints
+## 3. API Endpoints (Vercel Serverless + Local Dev Middleware)
 
 - `GET /api/health` (`api/health.ts`) — Service health & app metadata (Phase 0/1)
-- `GET /api/air/nearby?lat=&lon=` (`api/air/nearby.ts`) — Nearby station discovery & normalized snapshot (Phases 3–4)
-- `GET /api/air/search?q=` (`api/air/search.ts`) — Manual city/area/station search (Phase 4)
-- `GET /api/air/station/[id]` (`api/air/station/[id].ts`) — Station details & latest observations (Phases 3–4)
+- `GET /api/air/nearby?lat=&lon=` (`api/air/nearby.ts`) — Nearby station discovery (<=25 km), freshness/distance scoring & normalized snapshots (Phase 3)
+- `GET /api/air/search?q=` (`api/air/search.ts`) — Manual city/area/station search (Phase 3)
+- `GET /api/air/station/[id]` (`api/air/station/[id].ts`) — Station details & latest observations by `provider:station-id` (Phase 3)
 - `POST /api/recommendations/explain` (`api/recommendations/explain.ts`) — Server-side Gemini explanation for validated rules (Phase 7)
 - `GET /api/content/aqi-guide` (`api/content/aqi-guide.ts`) — Reviewed static AQI guidance (Phases 5/8)
+
+### Phase 3 Backend Modules (`api/_lib/`)
+
+- `api/_lib/providers/types.ts` — Provider-neutral `AirQualityProvider` interface
+- `api/_lib/providers/datagovAdapter.ts` — Primary CPCB/`data.gov.in` adapter (`min_value`/`max_value`/`avg_value` as CPCB sub-indices, `OZONE` -> `o3`, `+05:30` IST parsing, `"NA"` safety)
+- `api/_lib/providers/openaqAdapter.ts` — Secondary OpenAQ v3 adapter (returns `unconfigured` cleanly when `OPENAQ_API_KEY` is unset; preserves concentration units separate from CPCB AQI)
+- `api/_lib/stationService.ts` — Multi-provider orchestration, freshness-first deterministic ranking, honest `limited_data`/`unavailable` handling
+- `api/_lib/cache.ts` & `api/_lib/rateLimit.ts` — TTL + in-flight deduplication + stale-if-error grace cache, and per-IP rate limiting
+- `api/_lib/validation.ts`, `api/_lib/distance.ts`, `api/_lib/freshness.ts`, `api/_lib/cpcbAqi.ts` — Strict input/payload validation, Haversine distance, IST parsing, freshness/confidence classification, and CPCB minimum-3-pollutant AQI derivation
 
 ## 4. Storage Strategy (v1)
 

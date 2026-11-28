@@ -38,3 +38,30 @@
 - **Decision:** Migrate from Cloudflare Workers / Render to **Vercel** (`vercel.json` + `api/*.ts` serverless routes + `api/_lib/` shared server modules), removing `@cloudflare/vite-plugin`, `@cloudflare/workers-types`, `wrangler`, `wrangler.jsonc`, and Render-specific adapters.
 - **Alternatives Considered:** Keeping Cloudflare Workers alongside Vercel; keeping Render Web Service.
 - **Reason:** Requested explicitly by the product owner after Cloudflare `npm ci` / deployment friction. Putting shared server logic in `api/_lib/` keeps all API keys server-side via `process.env`, uses pure Web `Request`/`Response` contracts via `vercelAdapter.ts`, avoids extra Vercel function slots, and removes heavy `workerd` dependencies so builds on Vercel are fast and clean. (Note: Vercel Hobby plan non-commercial terms still require review before any commercial public launch.)
+
+## 2026-11-28 — Phase 2 Provider Strategy & Measurement Semantics
+
+- **Decision:**
+  1. **Primary (`cpcb_datagov`):** Use `https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69` (`api-key` query param, `format=json`). Because this resource has no lat/lon radius filter and returns one row per pollutant per station, cache the grouped Indian station snapshot server-side (5–10 min TTL) and perform Haversine distance matching in `api/_lib/`.
+  2. **Secondary (`openaq`):** Use `https://api.openaq.org/v3` (`X-API-Key` header) via `/v3/locations?coordinates={lat},{lon}&radius=25000` + `/v3/locations/{id}/latest` for fallback coverage and station comparison, keeping provenance and license attribution separate.
+  3. **Strict AQI vs. Concentration Rule:** OpenAQ `/latest` readings are raw pollutant concentrations, not official CPCB AQI. Never label single-hour OpenAQ readings as CPCB AQI; display concentrations with units unless validated CPCB 24-hr/8-hr averaging and the minimum-3-pollutants rule (including `PM2.5` or `PM10`) are met.
+- **Pending Live Verification:** Neither `DATA_GOV_IN_API_KEY` nor `OPENAQ_API_KEY` is configured locally yet (unauthenticated probes returned `400` and `401` respectively). Before writing Phase 3 adapters, live authenticated responses across dense metros and sparse Indian towns must be inspected to confirm `data.gov.in` `pollutant_avg` semantics (sub-index vs. raw concentration), pagination limits, and real station coverage.
+
+## 2026-11-29 — Live `data.gov.in` Verification & Exact Field/AQI Semantics (Phase 2)
+
+- **Verified Endpoint & Resource ID:** `GET https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69?api-key=<KEY>&format=json&limit=5000&offset=0` returned `HTTP 200`, `total: 3948` records covering `30` states/UTs, `290` cities, and `564` stations in a single request (`updated_date: 2026-11-28T19:02:33Z`).
+- **Actual Live Record Keys:** `country`, `state`, `city`, `station`, `last_update`, `latitude`, `longitude`, `pollutant_id`, `min_value`, `max_value`, `avg_value` (all numeric values arrive as strings; no `id` or `pollutant_unit` field is present in live records).
+- **Verified `avg_value` Meaning (CPCB Sub-Index, NOT Raw Concentration):** Across all 3,948 live records (`3,670` numeric, `278` `"NA"`), `avg_value` contains integer values (`decimals: 0`, `maxAvg: 417`, `gt500: 0`). Notably, `CO` reported `avg_value: "165"` in Delhi (Dwarka-Sector 8) and `"78"` in Ahmedabad (Gyaspur)—impossible as raw `mg/m³`, proving `avg_value` is each pollutant's **CPCB AQI sub-index (`0–500`)**.
+- **Phase 3/5 Calculation & Display Rule:**
+  1. Never display `data.gov.in` `avg_value` as raw `µg/m³` or `mg/m³` concentration; label it explicitly as **CPCB pollutant sub-index (`0–500`)**.
+  2. Derive station CPCB AQI deterministically as `max(valid avg_value)` and dominant pollutant as its `pollutant_id` **only** when a station has `>= 3` valid (non-`"NA"`) pollutants including at least one of `PM2.5` or `PM10`.
+  3. Parse `last_update` (`DD-MM-YYYY HH:MM:SS`) explicitly as **IST (`+05:30`)** so Vercel UTC servers do not miscompute freshness.
+  4. Trim whitespace from `station`/`city`/`state` strings and normalize underscores in `state`.
+- **Verified Multi-City Coverage Snapshot (`29-11-2026 00:00:00` IST):** Ahmedabad (`8` stations / `56` rows), Delhi (`406` rows), Bengaluru (`8` stations / `56` rows), Patna (`6` stations / `42` rows), Agartala (`1` station / `7` rows), Leh (`1` station / `7` rows), Rishikesh (`0` rows — confirms sparse/unmonitored towns return empty sets and require honest Haversine radius / limited-data handling).
+- **Sanitized Fixtures Saved:** `tests/fixtures/datagov-schema-meta.json`, `tests/fixtures/datagov-ahmedabad.json`, `tests/fixtures/datagov-multi-city.json` (API key stripped).
+
+## 2026-11-29 — Phase 3 Provider Adapters, Caching & API Contracts
+
+- **Decision:** Implement `DataGovCpcbProvider` as primary (`cpcb_datagov`) and `OpenAqProvider` as optional secondary (`openaq`, returning `unconfigured` when `OPENAQ_API_KEY` is absent) behind `AirQualityProvider`, exposed via `/api/air/nearby`, `/api/air/search`, and `/api/air/station/[id]`.
+- **Caching & Resilience:** Cache the India-wide `data.gov.in` snapshot in-isolate for `8 minutes` with in-flight promise deduplication and a `30-minute` stale-if-error grace window, paired with Vercel edge caching (`Cache-Control: public, s-maxage=300, stale-while-revalidate=300`) and `60 req/min` per-IP rate limiting.
+- **Measurement Integrity:** Tag `data.gov.in` readings with `valueKind: "cpcb_sub_index"` (`unit: "CPCB Sub-Index"`) and OpenAQ readings with `valueKind: "concentration"`, never averaging or mixing the two systems. Only derive overall `india_cpcb` station AQI when `>= 3` valid pollutants including `PM2.5` or `PM10` are present.

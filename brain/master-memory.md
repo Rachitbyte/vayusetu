@@ -1,8 +1,8 @@
 # VayuSetu (वायुसेतु) — Master Memory
 
 > **Product Name:** VayuSetu (वायुसेतु) — supersedes earlier working title `SaansSaathi` in `master.md`
-> **Last Updated:** 2026-11-26
-> **Current Phase:** Phase 1 complete — awaiting approval for Phase 2
+> **Last Updated:** 2026-11-29
+> **Current Phase:** Phase 3 complete — awaiting approval for Phase 4
 
 ## 1. Product Purpose & Core Promise
 
@@ -24,8 +24,8 @@ VayuSetu is a bilingual (English + Hindi), location-aware, privacy-first urban a
 
 - [x] **Phase 0:** Repository & Project Foundation (completed & verified)
 - [x] **Phase 1:** Design System & Responsive Shell (completed & verified)
-- [ ] **Phase 2:** Provider Research & API Verification (`data.gov.in`, OpenAQ v3)
-- [ ] **Phase 3:** Provider Adapters & Normalized Data Layer
+- [x] **Phase 2:** Provider Research & API Verification (`data.gov.in` live-verified across Ahmedabad & 290 Indian cities with sanitized fixtures; OpenAQ v3 spec documented, live test optional/pending `OPENAQ_API_KEY`)
+- [x] **Phase 3:** Provider Adapters & Normalized Data Layer (completed & verified)
 - [ ] **Phase 4:** Location Detection & Station Matching
 - [ ] **Phase 5:** AQI & Pollutant Interpretation
 - [ ] **Phase 6:** Deterministic Recommendation Engine
@@ -52,4 +52,4 @@ Per product-owner workflow (updated 2026-11-26):
 
 ## 6. Next Steps
 
-Push Vercel deployment adaptation to GitHub, verify live Vercel deployment across devices, and await owner approval before starting **Phase 2 — Provider Research & API Verification**.
+Push Phase 3 provider adapters & `/api/air/*` endpoints to GitHub, verify live deployment on Vercel, and await owner approval before starting **Phase 4 — Location Detection & Station Matching** (frontend integration).
