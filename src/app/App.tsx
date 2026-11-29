@@ -7,6 +7,7 @@ import { BetterChoicesView } from "../components/views/BetterChoicesView";
 import { IndoorAirView } from "../components/views/IndoorAirView";
 import { LearnView } from "../components/views/LearnView";
 import { TodayView } from "../components/views/TodayView";
+import { useAirLocation } from "../features/air-data/useAirLocation";
 import { usePreferences } from "../features/preferences/usePreferences";
 import { enDictionary } from "../i18n/en";
 import { hiDictionary } from "../i18n/hi";
@@ -15,6 +16,7 @@ import type { HealthResponse } from "../types/air";
 
 export function App() {
   const { language, setLanguage, theme, toggleTheme } = usePreferences();
+  const airLocation = useAirLocation();
   const [activeSection, setActiveSection] = useState<NavSection>("today");
   const [aboutOpen, setAboutOpen] = useState(false);
   const [health, setHealth] = useState<HealthState>({ status: "loading" });
@@ -75,7 +77,14 @@ export function App() {
         tabIndex={-1}
         className="mx-auto w-full max-w-6xl flex-1 px-3 py-5 sm:px-6 sm:py-7"
       >
-        {activeSection === "today" && <TodayView t={t} onNavigate={handleSelectSection} />}
+        {activeSection === "today" && (
+          <TodayView
+            t={t}
+            language={language}
+            airLocation={airLocation}
+            onNavigate={handleSelectSection}
+          />
+        )}
         {activeSection === "indoor" && <IndoorAirView t={t} />}
         {activeSection === "choices" && <BetterChoicesView t={t} />}
         {activeSection === "learn" && <LearnView t={t} />}

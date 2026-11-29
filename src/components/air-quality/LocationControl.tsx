@@ -1,38 +1,78 @@
-import { useState, type FormEvent } from "react";
-import type { TranslationDictionary } from "../../i18n/types";
+import { useState, type FormEvent, type RefObject } from "react";
+import type {
+  LocationUiError,
+  SelectedLocationLabel,
+} from "../../features/air-data/useAirLocation";
+import type { Language, TranslationDictionary } from "../../i18n/types";
+import type { Freshness, LocationSearchItem } from "../../types/air";
 import { Button } from "../common/Button";
 import { Card } from "../common/Card";
-import { InfoCircleIcon, LocationPinIcon, SearchIcon } from "../common/Icons";
-import { StatusBadge } from "../common/StatusBadge";
+import { AlertTriangleIcon, InfoCircleIcon, LocationPinIcon, SearchIcon } from "../common/Icons";
+import { StatusBadge, type StatusTone } from "../common/StatusBadge";
 
 interface LocationControlProps {
   t: TranslationDictionary;
+  language: Language;
+  selectedArea: SelectedLocationLabel | null;
+  isLocating: boolean;
+  isLoadingNearby: boolean;
+  isSearching: boolean;
+  searchResults: LocationSearchItem[] | null;
+  lastSearchQuery: string;
+  uiError: LocationUiError;
+  searchInputRef?: RefObject<HTMLInputElement | null>;
+  onUseMyLocation: () => void;
+  onSubmitSearch: (query: string) => void;
+  onSelectSearchResult: (item: LocationSearchItem) => void;
+  onClearSearchResults: () => void;
 }
 
-type InteractionNotice =
-  | { type: "none" }
-  | { type: "location_pending" }
-  | { type: "search_pending"; query: string }
-  | { type: "search_empty" };
+function freshnessToTone(freshness?: Freshness): StatusTone {
+  switch (freshness) {
+    case "fresh":
+      return "ok";
+    case "delayed":
+      return "caution";
+    case "stale":
+      return "danger";
+    default:
+      return "neutral";
+  }
+}
 
-export function LocationControl({ t }: LocationControlProps) {
+export function LocationControl({
+  t,
+  selectedArea,
+  isLocating,
+  isLoadingNearby,
+  isSearching,
+  searchResults,
+  lastSearchQuery,
+  uiError,
+  searchInputRef,
+  onUseMyLocation,
+  onSubmitSearch,
+  onSelectSearchResult,
+  onClearSearchResults,
+}: LocationControlProps) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [notice, setNotice] = useState<InteractionNotice>({ type: "none" });
-
-  const handleUseLocation = () => {
-    // Phase 1 intentionally avoids requesting live geolocation or returning mock stations.
-    setNotice({ type: "location_pending" });
-  };
 
   const handleSearchSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const trimmed = searchQuery.trim();
-    if (!trimmed) {
-      setNotice({ type: "search_empty" });
-      return;
-    }
-    setNotice({ type: "search_pending", query: trimmed });
+    onSubmitSearch(searchQuery);
   };
+
+  let errorBanner: { title: string; body: string } | null = null;
+  if (uiError.kind === "geo") {
+    errorBanner = t.locationCard.geoErrors[uiError.reason];
+  } else if (uiError.kind === "api") {
+    errorBanner = t.locationCard.apiErrors[uiError.code];
+  } else if (uiError.kind === "search_short") {
+    errorBanner = {
+      title: t.controls.searchLabel,
+      body: t.locationCard.searchShortWarning,
+    };
+  }
 
   return (
     <Card ariaLabelledBy="location-heading">
@@ -53,22 +93,25 @@ export function LocationControl({ t }: LocationControlProps) {
           <p className="text-xs text-[var(--vs-text-muted)]">{t.locationCard.privacyNote}</p>
         </div>
 
-        <div className="w-full shrink-0 space-y-3 lg:w-[400px]">
+        <div className="w-full shrink-0 space-y-3 lg:w-[410px]">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--vs-border)] bg-[var(--vs-surface-subtle)] px-3 py-2 text-xs">
             <span className="font-medium text-[var(--vs-text-muted)]">
               {t.locationCard.currentSelectionLabel}:
             </span>
-            <span className="text-[var(--vs-text-secondary)]">{t.locationCard.notSelectedYet}</span>
+            <span className="font-medium text-[var(--vs-text)] break-words">
+              {selectedArea ? selectedArea.label : t.locationCard.notSelectedYet}
+            </span>
           </div>
 
           <div className="flex flex-col gap-2.5">
             <Button
               variant="primary"
-              onClick={handleUseLocation}
+              onClick={onUseMyLocation}
+              disabled={isLocating || isLoadingNearby}
               icon={<LocationPinIcon className="h-4 w-4 shrink-0" />}
               className="w-full"
             >
-              {t.controls.useMyLocation}
+              {isLocating ? t.controls.locating : t.controls.useMyLocation}
             </Button>
 
             <form onSubmit={handleSearchSubmit} className="flex flex-col gap-2 sm:flex-row">
@@ -78,6 +121,7 @@ export function LocationControl({ t }: LocationControlProps) {
               <div className="relative min-w-0 flex-1">
                 <SearchIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--vs-text-muted)]" />
                 <input
+                  ref={searchInputRef}
                   id="city-area-search"
                   type="search"
                   enterKeyHint="search"
@@ -87,31 +131,93 @@ export function LocationControl({ t }: LocationControlProps) {
                   className="min-h-[44px] w-full rounded-lg border border-[var(--vs-border-strong)] bg-[var(--vs-surface)] py-2 pr-3 pl-9 text-sm text-[var(--vs-text)] placeholder:text-[var(--vs-text-muted)]"
                 />
               </div>
-              <Button type="submit" variant="outline" className="shrink-0 sm:w-auto">
-                {t.controls.searchButton}
+              <Button
+                type="submit"
+                variant="outline"
+                disabled={isSearching || isLoadingNearby}
+                className="shrink-0 sm:w-auto"
+              >
+                {isSearching ? t.controls.searching : t.controls.searchButton}
               </Button>
             </form>
           </div>
         </div>
       </div>
 
-      {notice.type !== "none" && (
+      {errorBanner && (
         <div
-          role="status"
-          aria-live="polite"
+          role="alert"
           className="mt-4 flex items-start gap-2.5 rounded-lg border border-[var(--vs-amber-border)] bg-[var(--vs-amber-bg)] p-3 text-sm text-[var(--vs-amber-text)]"
         >
-          <InfoCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+          <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="min-w-0 space-y-0.5">
-            <p className="font-semibold">{t.locationCard.pendingTitle}</p>
-            {notice.type === "location_pending" && <p>{t.locationCard.pendingLocationClick}</p>}
-            {notice.type === "search_pending" && (
-              <p>
-                {t.locationCard.pendingSearchSubmit} ({notice.query})
-              </p>
-            )}
-            {notice.type === "search_empty" && <p>{t.locationCard.emptySearchWarning}</p>}
+            <p className="font-semibold">{errorBanner.title}</p>
+            <p>{errorBanner.body}</p>
           </div>
+        </div>
+      )}
+
+      {searchResults !== null && (
+        <div
+          aria-live="polite"
+          className="mt-4 rounded-xl border border-[var(--vs-border-strong)] bg-[var(--vs-surface-subtle)] p-3.5 sm:p-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--vs-text-muted)]">
+              {searchResults.length > 0
+                ? `${t.locationCard.searchResultsTitle} (${searchResults.length})`
+                : `${t.locationCard.searchNoResultsTitle}: "${lastSearchQuery}"`}
+            </p>
+            <button
+              type="button"
+              onClick={onClearSearchResults}
+              className="min-h-[36px] cursor-pointer rounded-md px-2 text-xs font-medium text-[var(--vs-text-secondary)] hover:bg-[var(--vs-surface)] hover:text-[var(--vs-text)]"
+            >
+              {t.a11y.closeDialog}
+            </button>
+          </div>
+
+          {searchResults.length === 0 ? (
+            <div className="mt-2 flex items-start gap-2 text-sm text-[var(--vs-text-secondary)]">
+              <InfoCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--vs-primary)]" />
+              <p>{t.locationCard.searchNoResultsBody}</p>
+            </div>
+          ) : (
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {searchResults.map((item) => {
+                const subLocation = [item.city, item.state].filter(Boolean).join(", ");
+                const freshnessLabel = item.freshness
+                  ? t.today.freshnessLabels[item.freshness]
+                  : t.today.freshnessLabels.unknown;
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => onSelectSearchResult(item)}
+                      className="flex min-h-[48px] w-full cursor-pointer items-start justify-between gap-3 rounded-lg border border-[var(--vs-border)] bg-[var(--vs-surface)] p-3 text-left transition-colors hover:border-[var(--vs-primary)] hover:bg-[var(--vs-primary-soft)]/35"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="text-sm font-semibold text-[var(--vs-text)] break-words">
+                          {item.stationName}
+                        </p>
+                        {subLocation && (
+                          <p className="text-xs text-[var(--vs-text-secondary)]">{subLocation}</p>
+                        )}
+                        <p className="text-[11px] text-[var(--vs-text-muted)]">
+                          {item.sourceLabel}
+                        </p>
+                      </div>
+                      <StatusBadge
+                        tone={freshnessToTone(item.freshness)}
+                        label={freshnessLabel}
+                        className="shrink-0"
+                      />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
       )}
     </Card>

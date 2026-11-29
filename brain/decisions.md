@@ -65,3 +65,8 @@
 - **Decision:** Implement `DataGovCpcbProvider` as primary (`cpcb_datagov`) and `OpenAqProvider` as optional secondary (`openaq`, returning `unconfigured` when `OPENAQ_API_KEY` is absent) behind `AirQualityProvider`, exposed via `/api/air/nearby`, `/api/air/search`, and `/api/air/station/[id]`.
 - **Caching & Resilience:** Cache the India-wide `data.gov.in` snapshot in-isolate for `8 minutes` with in-flight promise deduplication and a `30-minute` stale-if-error grace window, paired with Vercel edge caching (`Cache-Control: public, s-maxage=300, stale-while-revalidate=300`) and `60 req/min` per-IP rate limiting.
 - **Measurement Integrity:** Tag `data.gov.in` readings with `valueKind: "cpcb_sub_index"` (`unit: "CPCB Sub-Index"`) and OpenAQ readings with `valueKind: "concentration"`, never averaging or mixing the two systems. Only derive overall `india_cpcb` station AQI when `>= 3` valid pollutants including `PM2.5` or `PM10` are present.
+
+## 2026-11-29 — Phase 4 Frontend Location & Station Matching
+
+- **Decision:** Keep browser geolocation coordinates strictly in ephemeral React state (`useAirLocation`) and never write raw `latitude`/`longitude` to `localStorage`. On manual station selection from `/api/air/search`, query `/api/air/nearby` with the selected station's coordinates so the user also sees nearby alternative monitors within `25 km` and can switch between them.
+- **Reason:** Satisfies privacy-by-default rules (`master.md` §1.7 & §5.2) while preserving `Refresh`, `AbortController` request cancellation, and cross-tab station persistence during the current browser session.

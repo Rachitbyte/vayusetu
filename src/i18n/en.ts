@@ -46,46 +46,133 @@ export const enDictionary: TranslationDictionary = {
     themeDark: "Dark",
     aboutData: "About data",
     useMyLocation: "Use my location",
+    locating: "Getting location...",
     changeLocation: "Change location",
     searchLabel: "Search city or area",
-    searchPlaceholder: "e.g., Bengaluru, Indiranagar, Patna",
+    searchPlaceholder: "e.g., Ahmedabad, Bengaluru, Patna",
     searchButton: "Search",
+    searching: "Searching...",
     refresh: "Refresh",
+    retry: "Retry",
+    viewSource: "View source",
+    selectStation: "View station",
+    selectedStation: "Selected",
   },
   locationCard: {
     eyebrow: "Location & Station Context",
     title: "Understand the air near you — with verified station context",
     subtitle:
-      "VayuSetu uses nearby monitoring-station data to turn current conditions into practical daily choices. Station name, distance, source, and update time are always shown.",
+      "Tap Use my location or search a city to match nearby monitoring stations within 25 km. Station name, distance, source, and observation time are always shown.",
     privacyNote:
-      "No login required. Location permission is only requested after you tap Use my location, and exact coordinates are not saved by default.",
-    pendingTitle: "Live station lookup starts in Phases 2–4",
-    pendingLocationClick:
-      "Location matching is not connected yet. In Phases 2–4, tapping Use my location will request browser coordinates and match the nearest fresh CPCB or OpenAQ monitoring station.",
-    pendingSearchSubmit:
-      "Manual city and area search will connect to verified station adapters in Phases 2–4. No sample station or placeholder AQI is shown.",
-    emptySearchWarning: "Enter a city or area name to search.",
+      "No login required. Location permission is only requested when you tap Use my location, and exact GPS coordinates are never saved by default.",
     currentSelectionLabel: "Selected area",
-    notSelectedYet: "No location selected yet (live feeds connect in Phases 2–4)",
+    notSelectedYet: "Tap Use my location or search a city",
+    gpsLabel: "Current device location",
+    searchShortWarning: "Enter at least 2 characters for a city or station name.",
+    searchResultsTitle: "Matching monitoring stations",
+    searchNoResultsTitle: "No matching monitoring stations found",
+    searchNoResultsBody:
+      "Check the spelling or try a nearby major city name. Smaller towns without a CPCB monitor may not appear in search.",
+    geoErrors: {
+      permission_denied: {
+        title: "Location permission denied",
+        body: "You can still check nearby air quality by searching your city or area below.",
+      },
+      position_unavailable: {
+        title: "Location currently unavailable",
+        body: "Your device could not determine a location right now. Please retry or search your city manually.",
+      },
+      timeout: {
+        title: "Location request timed out",
+        body: "Fetching your device location took too long. Retry or use manual city search below.",
+      },
+      unsupported: {
+        title: "Browser location unsupported",
+        body: "This browser does not support Geolocation. Please search for your city or area manually.",
+      },
+      insecure_context: {
+        title: "HTTPS required for device location",
+        body: "Browsers only allow location access over HTTPS or localhost. Use manual city search below.",
+      },
+    },
+    apiErrors: {
+      rate_limited: {
+        title: "Too many requests",
+        body: "Please wait a few seconds before refreshing or searching again.",
+      },
+      invalid_input: {
+        title: "Invalid location request",
+        body: "Please check your search query or try selecting your location again.",
+      },
+      service_unavailable: {
+        title: "Live air-quality provider unavailable",
+        body: "Unable to fetch live readings from the monitoring source right now. No fake values are shown—please retry shortly.",
+      },
+      network: {
+        title: "Connection issue",
+        body: "Could not reach the VayuSetu API. Check your internet connection and retry.",
+      },
+    },
   },
   today: {
     statusCardTitle: "Nearby Air-Quality Snapshot",
-    unavailableBadge: "Live feed pending integration",
-    noReadingsHeading: "Live local data not connected yet",
-    noReadingsBody:
-      "VayuSetu never displays placeholder or fabricated AQI numbers. Once data.gov.in (CPCB) and OpenAQ v3 adapters are verified in Phases 2–4, live station readings will appear here with full provenance.",
+    promptSelectBadge: "Select location",
+    promptSelectHeading: "Choose your location to view live station readings",
+    promptSelectBody:
+      "VayuSetu never displays placeholder or fabricated AQI numbers. Tap Use my location or search an Indian city above to inspect the best nearby monitor.",
+    loadingHeading: "Finding nearby monitoring stations...",
+    loadingBody: "Checking data freshness, distance (within 25 km), and pollutant completeness.",
+    noNearbyTitle: "No suitable monitoring station within 25 km",
+    noNearbyBody:
+      "No active monitoring station with valid readings was found within 25 km of this location. VayuSetu does not invent local numbers for unmonitored areas—try searching a nearby city.",
+    staleWarningTitle: "Stale reading — use with caution",
+    staleWarningBody:
+      "This observation is more than 6 hours old. Do not treat it as current air quality; check back later or compare another nearby station.",
+    delayedWarningBody:
+      "This observation is 2–6 hours old. Conditions may have shifted since the last station update.",
+    aqiLabel: "India CPCB AQI",
+    aqiCalculatedNote: "Calculated from official CPCB pollutant sub-indices",
+    aqiUnavailableNote:
+      "Official AQI unavailable (minimum 3 CPCB pollutants incl. PM2.5/PM10 required)",
+    dominantPollutantLabel: "Dominant pollutant",
+    pollutantsPreviewLabel: "Reported pollutant sub-indices",
+    subIndexUnitShort: "Sub-Index",
     stationLabel: "Station",
     distanceLabel: "Distance",
     sourceLabel: "Source",
     observedLabel: "Observed at",
+    fetchedLabel: "Fetched at",
     freshnessLabel: "Freshness",
     confidenceLabel: "Confidence",
-    notConnectedValue: "Awaiting live provider connection",
+    selectionReasonLabel: "Why this station",
+    freshnessLabels: {
+      fresh: "Fresh (≤ 2h)",
+      delayed: "Delayed (2–6h)",
+      stale: "Stale (> 6h)",
+      unknown: "Unknown time",
+    },
+    confidenceLabels: {
+      good_local_match: "Good local match",
+      use_with_caution: "Use with caution",
+      limited_data: "Limited data",
+      unavailable: "Unavailable",
+    },
+    aqiCategories: {
+      Good: "Good",
+      Satisfactory: "Satisfactory",
+      Moderate: "Moderate",
+      Poor: "Poor",
+      "Very Poor": "Very Poor",
+      Severe: "Severe",
+    },
+    alternativesTitle: "Other nearby monitoring stations",
+    alternativesSubtitle:
+      "Stations within 25 km are kept separate by source—never averaged into a single number.",
     plannerTitle: "Smart Air Day Planner",
     plannerSubtitle:
-      "Once live station data is connected, deterministic rules will tailor these daily cards—explained in plain English or Hindi.",
+      "Deterministic daily recommendations (Phase 6) and plain-language AI explanations (Phase 7) will tailor these cards to your live station.",
     plannerNotice:
-      "Activity cards below show the structured planner categories. Strong 'safe now' advice is withheld whenever live readings are unavailable or stale.",
+      "Activity cards below show the structured planner categories. Strong 'safe now' advice is withheld whenever readings are unavailable or stale.",
     plannerCategories: [
       {
         id: "outdoor-exercise",
@@ -383,7 +470,7 @@ export const enDictionary: TranslationDictionary = {
   },
   footer: {
     promise: "VayuSetu (वायुसेतु) — Bilingual, privacy-first, zero fabricated AQI data",
-    phaseLabel: "Phase 1: Design System & Responsive Shell",
+    phaseLabel: "Phase 4: Live Location & Station Matching",
     serviceLabel: "API Health",
     serviceChecking: "Checking...",
     serviceOk: "Online",

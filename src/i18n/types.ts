@@ -58,36 +58,81 @@ export interface TranslationDictionary {
     themeDark: string;
     aboutData: string;
     useMyLocation: string;
+    locating: string;
     changeLocation: string;
     searchLabel: string;
     searchPlaceholder: string;
     searchButton: string;
+    searching: string;
     refresh: string;
+    retry: string;
+    viewSource: string;
+    selectStation: string;
+    selectedStation: string;
   };
   locationCard: {
     eyebrow: string;
     title: string;
     subtitle: string;
     privacyNote: string;
-    pendingTitle: string;
-    pendingLocationClick: string;
-    pendingSearchSubmit: string;
-    emptySearchWarning: string;
     currentSelectionLabel: string;
     notSelectedYet: string;
+    gpsLabel: string;
+    searchShortWarning: string;
+    searchResultsTitle: string;
+    searchNoResultsTitle: string;
+    searchNoResultsBody: string;
+    geoErrors: {
+      permission_denied: { title: string; body: string };
+      position_unavailable: { title: string; body: string };
+      timeout: { title: string; body: string };
+      unsupported: { title: string; body: string };
+      insecure_context: { title: string; body: string };
+    };
+    apiErrors: {
+      rate_limited: { title: string; body: string };
+      invalid_input: { title: string; body: string };
+      service_unavailable: { title: string; body: string };
+      network: { title: string; body: string };
+    };
   };
   today: {
     statusCardTitle: string;
-    unavailableBadge: string;
-    noReadingsHeading: string;
-    noReadingsBody: string;
+    promptSelectBadge: string;
+    promptSelectHeading: string;
+    promptSelectBody: string;
+    loadingHeading: string;
+    loadingBody: string;
+    noNearbyTitle: string;
+    noNearbyBody: string;
+    staleWarningTitle: string;
+    staleWarningBody: string;
+    delayedWarningBody: string;
+    aqiLabel: string;
+    aqiCalculatedNote: string;
+    aqiUnavailableNote: string;
+    dominantPollutantLabel: string;
+    pollutantsPreviewLabel: string;
+    subIndexUnitShort: string;
     stationLabel: string;
     distanceLabel: string;
     sourceLabel: string;
     observedLabel: string;
+    fetchedLabel: string;
     freshnessLabel: string;
     confidenceLabel: string;
-    notConnectedValue: string;
+    selectionReasonLabel: string;
+    freshnessLabels: Record<"fresh" | "delayed" | "stale" | "unknown", string>;
+    confidenceLabels: Record<
+      "good_local_match" | "use_with_caution" | "limited_data" | "unavailable",
+      string
+    >;
+    aqiCategories: Record<
+      "Good" | "Satisfactory" | "Moderate" | "Poor" | "Very Poor" | "Severe",
+      string
+    >;
+    alternativesTitle: string;
+    alternativesSubtitle: string;
     plannerTitle: string;
     plannerSubtitle: string;
     plannerNotice: string;

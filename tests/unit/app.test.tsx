@@ -34,7 +34,9 @@ describe("Phase 1 Design System & Responsive Shell", () => {
 
     expect(screen.getByRole("link", { name: /skip to main content/i })).toBeInTheDocument();
     expect(screen.getAllByText(/VayuSetu/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Live local data not connected yet/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Choose your location to view live station readings/i)
+    ).toBeInTheDocument();
     expect(screen.getByText(/Smart Air Day Planner/i)).toBeInTheDocument();
 
     expect(await screen.findByText(/API Health: Online \(v0\.1\.0\)/i)).toBeInTheDocument();
@@ -50,7 +52,7 @@ describe("Phase 1 Design System & Responsive Shell", () => {
 
     expect(document.documentElement.lang).toBe("hi");
     expect(window.localStorage.getItem("vayusetu_language")).toBe("hi");
-    expect(screen.getByText(/लाइव स्थानीय डेटा अभी जुड़ा नहीं है/)).toBeInTheDocument();
+    expect(screen.getByText(/लाइव स्टेशन डेटा देखने के लिए लोकेशन चुनें/)).toBeInTheDocument();
     expect(screen.getByText(/स्मार्ट एयर डे प्लानर/)).toBeInTheDocument();
 
     const enBtn = screen.getByRole("button", { name: "EN" });
@@ -98,18 +100,18 @@ describe("Phase 1 Design System & Responsive Shell", () => {
     ).toBeInTheDocument();
   });
 
-  it("handles location actions honestly without fabricating station data", async () => {
+  it("handles unsupported geolocation and short search queries gracefully", async () => {
     mockHealthSuccess();
     render(<App />);
     await screen.findByText(/API Health: Online \(v0\.1\.0\)/i);
 
     fireEvent.click(screen.getByRole("button", { name: /Use my location/i }));
-    expect(screen.getByText(/Live station lookup starts in Phases 2–4/i)).toBeInTheDocument();
+    expect(screen.getByText(/Browser location unsupported/i)).toBeInTheDocument();
 
     const searchInput = screen.getByLabelText(/Search city or area/i);
-    fireEvent.change(searchInput, { target: { value: "Bengaluru" } });
+    fireEvent.change(searchInput, { target: { value: "A" } });
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
-    expect(screen.getByText(/Bengaluru/)).toBeInTheDocument();
+    expect(screen.getByText(/Enter at least 2 characters/i)).toBeInTheDocument();
   });
 
   it("opens and closes the About data modal with Escape key", async () => {
