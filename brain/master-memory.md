@@ -2,7 +2,7 @@
 
 > **Product Name:** VayuSetu (वायुसेतु) — supersedes earlier working title `SaansSaathi` in `master.md`
 > **Last Updated:** 2026-11-29
-> **Current Phase:** Phase 9 complete — awaiting live device verification & approval for Phase 10
+> **Current Phase:** Phase 10 complete — awaiting live owner review & Green signal for Phase 11
 
 ## 1. Product Purpose & Core Promise
 
@@ -31,8 +31,8 @@ VayuSetu is a bilingual (English + Hindi), location-aware, privacy-first urban a
 - [x] **Phase 6:** Deterministic Recommendation Engine (completed & verified live APIs)
 - [x] **Phase 7:** Indoor Air Coach (completed & verified live)
 - [x] **Phase 8:** Better Choices (completed & verified live APIs)
-- [x] **Phase 9:** Reliability, Privacy, Security & Accessibility (implemented & ready for live owner verification)
-- [ ] **Phase 10:** Vercel Deployment & Real-User Validation
+- [x] **Phase 9:** Reliability, Privacy, Security & Accessibility (completed & verified live)
+- [x] **Phase 10:** Vercel Production Validation & Real-User Readiness (completed & ready for live owner review)
 - [ ] **Phase 11:** Challenge Submission
 
 ## 4. Key Commands
@@ -52,4 +52,4 @@ Per product-owner workflow (updated 2026-11-26):
 
 ## 6. Next Steps
 
-Push Phase 9 hardening (reliability, privacy, security, WCAG 2.2 AA accessibility, and lazy code-splitting) to GitHub, verify live deployment on `https://vayusetu2026.vercel.app/` across desktop, tablet, and mobile devices, and await owner "Green signal" before starting **Phase 10**.
+Push Phase 10 production validation fixes (`vercel.json` immutable `/assets/*` caching, accurate `Learn` FAQ & `About Data` EN/HI copy, `README.md`, and `docs/PRODUCTION_READINESS.md`) to `main`, verify live on `https://vayusetu2026.vercel.app/`, and await explicit owner Green signal before **Phase 11**.

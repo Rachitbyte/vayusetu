@@ -1,25 +1,25 @@
 # VayuSetu — Architecture
 
-> **Last Updated:** 2026-11-26 (Phase 1 — Vercel Deployment Architecture)
+> **Last Updated:** 2026-11-29 (Phase 10 — Vercel Production Validation)
 
 ## 1. High-Level System Architecture
 
 ```text
 Phone / Tablet / Desktop Browser
           |
-          | HTTPS
+          | HTTPS (Security headers + immutable /assets/* cache in vercel.json)
           v
-Vercel Edge / Routing (vercel.json)
+Vercel Edge / Routing (bom1 Serverless + CDN)
    |                         |
    | serves Vite dist/ SPA   | /api/* -> Serverless Functions (api/*.ts)
    v                         v
 React + Vite + TS UI    api/_lib/router.ts & Validation
                              |
                  +-----------+------------+
-                 |           |            |
-                 v           v            v
-             data.gov.in   OpenAQ       Gemini API
-             CPCB feed     API v3       explanations
+                 |                        |
+                 v                        v
+             data.gov.in              OpenAQ v3
+             CPCB feed                (optional fallback)
 ```
 
 ## 2. Architectural Boundaries

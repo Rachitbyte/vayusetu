@@ -122,3 +122,11 @@
   - Interactive mobile controls meet `44px` minimum height; `getPreferredScrollBehavior()` enforces reduced-motion compliance.
   - Lazy-loading `IndoorAirView`, `BetterChoicesView`, `LearnView`, and `hiDictionary` (`React.lazy` + `Suspense`) reduced the initial `dist/assets/index-*.js` chunk from `562.12 kB` (`144.39 kB` gzip) to `374.32 kB` (`111.18 kB` gzip) cleanly eliminating Vite's bundle size warning.
 - **Known Limitations:** Live interactive device verification (screen readers, real GPS prompts, Hindi chunk transition on slow 3G, and desktop/tablet/mobile light/dark visuals) relies on manual live-site verification because automated test suites are disabled in Phase 9.
+
+## 2026-11-29 — Phase 10 Vercel Production Validation & Real-User Readiness
+
+- **Findings from Live Production Validation (`https://vayusetu2026.vercel.app/`):**
+  1. Verified live CPCB `data.gov.in` responses across multiple bands and conditions: Ahmedabad (`84 Satisfactory`, `fresh`), Delhi (`279 Poor`, `fresh`), Bengaluru (`132 Moderately Polluted`, `fresh`), and sparse/unmonitored town Rishikesh (`limited_data`, `selectedStation: null`), plus `/api/air/search`, `/api/air/station/[id]`, `/api/health`, and SPA deep-link rewrites (`/today` -> HTML `200`).
+  2. Detected that `/assets/*.js` and `/assets/*.css` were served with `cache-control: public, max-age=0, must-revalidate`. Added explicit `public, max-age=31536000, immutable` header rule for `/assets/(.*)` in `vercel.json` so mobile revisits do not re-download hashed chunks.
+  3. Found and corrected obsolete Phase 1/7 wording inside `Learn` FAQs (`faq-why-no-number`, `faq-gemini`) and `About Data` (`aboutModal.points`) in both `en.ts` and `hi.ts`, aligned `README.md`, and published factual `docs/PRODUCTION_READINESS.md`.
+- **Known Limitations Verified:** `OPENAQ_API_KEY` is unconfigured in production (`openaq: unconfigured`), caching/rate-limiting remain in-memory per serverless isolate paired with Vercel Edge CDN headers, and interactive device UX/accessibility inspection awaits manual live review prior to Phase 11.

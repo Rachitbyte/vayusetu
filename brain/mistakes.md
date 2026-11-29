@@ -28,3 +28,8 @@ This log records bugs, provider quirks, failed approaches, root causes, and prev
 
 - **Bundle bloat from eager i18n + views:** Eagerly importing both EN/HI dictionaries and all 4 views pushed `vite build` output to `562.12 kB`. Switching secondary tabs (`IndoorAirView`, `BetterChoicesView`, `LearnView`) to `React.lazy` and dynamically loading `hiDictionary` when `"hi"` is active reduced the initial bundle to `374.32 kB`.
 - **Health check abort vs. timeout race:** Canceling an in-flight `/api/health` request during cleanup or retry throws `AbortError` with `controller.signal.aborted === true`. Always distinguish timeout aborts (`timedOut` flag) from manual/cleanup aborts before setting UI error states.
+
+### 2026-11-29 — Stale Onboarding Copy & Asset Cache Headers in Production (Phase 10)
+
+- **Hashed `/assets/*` revalidation:** Without an explicit `/assets/(.*)` header rule in `vercel.json`, Vercel defaulted Vite hashed chunks to `max-age=0, must-revalidate`. Adding `public, max-age=31536000, immutable` for `/assets/(.*)` fixes mobile repeat-visit asset caching while leaving `/` HTML `must-revalidate`.
+- **Copy drift in static modal/FAQ dictionaries:** Updating features across phases leaves early Phase 1 `Learn` FAQs and `About Data` bullets describing live features as "planned" or "Phase 1" unless reviewed against the live user journey in validation.

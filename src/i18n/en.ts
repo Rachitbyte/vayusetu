@@ -1833,21 +1833,21 @@ export const enDictionary: TranslationDictionary = {
     faqs: [
       {
         id: "faq-why-no-number",
-        question: "Why is no AQI number shown right now?",
+        question: "Why is no AQI number shown sometimes?",
         answer:
-          "VayuSetu is currently in Phase 1 (Design System & Responsive Shell). Rather than showing fake or sample numbers, we keep readings honestly unavailable until live CPCB and OpenAQ adapters are verified in Phases 2–4.",
+          "Rather than inventing or guessing scores, VayuSetu withholds an overall CPCB AQI number whenever fewer than 3 synchronized pollutants (including PM2.5 or PM10) are reported, readings are missing/unmonitored within 25 km, or observations come only as raw concentrations without official AQI validation.",
       },
       {
         id: "faq-privacy",
         question: "Does VayuSetu store my location or health information?",
         answer:
-          "No. There is no login, no medical profile, and exact GPS coordinates are not stored by default. Only non-sensitive preferences like language and theme stay in your browser's localStorage.",
+          "No. There is no login, no medical profile, and exact GPS coordinates are not stored by default. Only non-sensitive preferences (language, theme) and optional today-only daily checklist ticks stay in your browser's localStorage.",
       },
       {
         id: "faq-gemini",
-        question: "How will AI (Gemini) be used?",
+        question: "How are recommendations generated (deterministic rules vs. AI)?",
         answer:
-          "In Phase 7, Gemini will only be used server-side to explain already-verified readings and deterministic rule recommendations in simple English or Hindi. It will never invent AQI values or offer medical diagnoses.",
+          "All Today Planner, Indoor Air Coach, and Better Choices guidance is generated deterministically in code from verified CPCB AQI categories, pollutant sub-indices, and freshness status—with zero AI guessing or hourly forecasts. Any optional future AI explainer would only summarize verified server-side facts.",
       },
     ],
     medicalDisclaimerTitle: "Health & medical limitation",
@@ -1857,12 +1857,12 @@ export const enDictionary: TranslationDictionary = {
   aboutModal: {
     title: "About VayuSetu Data & Privacy",
     intro:
-      "VayuSetu is designed around verifiable environmental transparency rather than opaque scores.",
+      "VayuSetu is built around verifiable environmental transparency rather than opaque scores.",
     points: [
-      "Planned primary data: Government of India Open Government Data (data.gov.in) CPCB real-time station resource.",
-      "Planned secondary coverage: OpenAQ API v3 with explicit attribution and separate provenance.",
-      "Privacy by default: No login required, no medical records collected, and no persistent storage of exact GPS coordinates.",
-      "No fabricated fallback data: When stations are far, stale, or unreachable, VayuSetu states that limitation clearly.",
+      "Primary live data: Government of India Open Government Data (data.gov.in) CPCB real-time station resource (0–500 pollutant sub-indices).",
+      "Secondary fallback support: Optional OpenAQ API v3 adapter when configured server-side, kept cleanly separate with raw concentration units.",
+      "Privacy by default: No login required, no medical records collected, outbound GPS rounded (~110 m), and zero persistent storage of GPS coordinates.",
+      "No fabricated fallback data: When stations are beyond 25 km, stale (> 6h), or unreachable, VayuSetu states that limitation clearly.",
     ],
     healthHeading: "Backend service status",
     healthLoading: "Checking API health endpoint...",
@@ -1871,7 +1871,7 @@ export const enDictionary: TranslationDictionary = {
   },
   footer: {
     promise: "VayuSetu (वायुसेतु) — Bilingual, privacy-first, zero fabricated AQI data",
-    phaseLabel: "Phase 9: Reliability, Privacy, Security & Accessibility",
+    phaseLabel: "Phase 10: Vercel Production Validation",
     serviceLabel: "API Health",
     serviceChecking: "Checking...",
     serviceOk: "Online",
