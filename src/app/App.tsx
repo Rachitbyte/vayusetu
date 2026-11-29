@@ -85,7 +85,14 @@ export function App() {
             onNavigate={handleSelectSection}
           />
         )}
-        {activeSection === "indoor" && <IndoorAirView t={t} />}
+        {activeSection === "indoor" && (
+          <IndoorAirView
+            t={t}
+            language={language}
+            snapshot={airLocation.activeSnapshot}
+            onNavigateToday={() => handleSelectSection("today")}
+          />
+        )}
         {activeSection === "choices" && <BetterChoicesView t={t} />}
         {activeSection === "learn" && <LearnView t={t} />}
       </main>

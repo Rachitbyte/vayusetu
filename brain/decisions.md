@@ -90,3 +90,11 @@
   2. When overall CPCB AQI is unavailable (`< 3` synchronized pollutants or missing `PM2.5`/`PM10`), withhold personalized band claims and inspect individual sub-indices conservatively (escalating to `"caution"` if any reported sub-index exceeds `200`).
   3. Time-of-day blocks (`Morning`, `Afternoon`, `Evening`, `Night`) explicitly explain that monitoring stations do not provide hourly forecasts and never claim a future hour has cleaner air without time-specific data.
   4. Travel options avoid unverified percentage reduction claims; indoor air guidance promotes appropriate HEPA maintenance and smoke/combustion avoidance while explicitly rejecting ozone generators and houseplant air-cleaning myths.
+
+## 2026-11-29 — Phase 7 Indoor Air Coach (Contextual Deterministic Engine & Views)
+
+- **Decision:** Implement `buildIndoorCoachPlan(snapshot)` in `src/lib/indoor/indoorCoachEngine.ts` (typed via `src/types/indoor.ts`) and modular views under `src/components/indoor/`, passing `airLocation.activeSnapshot` from `App.tsx` into `IndoorAirView.tsx`.
+- **Measurement & Safety Rules:**
+  1. Explicitly keep `indoorAqiMeasured: false` — never infer, estimate, or display an "indoor AQI" number from outdoor monitoring stations; outdoor AQI is used solely as ventilation/dilution context.
+  2. Expose 4 explicit deterministic ventilation modes (`open_cross_ventilate`, `cautious_selective`, `keep_closed_vent_cooking`, `uncertain_stale_or_missing`), ensuring missing or `> 6h` stale outdoor data defaults conservatively (while preserving closed-window caution if last reported outdoor air was `Poor`/`Very Poor`/`Severe`).
+  3. Cover all 6 household pollution sources, neutral mechanical HEPA/CADR/maintenance guidance (rejecting ozone generators and houseplant cleaning myths), all 5 room guides (`living_room`, `bedroom`, `kitchen`, `children_room`, `work_study`), and a 5-part general household routine with zero hourly air-quality forecasts.

@@ -1,4 +1,13 @@
 import type {
+  IndoorPurifierTopicId,
+  IndoorRoomId,
+  IndoorRoutinePeriodId,
+  IndoorSourceId,
+  IndoorVentilationMode,
+  OutdoorContextState,
+  VentilationRuleId,
+} from "../types/indoor";
+import type {
   IndoorActionId,
   IndoorWindowPolicy,
   PlannerActivityId,
@@ -254,10 +263,85 @@ export interface TranslationDictionary {
     title: string;
     subtitle: string;
     disclaimer: string;
-    coreActionsTitle: string;
-    actions: GuidanceItem[];
-    mythsTitle: string;
-    myths: GuidanceItem[];
+    coach: {
+      overviewTitle: string;
+      outdoorVsIndoorTitle: string;
+      outdoorVsIndoorPoints: string[];
+      outdoorContextLabel: string;
+      selectLocationCta: string;
+      contextStates: Record<
+        OutdoorContextState,
+        {
+          badge: string;
+          headline: string;
+          detail: string;
+        }
+      >;
+      ventilationTitle: string;
+      ventilationSubtitle: string;
+      ventilationHonestyNote: string;
+      ventilationModes: Record<
+        IndoorVentilationMode,
+        {
+          badge: string;
+          headline: string;
+          summary: string;
+        }
+      >;
+      ventilationRules: Record<
+        VentilationRuleId,
+        {
+          title: string;
+          byMode: Record<IndoorVentilationMode, string>;
+        }
+      >;
+      sourcesTitle: string;
+      sourcesSubtitle: string;
+      particulateContextNote: string;
+      sourceImpactLabel: string;
+      sourceActionLabel: string;
+      sources: Record<
+        IndoorSourceId,
+        {
+          title: string;
+          impact: string;
+          action: string;
+        }
+      >;
+      purifierTitle: string;
+      purifierSubtitle: string;
+      purifierMedicalNote: string;
+      purifiers: Record<
+        IndoorPurifierTopicId,
+        {
+          title: string;
+          detail: string;
+          caveat: string;
+        }
+      >;
+      roomsTitle: string;
+      roomsSubtitle: string;
+      rooms: Record<
+        IndoorRoomId,
+        {
+          title: string;
+          focus: string;
+          tips: string[];
+          modeNote: Record<IndoorVentilationMode, string>;
+        }
+      >;
+      routineTitle: string;
+      routineSubtitle: string;
+      routineHonestyNote: string;
+      routine: Record<
+        IndoorRoutinePeriodId,
+        {
+          label: string;
+          windowHint: string;
+          practice: string;
+        }
+      >;
+    };
   };
   choices: {
     title: string;

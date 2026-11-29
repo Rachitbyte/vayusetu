@@ -904,54 +904,380 @@ export const enDictionary: TranslationDictionary = {
   indoor: {
     title: "Indoor Air Coach",
     subtitle:
-      "Practical, affordable steps for Indian homes to reduce indoor particle buildup and smoke exposure.",
+      "Practical, evidence-aligned guidance for Indian homes—connecting outdoor station context to everyday indoor habits without guessing indoor readings.",
     disclaimer:
-      "Important: Outdoor monitoring stations cannot measure the air inside your rooms. Cooking, incense, smoking, and ventilation strongly shape indoor air.",
-    coreActionsTitle: "Practical household actions",
-    actions: [
-      {
-        id: "indoor-smoke",
-        title: "Reduce indoor smoke and combustion",
-        detail:
-          "Use kitchen exhaust fans or open a nearby window while frying or tadka cooking, and avoid tobacco smoke, mosquito coils, or excess incense indoors where possible.",
-        caveat: "Even short cooking spikes can raise indoor PM2.5 temporarily.",
+      "Important: Outdoor monitoring stations never measure the air inside your rooms. Cooking smoke, incense, smoking, dampness, and airflow strongly shape indoor air.",
+    coach: {
+      overviewTitle: "Indoor Air Overview",
+      outdoorVsIndoorTitle: "Outdoor AQI vs. actual indoor air",
+      outdoorVsIndoorPoints: [
+        "CPCB outdoor stations measure ambient air across kilometers around the monitor—not what settles inside your bedroom or kitchen.",
+        "Inside air can be worse than outdoors during frying/tadka cooking, incense burning, mosquito coils, or smoking—or relatively better when windows stay closed against heavy outdoor dust and filtered properly.",
+        "Outdoor CPCB AQI is used here strictly as dilution and window-opening context, never as an indoor AQI measurement.",
+      ],
+      outdoorContextLabel: "Current outdoor context from selected station",
+      selectLocationCta: "Select or change location on Today",
+      contextStates: {
+        no_station: {
+          badge: "Outdoor AQI unavailable",
+          headline: "No outdoor monitoring station is selected yet.",
+          detail:
+            "Without a selected nearby station, VayuSetu treats outdoor dilution air as unverified. Focus on controlling indoor smoke sources first and avoid wide-open traffic-side windows until outdoor air is checked.",
+        },
+        unavailable_aqi: {
+          badge: "Official outdoor AQI unavailable",
+          headline: "Selected station lacks enough synchronized CPCB pollutants.",
+          detail:
+            "Outdoor AQI is withheld (minimum 3 CPCB pollutants including PM2.5 or PM10 required). Because outdoor cleanliness is unconfirmed, keep indoor smoke control high and open windows selectively away from dust.",
+        },
+        unavailable_aqi_high_subindex: {
+          badge: "Caution: elevated pollutant (> 200)",
+          headline: "Overall AQI is incomplete, but at least one outdoor sub-index exceeds 200.",
+          detail:
+            "Treat outdoor air cautiously as elevated pollution. Keep exterior windows closed except brief kitchen exhaust during cooking.",
+        },
+        stale_outdoor: {
+          badge: "Stale outdoor reading (> 6h)",
+          headline:
+            "Outdoor station data is over 6 hours old and may no longer match outside conditions.",
+          detail:
+            "Do not treat outdated outdoor AQI as clean dilution air. Refresh on Today or inspect a closer station before cross-ventilating.",
+        },
+        delayed_outdoor: {
+          badge: "Delayed outdoor reading (2–6h)",
+          headline: "Outdoor context reflects recent station status (2–6 hours old).",
+          detail:
+            "Pair this context with what you visibly see or smell outside (street dust, waste burning, or haze) before opening windows wide.",
+        },
+        fresh_outdoor: {
+          badge: "Fresh outdoor context (≤ 2h)",
+          headline: "Recent verified outdoor station data is available for ventilation context.",
+          detail:
+            "Remember: even with fresh outdoor readings, indoor cooking fumes and combustion still need direct control inside.",
+        },
       },
-      {
-        id: "wet-cleaning",
-        title: "Prefer wet mopping and damp dusting",
-        detail:
-          "Dry sweeping resuspends settled dust into breathing height. Damp mopping and wiping surfaces keeps dust particles out of the air.",
+      ventilationTitle: "Ventilation Guidance",
+      ventilationSubtitle:
+        "Balancing fresh-air dilution against outdoor particle infiltration—without time-of-day guesswork.",
+      ventilationHonestyNote:
+        "Honesty rule: Monitoring feeds report current or past station readings, not hourly predictions. VayuSetu never claims a particular hour of the day has cleaner outdoor air without verified time-specific data.",
+      ventilationModes: {
+        open_cross_ventilate: {
+          badge: "Cross-ventilation supportive",
+          headline: "Outdoor band (Good/Satisfactory) generally supports brief natural airing.",
+          summary:
+            "Open opposite windows briefly to refresh stale room air when nearby road dust and neighborhood burning are visibly absent.",
+        },
+        cautious_selective: {
+          badge: "Selective ventilation only",
+          headline: "Moderately Polluted outdoor air (101–200): ventilate selectively.",
+          summary:
+            "Prefer opening windows away from busy road sides briefly for indoor moisture/cooking clearance rather than leaving all windows wide open.",
+        },
+        keep_closed_vent_cooking: {
+          badge: "Keep exterior windows closed",
+          headline: "Poor to Severe outdoor conditions: limit outdoor air infiltration.",
+          summary:
+            "Keep exterior doors and windows shut except brief targeted kitchen smoke venting, and prioritize indoor filtration plus source control.",
+        },
+        uncertain_stale_or_missing: {
+          badge: "Outdoor dilution unconfirmed",
+          headline: "Outdoor AQI is missing or stale—use cautious indoor source control first.",
+          summary:
+            "Avoid leaving traffic-facing windows wide open unverified; actively vent cooking steam and combustion smoke outdoors.",
+        },
       },
-      {
-        id: "ventilation-context",
-        title: "Ventilate with timing and context",
-        detail:
-          "Open windows when outdoor air is clearer or while actively venting indoor cooking smoke; keep windows closed during nearby burning or high outdoor pollution episodes.",
-        caveat: "Always weigh indoor smoke sources alongside outdoor station readings.",
+      ventilationRules: {
+        when_to_open: {
+          title: "When to open windows",
+          byMode: {
+            open_cross_ventilate:
+              "Open two windows briefly across a room when outdoor air around your building looks clear and free of street smoke or construction dust.",
+            cautious_selective:
+              "Open briefly only on calm, non-roadside faces to clear indoor heat, dampness, or cooking steam—avoid leaving street windows wide open.",
+            keep_closed_vent_cooking:
+              "Limit window opening strictly to short, necessary clearing of kitchen fumes or strong chemical odors.",
+            uncertain_stale_or_missing:
+              "Check live freshness on Today first; only crack open windows away from smoke when clearing indoor cooking or moisture buildup.",
+          },
+        },
+        when_to_close: {
+          title: "When to keep windows closed",
+          byMode: {
+            open_cross_ventilate:
+              "Even on Good/Satisfactory days, close road-facing windows during heavy local traffic jams, leaf burning, or sweeping nearby.",
+            cautious_selective:
+              "Close traffic-facing and balcony windows during peak rush, visible haze, or nearby construction dust.",
+            keep_closed_vent_cooking:
+              "Keep living and bedroom windows shut continuously against Poor–Severe outdoor particulates; use a rolled damp towel or draft strip under loose door gaps if smoke seeps in.",
+            uncertain_stale_or_missing:
+              "Keep main windows closed if outdoor haze, exhaust odor, or neighbor waste smoke is noticeable while station status is stale/unavailable.",
+          },
+        },
+        cross_ventilation: {
+          title: "Cross-ventilation basics",
+          byMode: {
+            open_cross_ventilate:
+              "Open opposite or diagonal vents/windows for 10–15 minutes to flush indoor CO2 and odors instead of cracking one stagnant corner.",
+            cautious_selective:
+              "If cross-ventilating briefly, pick cleaner courtyard/garden sides first and wipe mesh screens regularly so trapped dust does not blow inside.",
+            keep_closed_vent_cooking:
+              "Avoid full-home cross-ventilation while outdoor AQI is Poor–Severe; rely on internal fan circulation plus mechanical HEPA filtration instead.",
+            uncertain_stale_or_missing:
+              "Wait for confirmed Good/Satisfactory live readings before running long cross-breezes through bedrooms.",
+          },
+        },
+        cooking_ventilation: {
+          title: "Ventilating during cooking",
+          byMode: {
+            open_cross_ventilate:
+              "Switch on the kitchen chimney or exhaust fan before frying/tadka and leave the kitchen window open slightly until steam clears.",
+            cautious_selective:
+              "Always run kitchen exhaust outdoors while cooking; keep the kitchen door closed from bedrooms so cooking particles stay contained.",
+            keep_closed_vent_cooking:
+              "Even on Poor/Severe outdoor days, indoor tadka/frying smoke peaks rapidly—run kitchen exhaust or crack the kitchen window briefly while keeping bedroom doors shut.",
+            uncertain_stale_or_missing:
+              "Exhaust cooking smoke straight outdoors every session; short bursts of cooking fumes are one of the highest indoor PM2.5 sources.",
+          },
+        },
+        poor_aqi_infiltration: {
+          title: "Stopping outdoor pollution entry",
+          byMode: {
+            open_cross_ventilate:
+              "Check window mesh screens and door sweeps periodically so occasional dust gusts stay outside.",
+            cautious_selective:
+              "Turn cabin/window AC vents off 'fresh air intake' when road dust rises, and keep exterior door sweeps snug.",
+            keep_closed_vent_cooking:
+              "Check visible gaps under entrance doors and balcony sliders; keeping rooms closed lets a mechanical purifier or dust settling reduce particle buildup.",
+            uncertain_stale_or_missing:
+              "Keep balcony sliders closed facing busy streets until a fresh station update confirms acceptable outdoor dilution air.",
+          },
+        },
       },
-      {
-        id: "hepa-filtration",
-        title: "Mechanical HEPA filtration basics",
-        detail:
-          "If using an air purifier, choose mechanical true-HEPA filtration sized appropriately for the room's CADR, keep doors reasonably closed, and clean or replace pre-filters on schedule.",
-        caveat: "No purifier guarantees complete protection; sizing and maintenance matter.",
+      sourcesTitle: "Indoor Pollution Sources & Practical Reduction",
+      sourcesSubtitle:
+        "Even with closed windows, indoor combustion, sprays, and resuspended dust shape the air your household breathes.",
+      particulateContextNote:
+        "Note: Outdoor particulate pollution (PM2.5/PM10) is currently dominant at the selected station—reducing indoor smoke prevents particles from piling up inside.",
+      sourceImpactLabel: "Why it matters",
+      sourceActionLabel: "Simple action",
+      sources: {
+        cooking_smoke: {
+          title: "Cooking smoke and fumes",
+          impact:
+            "High-heat frying, tadka, grilling, and poorly vented gas burners emit spikes of fine PM2.5 particles and nitrogen dioxide indoors.",
+          action:
+            "Always switch on an exhaust fan or chimney, use pot lids while simmering, keep kitchen doors closed toward bedrooms, and avoid unvented biomass/chulha smoke indoors.",
+        },
+        tobacco_smoke: {
+          title: "Tobacco smoke",
+          impact:
+            "Cigarettes and bidis release persistent fine particulates and toxic gases that cling to curtains, mattresses, and walls long after smoking stops.",
+          action:
+            "Keep the entire home and balcony threshold strictly smoke-free—opening one window or running a fan does not remove secondhand smoke.",
+        },
+        incense_candles: {
+          title: "Incense and candles",
+          impact:
+            "Burning agarbatti, dhoop, scented candles, or mosquito coils creates concentrated indoor smoke and ultrafine particles right at breathing height.",
+          action:
+            "Use incense/dhoop sparingly in a well-vented spot rather than closed bedrooms, and prefer liquid/physical mosquito screens instead of smoke coils overnight.",
+        },
+        cleaning_products: {
+          title: "Cleaning products & sprays",
+          impact:
+            "Strong chemical sprays, bleach mixtures, aerosols, and scented air fresheners release irritating volatile gases without actually cleaning the air.",
+          action:
+            "Use mild fragrance-free soap solutions with a damp cloth, never mix bleach with ammonia/acid cleaners, and store chemicals tightly sealed.",
+        },
+        dust_construction: {
+          title: "Dust & indoor/nearby construction",
+          impact:
+            "Dry sweeping and indoor renovation sanding kick settled coarse and fine dust particles straight back into lungs.",
+          action:
+            "Switch from dry broom sweeping to damp mopping and wet cloth dusting, leave dusty shoes at the entryway, and wash bedding covers periodically.",
+        },
+        poor_ventilation: {
+          title: "Poor ventilation & trapped dampness",
+          impact:
+            "Closed unventilated bathrooms and damp corners trap cooking odors, CO2, and mold spores that irritate allergies and airways.",
+          action:
+            "Run bathroom/kitchen exhaust fans after use, dry damp towels thoroughly outdoors, and fix dripping leaks early.",
+        },
       },
-    ],
-    mythsTitle: "What to avoid",
-    myths: [
-      {
-        id: "avoid-ozone",
-        title: "Avoid ozone-generating air cleaners",
-        detail:
-          "Devices advertised as 'ozone purifiers' or unverified ionizers can emit lung-irritating ozone indoors.",
+      purifierTitle: "Air Purifier & Filtration Guidance",
+      purifierSubtitle:
+        "Neutral, physics-based guidance—never brand promotion, unverified claims, or unsafe ozone emitters.",
+      purifierMedicalNote:
+        "Reminder: HEPA filtration lowers airborne indoor particles as part of clean-air hygiene; it is not a medical device or cure for respiratory illness.",
+      purifiers: {
+        hepa_basics: {
+          title: "HEPA filtration and its limits",
+          detail:
+            "Mechanical True HEPA (H13/H14) media physically captures airborne dust, smoke, and fine PM2.5 particles passing through the fan.",
+          caveat:
+            "Limitation: HEPA alone does not capture gases like CO or NO2—only substantial activated carbon helps slightly with odors/VOCs, and no purifier cleans particles sitting in unventilated adjacent rooms.",
+        },
+        cadr_room_size: {
+          title: "CADR and matching room size",
+          detail:
+            "Check the unit's Clean Air Delivery Rate (CADR, m³/h) against your closed bedroom or study floor area so air cycles smoothly multiple times per hour without deafening fan noise.",
+          caveat:
+            "An undersized purifier in a large open hall or with open exterior doors moves too little clean air to keep up.",
+        },
+        filter_maintenance: {
+          title: "Filter maintenance and replacement",
+          detail:
+            "Vacuum or gently wash the outer mesh pre-filter every 1–2 weeks to clear heavy Indian household lint and dust, and replace saturated main HEPA filters on schedule.",
+          caveat:
+            "Clogged HEPA filters choke airflow quietly while continuing to spin the fan; sealed replacement budgets matter when choosing a unit.",
+        },
+        ozone_avoidance: {
+          title: "Avoid ozone-generating air cleaners",
+          detail:
+            "Devices marketed as 'ozone purifiers', UV-ozone lamps, or unverified bipolar ionizers can release ozone gas indoors.",
+          caveat:
+            "Safety rule: Ozone directly irritates airways and worsens asthma even indoors—stick purely to mechanical HEPA filtration.",
+        },
+        houseplant_reality: {
+          title: "Why houseplants cannot clean room air",
+          detail:
+            "Common potted plants add greenery, but controlled indoor studies show normal room plant counts do not meaningfully lower PM2.5 or particulate smoke.",
+          caveat: "Avoid overwatering soil indoors as wet potting mix can encourage mold growth.",
+        },
       },
-      {
-        id: "houseplants-limit",
-        title: "Do not rely on houseplants to clean room air",
-        detail:
-          "Indoor plants brighten a home, but studies show they do not meaningfully remove particulate pollution in normal occupied rooms.",
+      roomsTitle: "Room-by-Room Practical Tips",
+      roomsSubtitle: "Affordable steps tailored to how Indian households use each space.",
+      rooms: {
+        living_room: {
+          title: "Living room",
+          focus: "Entryway dust control & shared air",
+          tips: [
+            "Keep an entryway shoe rack and washable doormat so outdoor road dust is not tracked across sofas and rugs.",
+            "Prefer damp mopping and wipe TV/fan blades gently with a wet cloth instead of feather dusters.",
+          ],
+          modeNote: {
+            open_cross_ventilate:
+              "Outdoor AQI allows short cross-breezes through shared hall windows when street traffic is quiet.",
+            cautious_selective:
+              "Keep street-facing hall windows closed during peak traffic; air out briefly away from road fumes.",
+            keep_closed_vent_cooking:
+              "Keep main entrance gaps sealed with a door sweep and keep balcony sliders closed.",
+            uncertain_stale_or_missing:
+              "Avoid propping the main corridor/balcony door open all afternoon until a fresh reading is verified.",
+          },
+        },
+        bedroom: {
+          title: "Bedroom",
+          focus: "Cleanest sleep zone (8+ hours/day)",
+          tips: [
+            "Never burn mosquito coils, dhoop, or scented candles inside bedrooms before sleep.",
+            "Wash pillowcases and curtains regularly; if using one purifier in the home, prioritize closing the bedroom door and running it there overnight.",
+          ],
+          modeNote: {
+            open_cross_ventilate:
+              "Brief evening/morning airing before sleep is comfortable if neighborhood smoke is absent.",
+            cautious_selective:
+              "Close traffic-facing bedroom windows at night and keep bedroom fabrics dusted.",
+            keep_closed_vent_cooking:
+              "Keep bedroom windows shut 24/7 during Poor–Severe air and concentrate HEPA filtration here for overnight rest.",
+            uncertain_stale_or_missing:
+              "Keep windows shut overnight rather than risking unverified early-morning neighborhood smoke drift.",
+          },
+        },
+        kitchen: {
+          title: "Kitchen",
+          focus: "Highest indoor smoke spike zone",
+          tips: [
+            "Start the exhaust fan or chimney 1–2 minutes before lighting oil/ghee tadka and run it for several minutes after finishing.",
+            "Use lids on boiling pots and clean greasy exhaust mesh filters monthly so suction remains strong.",
+          ],
+          modeNote: {
+            open_cross_ventilate:
+              "Exhaust plus open kitchen window clears cooking particles fast while keeping living areas comfortable.",
+            cautious_selective:
+              "Keep the interior door toward living/bedrooms shut while running the kitchen exhaust fan outdoors.",
+            keep_closed_vent_cooking:
+              "Always exhaust cooking smoke outdoors anyway (cooking fumes can spike higher than Poor outdoor air), then shut the kitchen window once smoke clears.",
+            uncertain_stale_or_missing:
+              "Never cook without exhaust/venting in a sealed room; contain cooking fumes to the kitchen only.",
+          },
+        },
+        children_room: {
+          title: "Children's room",
+          focus: "Developing lungs & low-dust play floor",
+          tips: [
+            "Keep soft stuffed toys minimal and washable so settled floor dust does not stir up during floor play.",
+            "Avoid fragranced aerosol sprays, incense smoke, and dry sweeping while children are inside.",
+          ],
+          modeNote: {
+            open_cross_ventilate:
+              "Safe for brief fresh-air exchange away from dusty play areas; damp-wipe study desks daily.",
+            cautious_selective:
+              "Prioritize indoor calm play on dusty afternoons and avoid leaving busy-street windows open.",
+            keep_closed_vent_cooking:
+              "Keep windows closed cleanly, keep children indoors from high outdoor pollution, and run clean HEPA filtration if available.",
+            uncertain_stale_or_missing:
+              "Keep the room smoke-free and clean with damp mopping while checking nearby stations for fresher updates.",
+          },
+        },
+        work_study: {
+          title: "Work / study area",
+          focus: "Alertness without stuffiness or chemical odors",
+          tips: [
+            "Place desks away from strong printer/toner heat and unvented hallway smoke.",
+            "Use a simple silent fan for comfort and take brief hydration breaks cleanly away from indoor sprays.",
+          ],
+          modeNote: {
+            open_cross_ventilate:
+              "Short 10-minute window breaks keep indoor CO2 comfortable and focus sharp.",
+            cautious_selective:
+              "Crack a clean-side window briefly between study sessions rather than leaving street-side vents open all day.",
+            keep_closed_vent_cooking:
+              "Keep windows shut, prevent stuffiness by gently circulating clean interior room air, and avoid incense/candles near desks.",
+            uncertain_stale_or_missing:
+              "Keep study doors closed during kitchen cooking so food smoke does not settle in the workspace.",
+          },
+        },
       },
-    ],
+      routineTitle: "Daily Indoor Routine",
+      routineSubtitle:
+        "Simple repeatable habits across your household's day (never a forecast of outdoor air quality).",
+      routineHonestyNote:
+        "Transparency note: Routine blocks reflect practical home chores—they do not predict whether outdoor AQI is better or worse at those hours.",
+      routine: {
+        morning: {
+          label: "Morning",
+          windowHint: "Reset & floor care",
+          practice:
+            "Check Today's fresh station status before deciding on window airing; complete damp mopping and wipe dusty surfaces instead of dry broom sweeping.",
+        },
+        cooking_hours: {
+          label: "Cooking hours",
+          windowHint: "Breakfast, lunch & dinner prep",
+          practice:
+            "Run kitchen exhaust/chimney every time frying or tadka starts, close connecting bedroom doors, and wipe oil-mist surfaces afterward.",
+        },
+        afternoon: {
+          label: "Afternoon",
+          windowHint: "Entryway & dust control",
+          practice:
+            "Keep dusty footwear at the entrance, keep road-side doors closed if street dust kicks up, and dry laundry outdoors away from active burning.",
+        },
+        evening: {
+          label: "Evening",
+          windowHint: "Source control",
+          practice:
+            "Skip indoor mosquito coils and heavy dhoop/incense smoke inside living areas; vacuum purifier pre-filters on weekly check days.",
+        },
+        night: {
+          label: "Night",
+          windowHint: "Clean sleep preparation",
+          practice:
+            "Keep bedroom combustion zero, close windows facing busy streets or uncertain outdoor readings, and run a maintained HEPA filter overnight if used.",
+        },
+      },
+    },
   },
   choices: {
     title: "Better Choices",
@@ -1163,7 +1489,7 @@ export const enDictionary: TranslationDictionary = {
   },
   footer: {
     promise: "VayuSetu (वायुसेतु) — Bilingual, privacy-first, zero fabricated AQI data",
-    phaseLabel: "Phase 6: Smart Air Day Planner",
+    phaseLabel: "Phase 7: Indoor Air Coach",
     serviceLabel: "API Health",
     serviceChecking: "Checking...",
     serviceOk: "Online",
