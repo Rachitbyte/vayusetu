@@ -1282,42 +1282,423 @@ export const enDictionary: TranslationDictionary = {
   choices: {
     title: "Better Choices",
     subtitle:
-      "Lower-emission daily habits for communities, paired with honest context on personal exposure.",
+      "Practical everyday decisions that help lower community emissions and waste—paired honestly with personal air-exposure safety.",
     distinctionTitle: "Lower emissions vs. lower personal exposure",
     distinctionBody:
-      "Choosing public transport, carpooling, or combining errands reduces tailpipe emissions for your city—even though standing at a busy roadside bus stop may still have higher short-term exhaust exposure than being inside a closed cabin. VayuSetu never labels a route 'cleaner' without verified route-level data.",
-    optionsTitle: "Practical everyday choices",
-    options: [
-      {
-        id: "public-transit",
-        title: "Use metro, bus, or carpooling when practical",
-        detail:
-          "Fewer single-occupant vehicles reduce urban PM2.5 and NO2 emissions across shared corridors.",
-        caveat: "Consider a well-fitting N95/N99 mask on high-pollution roadside commutes.",
+      "Choosing public transport, carpooling, or combining errands reduces tailpipe emissions for your city—even though standing at a busy roadside stop or walking alongside traffic may still expose you to higher local smoke than an indoor space. Personal exposure and emission reduction are separate decisions.",
+    personalizedTitle: "Personalized Recommendations for Your Area",
+    personalizedSubtitle:
+      "Connects your selected CPCB station, dominant pollutant, and Smart Air Day Planner priority cleanly to today's commute and outdoor decisions.",
+    selectLocationCta: "Select or change location on Today",
+    plannerAlignmentLabel: "Smart Air Day Planner priority",
+    particulateAlert:
+      "Particulate alert (PM2.5/PM10 dominant): prioritize respiratory protection (well-fitted N95 mask indoors-to-transit, minimal roadside exertion) alongside any lower-emission travel choice.",
+    focusByKey: {
+      no_station: {
+        badge: "Location not selected",
+        headline: "General low-emission choices only — local outdoor exposure is unverified.",
+        body: "Low-waste household habits and cutting unnecessary trips make sense anytime. Before open-air walking or cycling commutes, select your area on Today to check verified CPCB air quality.",
       },
-      {
-        id: "stop-idling",
-        title: "Switch off engines at long signals and pickups",
-        detail:
-          "Turning off vehicle engines during stops longer than 30 seconds avoids unnecessary fuel burn and localized exhaust near schools and markets.",
+      unavailable_aqi: {
+        badge: "Official AQI unavailable",
+        headline:
+          "Community emission choices remain useful, while outdoor exposure stays unconfirmed.",
+        body: "Avoid assuming current street air is clean when fewer than 3 synchronized CPCB pollutants are reported. Prefer indoor energy/smoke savings today and wear protection near dusty roads.",
       },
-      {
-        id: "combine-errands",
-        title: "Combine short errands into one trip",
-        detail:
-          "Cold-start vehicle trips produce disproportionately higher emissions per kilometre. Batching errands saves fuel and reduces neighbourhood exhaust.",
+      unavailable_aqi_high_subindex: {
+        badge: "Caution: elevated pollutant (> 200)",
+        headline: "Prioritize reducing outdoor exposure over open-air commuting today.",
+        body: "Although overall AQI is incomplete, at least one reported sub-index exceeds 200. Postpone avoidable road trips or switch open walks/cycling to enclosed transit.",
       },
-      {
-        id: "no-burning",
-        title: "Avoid burning garden waste or trash",
-        detail:
-          "Open burning of dry leaves, plastics, or waste creates intense local smoke spikes that affect nearby homes immediately.",
+      stale_data: {
+        badge: "Stale outdoor reading (> 6h)",
+        headline: "Do not rely on outdated (> 6h) station data to judge open-air commutes.",
+        body: "Keep lower-emission household and errand-batching habits active, and refresh a nearby monitor before long outdoor walking or cycling trips.",
       },
-    ],
-    actionLogTitle: "Local Action Log",
-    actionLogEmpty:
-      "Interactive completion tracking and local summary counts will activate in Phase 8 alongside deterministic recommendations. All entries stay on this device.",
-    actionLogPrivacy: "Saved locally in your browser only — no account or cloud tracking.",
+      clean_air_habits: {
+        badge: "Good / Satisfactory context",
+        headline:
+          "Current verified CPCB band supports active lower-emission commuting on calmer lanes.",
+        body: "Walking short errands, cycling in bike-safe lanes, and metro/bus rides all help reduce local tailpipe fumes right now—avoiding direct diesel exhaust corridors.",
+      },
+      moderate_balance: {
+        badge: "Moderately Polluted (101–200)",
+        headline:
+          "Choose enclosed low-emission transit and batch errands rather than heavy roadside exertion.",
+        body: "Public buses/metro and carpooling trim neighborhood exhaust while limiting intense breathing next to busy traffic.",
+      },
+      high_aqi_protection: {
+        badge: "Poor to Severe outdoor air",
+        headline:
+          "Protect your lungs first — do not swap vehicle trips for unmasked open-air walking or cycling.",
+        body: "Cutting unnecessary travel and combining essential errands remain valuable, while essential commuting should move inside closed buses/metro/carpools paired with a fitted N95 mask.",
+      },
+    },
+    commutingTitle: "Cleaner Commuting",
+    commutingSubtitle:
+      "Practical travel alternatives—showing benefits honestly alongside safety and outdoor AQI limits.",
+    commuteStatuses: {
+      supportive: "Supportive now",
+      caution: "Use caution",
+      avoid: "Avoid open exposure",
+      unverified: "Verify local AQI",
+    },
+    commuteLabels: {
+      whatItIs: "What it is",
+      whenItMakesSense: "When it makes sense",
+      practicalBenefit: "Practical benefit",
+      safetyLimitation: "Safety & limitations",
+      currentExposureNote: "Exposure context today",
+    },
+    commuting: {
+      walk_short: {
+        title: "Walking for suitable short journeys",
+        whatItIs:
+          "Replacing short local trips (500 m–2 km) with walking instead of firing up a two-wheeler or car.",
+        whenItMakesSense:
+          "When footpaths exist, outdoor CPCB AQI is Good/Satisfactory, and temperatures are safe.",
+        practicalBenefit:
+          "Eliminates cold-start tailpipe exhaust and noise along residential lanes.",
+        safetyLimitation:
+          "Avoid unmasked brisk walking along high-traffic dusty roads or during Poor–Severe outdoor air; prioritize footpath safety.",
+        byBand: {
+          good: "Good/Satisfactory air supports short neighborhood walks on quieter side streets.",
+          moderate: "Keep walks brief along calm interior lanes; skip busy junctions if sensitive.",
+          high_pollution:
+            "Avoid open walking during Poor–Severe AQI unless short and unavoidable with a well-fitted N95 mask.",
+          stale_or_missing:
+            "Station status is stale or unavailable — avoid long roadside walks until fresh local AQI is verified.",
+        },
+      },
+      cycle_practical: {
+        title: "Cycling where safe and practical",
+        whatItIs:
+          "Using a bicycle for 2–6 km neighborhood errands, college, or office links where road geometry permits.",
+        whenItMakesSense:
+          "During verified Good/Satisfactory air along low-speed streets or dedicated cycle tracks in mild weather.",
+        practicalBenefit:
+          "Zero direct tailpipe emissions, affordable upkeep, and easy parking near markets.",
+        safetyLimitation:
+          "Never recommended without strict road-safety gear (helmet, lights, calm lanes), and avoid cycling in Poor–Severe AQI when rapid deep breathing draws more particles into lungs.",
+        byBand: {
+          good: "Suitable on safer low-traffic streets while avoiding heavy diesel corridors.",
+          moderate:
+            "Pace effort gently to avoid heavy breathing, and pick backstreets over highway intersections.",
+          high_pollution:
+            "Avoid cycling outdoors today — heavy breathing during Poor–Severe pollution elevates lung dose significantly.",
+          stale_or_missing:
+            "Verify fresh air quality first before relying on cycling along busy urban corridors.",
+        },
+      },
+      public_transport: {
+        title: "Public transport (buses and metro)",
+        whatItIs:
+          "Choosing metro rail, city buses, or electric feeder shuttles instead of solo private cars or two-wheelers.",
+        whenItMakesSense:
+          "Regular office, college, or city-wide commutes across congested urban corridors.",
+        practicalBenefit:
+          "Carries many commuters per trip, easing road congestion and fuel burn across busy routes.",
+        safetyLimitation:
+          "Platform waits or bus stops beside busy roads can still expose commuters to roadside dust; carry an N95 mask on Poor–Severe days.",
+        byBand: {
+          good: "Comfortable everyday default for longer urban trips.",
+          moderate:
+            "Metro or closed-window AC buses help cut roadside exhaust exposure while lowering total city emissions.",
+          high_pollution:
+            "Preferred over open two-wheelers; wear a fitted N95 mask while walking to and waiting at stops.",
+          stale_or_missing:
+            "Practical default over open two-wheelers when live outdoor AQI status is uncertain.",
+        },
+      },
+      carpooling: {
+        title: "Carpooling & shared rides",
+        whatItIs:
+          "Sharing daily school drops or office rides among neighbors, colleagues, or parents on similar routes.",
+        whenItMakesSense:
+          "Where public transit is sparse or for multi-passenger school/office runs.",
+        practicalBenefit:
+          "Replaces multiple single-occupant vehicles with one occupied trip, easing gate-hour idling.",
+        safetyLimitation:
+          "Requires coordination and keeping windows closed with cabin recirculation during smoky traffic bottlenecks.",
+        byBand: {
+          good: "Helps reduce neighborhood congestion around schools and workplaces.",
+          moderate: "Use interior cabin recirculation inside slow traffic signals.",
+          high_pollution:
+            "Safer enclosure than two-wheelers when essential travel cannot move to metro/bus; verify clean cabin air filter.",
+          stale_or_missing:
+            "Reduces unnecessary vehicle trips cleanly without forcing prolonged open-air exposure.",
+        },
+      },
+      combine_errands: {
+        title: "Combining multiple errands into one trip",
+        whatItIs:
+          "Batching groceries, pharmacy stops, banking, and school pickups into one planned loop.",
+        whenItMakesSense: "Any household running frequent neighborhood errands through the week.",
+        practicalBenefit:
+          "Eliminates repeated cold-engine starts, which produce higher fuel burn and emissions per kilometer.",
+        safetyLimitation:
+          "Requires a little planning upfront and carrying reusable cloth bags so extra trips are not needed.",
+        byBand: {
+          good: "Saves time and fuel even when air quality is comfortable.",
+          moderate: "Cuts repeat trips past congested markets and traffic junctions.",
+          high_pollution:
+            "Directly lowers how often household members step into Poor–Severe outdoor air.",
+          stale_or_missing: "Reduces both vehicle trips and unverified outdoor road exposure.",
+        },
+      },
+      avoid_unnecessary_trips: {
+        title: "Avoiding unnecessary vehicle journeys",
+        whatItIs:
+          "Replacing avoidable vehicle trips with phone/digital tasks, deliveries batched less often, or flexible timing.",
+        whenItMakesSense:
+          "Non-urgent errands, remote-capable workdays, or high-pollution advisories.",
+        practicalBenefit:
+          "Prevents avoidable tailpipe exhaust, brake/tire wear, and road dust resuspension completely.",
+        safetyLimitation:
+          "Not every workday or family duty can stay remote—focus purely on genuinely optional trips.",
+        byBand: {
+          good: "Keeps neighborhood lanes quieter and lowers everyday fuel expenses.",
+          moderate: "Cutting discretionary drives eases evening congestion buildup.",
+          high_pollution:
+            "Top priority action today: skipping non-essential travel lowers both emissions and personal breathing risk.",
+          stale_or_missing:
+            "Prudent choice whenever outdoor air quality cannot be verified as clean.",
+        },
+      },
+    },
+    habitsTitle: "Sustainable Daily Habits",
+    habitsSubtitle:
+      "Practical, budget-friendly habits suited to Indian apartments and independent homes.",
+    habits: {
+      electricity_save: {
+        title: "Reduce unnecessary electricity consumption",
+        detail:
+          "Switch off fans, lights, geysers, and standby stabilizers/chargers when rooms are empty.",
+        practicalStep:
+          "Set AC cooling comfortably around 24–26 °C with ceiling fans rather than overcooling empty rooms.",
+      },
+      efficient_appliances: {
+        title: "Use energy-efficient appliances",
+        detail:
+          "When replacing worn appliances, prefer high star-rated BLDC fans, LED bulbs, and inverter models suited to room size.",
+        practicalStep:
+          "Keep refrigerator coils and AC dust filters clean so motors draw less power without strain.",
+      },
+      avoid_idling: {
+        title: "Avoid unnecessary vehicle idling",
+        detail:
+          "Turn off car and scooter engines during red lights longer than 30 seconds, railway crossings, or school pickups.",
+        practicalStep:
+          "Never warm up an idle vehicle inside basement garages or beside ground-floor windows.",
+      },
+      reduce_waste: {
+        title: "Reduce everyday household waste",
+        detail:
+          "Smaller kitchen and packaging waste loads reduce landfill methane, open-dump fires, and collection trips.",
+        practicalStep:
+          "Plan weekly fresh-produce quantities so food waste stays low and wet waste can be composted where feasible.",
+      },
+      reuse_repair: {
+        title: "Reuse and repair household items",
+        detail:
+          "Repair footwear, small kitchen appliances, furniture, and fans locally instead of discarding them early.",
+        practicalStep:
+          "Reusing sturdy steel/glass containers cuts repeat manufacturing and packaging demand.",
+      },
+      durable_products: {
+        title: "Choose durable, repairable items",
+        detail:
+          "Favor sturdy long-life household tools, cookware, and textiles over fragile disposable alternatives.",
+        practicalStep:
+          "Check spare-part availability (like purifier pre-filters or gasket rings) before buying.",
+      },
+      less_packaging: {
+        title: "Reduce unnecessary packaging",
+        detail:
+          "Prefer refill packs, local loose staples in reusable containers, and larger shared family sizes over single-serve sachets.",
+        practicalStep:
+          "Keep folded cloth jholas near the front door and inside two-wheeler storage.",
+      },
+    },
+    householdTitle: "Cleaner Household Choices",
+    householdSubtitle:
+      "Cutting direct local smoke, chemical fumes, and equipment inefficiencies safely—without unverified product claims.",
+    household: {
+      no_waste_burning: {
+        title: "Avoid burning leaves, plastic, or household waste",
+        detail:
+          "Open burning of dry garden leaves, cartons, or plastics releases dense, acrid smoke straight into neighbors' windows.",
+        caveat:
+          "Hand waste to segregated municipal collection or compost dry garden leaves instead of setting small pile fires.",
+      },
+      zero_indoor_smoke: {
+        title: "Keep homes free of tobacco, coils, and excess smoke",
+        detail:
+          "Ban indoor smoking, cut back closed-room agarbatti/dhoop smoke, and prefer net screens over smoke mosquito coils.",
+        caveat:
+          "Smoke hangs indoors long after odor fades—source elimination works better than masking sprays.",
+      },
+      cleaner_cooking: {
+        title: "Choose lower-emission cooking practices",
+        detail:
+          "Cook primarily with clean LPG/induction/electric stoves paired with working kitchen exhaust rather than smoky solid fuels indoors.",
+        caveat:
+          "Cover boiling pots with lids and keep burner flames blue and clean-burning through regular servicing.",
+      },
+      responsible_cleaning: {
+        title: "Use household cleaners safely & sparingly",
+        detail:
+          "Clean floors and counters with water, mild soap, and damp mops instead of heavily fragranced chemical clouds.",
+        caveat:
+          "Never mix bleach with acid or ammonia cleaners—that releases dangerous toxic fumes immediately.",
+      },
+      maintain_appliances_vehicles: {
+        title: "Maintain home appliances and vehicles on schedule",
+        detail:
+          "Clean kitchen chimney baffles, service two-wheelers/cars on time, keep tires properly inflated, and keep valid PUC checks.",
+        caveat:
+          "Well-maintained engines and fans run cleaner, last longer, and consume less fuel or power.",
+      },
+      reduce_aerosols: {
+        title: "Avoid unnecessary aerosol sprays",
+        detail:
+          "Skip room deodorizers, aerosol air fresheners, and heavy spray insecticides inside bedrooms; open clean exhaust or fix moisture sources instead.",
+        caveat: "Scented room sprays add chemical VOCs without purifying dust or smoke.",
+      },
+    },
+    consumptionTitle: "Responsible Consumption",
+    consumptionSubtitle:
+      "Neutral, non-commercial principles to reduce manufacturing pollution and urban waste streams.",
+    consumption: {
+      buy_needed_only: {
+        title: "Buy only what you truly need",
+        detail:
+          "Pausing impulse purchases prevents unused plastics, textiles, and electronics from entering high-waste landfills.",
+      },
+      reuse_repair_items: {
+        title: "Prioritize reuse & local repair",
+        detail:
+          "Support neighborhood tailors, cobblers, and appliance repair shops to extend product lifespans affordably.",
+      },
+      durable_goods: {
+        title: "Pick durable over disposable",
+        detail:
+          "Choose stainless steel bottles, tiffins, cloth bags, and washable towels rather than disposable cups and wipes.",
+      },
+      cut_single_use: {
+        title: "Cut single-use plastics & cutlery",
+        detail:
+          "Keep a compact steel bottle and spoon/bag ready for office lunches and takeaway runs.",
+      },
+      segregate_waste: {
+        title: "Segregate wet, dry, and hazardous waste",
+        detail:
+          "Keep two clean bins (organic wet waste vs. clean dry recyclables) plus separate safe storage for e-waste, batteries, and expired medicines.",
+      },
+      responsible_recycling: {
+        title: "Recycle and dispose responsibly",
+        detail:
+          "Pass clean paper, glass, metal, and authorized e-waste to registered kabadi/municipal recyclers—never burn scrap.",
+      },
+    },
+    everydayTitle: "Everyday Action Plan",
+    everydaySubtitle:
+      "Five small, high-priority habits across the day. Optional checkmarks stay strictly in your browser.",
+    everydayResetLabel: "Reset today's checklist",
+    everydayProgressLabel: "completed today",
+    everydayPrivacyNote:
+      "Saved locally in this browser only — no login, no server tracking, and no GPS history.",
+    everyday: {
+      morning: {
+        timeLabel: "Morning",
+        actionTitle: "Check verified CPCB AQI before travel & home airing",
+        detail:
+          "Pair damp floor cleaning with quick verification on Today before setting outdoor plans.",
+        byExposureMode: {
+          general:
+            "Check Today's nearby station before planning open-air walks or long outdoor errands.",
+          low_risk:
+            "Outdoor band is supportive — open cross-windows briefly if street smoke is low, and carry a cloth bag.",
+          moderate_caution:
+            "Keep road-facing windows shut against morning rush traffic and switch to enclosed transit.",
+          high_protection:
+            "Keep windows closed, keep workouts inside, and skip non-essential outdoor stops.",
+          stale:
+            "Refresh Today's station reading first rather than assuming morning air matches last night's update.",
+        },
+      },
+      commuting: {
+        timeLabel: "During commuting",
+        actionTitle: "Avoid idling & combine stops sensibly",
+        detail: "Switch off engines at red signals > 30s and batch market pickups in one loop.",
+        byExposureMode: {
+          general:
+            "Choose metro/bus or shared rides where practical and keep an N95 mask handy for dusty junctions.",
+          low_risk:
+            "Walk or cycle on calm, footpath-safe lanes for short trips, or ride transit for longer links.",
+          moderate_caution:
+            "Favor closed buses/metro or carpools over long unmasked waits beside exhaust traffic.",
+          high_protection:
+            "Use enclosed transit with a well-fitted N95 mask for urgent commutes; avoid open cycling/walking.",
+          stale:
+            "Favor enclosed transit over open two-wheelers until a fresher local reading is checked.",
+        },
+      },
+      work_school: {
+        timeLabel: "At work or school",
+        actionTitle: "Cut paper, single-use items & standby power",
+        detail:
+          "Use reusable steel bottles/lunchboxes and power down monitors or classroom fans when leaving.",
+        byExposureMode: {
+          general:
+            "Keep reusable water/lunch gear in your bag and shut down idle workstation power strips.",
+          low_risk:
+            "Walk nearby lunch errands cleanly in calm lanes without disposable takeout packaging.",
+          moderate_caution:
+            "Take breaks in smoke-free spaces away from parking bays and idling delivery vans.",
+          high_protection:
+            "Keep outdoor recess/breaks indoors and avoid organizing smoky open outdoor drills.",
+          stale:
+            "Focus on energy savings and reusable bottles while checking fresh afternoon AQI updates.",
+        },
+      },
+      home: {
+        timeLabel: "At home",
+        actionTitle: "Cook with exhaust & keep waste segregated",
+        detail:
+          "Run kitchen chimney/exhaust before frying, segregate wet/dry bins, and skip aerosols.",
+        byExposureMode: {
+          general:
+            "Exhaust kitchen cooking smoke directly outdoors and keep wet/dry bins neatly separated.",
+          low_risk:
+            "Vent cooking steam outdoors and open non-roadside windows briefly to clear kitchen odors.",
+          moderate_caution:
+            "Shut interior doors from bedrooms while exhausting kitchen tadka outdoors.",
+          high_protection:
+            "Keep house smoke zero (no coils/incense), exhaust cooking strictly, and run maintained HEPA filtration if used.",
+          stale:
+            "Exhaust cooking smoke cleanly without propping traffic-facing balcony doors open all afternoon.",
+        },
+      },
+      evening: {
+        timeLabel: "Evening",
+        actionTitle: "Unplug idle loads & ensure zero open burning",
+        detail:
+          "Never burn dry leaves or trash outdoors, keep cloth bags ready by the door, and unplug idle chargers.",
+        byExposureMode: {
+          general:
+            "Prevent evening leaf/waste burning in your lane and pack reusable bags for tomorrow.",
+          low_risk:
+            "Calm evening park walks away from road rush help save vehicle trips while keeping exposure modest.",
+          moderate_caution:
+            "Keep evening family play indoors near traffic corridors and shut windows facing congested streets.",
+          high_protection:
+            "Stay indoors with bedrooms smoke-free, windows shut, and all non-essential travel postponed.",
+          stale:
+            "Keep bedroom windows closed overnight if fresh local readings remain unavailable.",
+        },
+      },
+    },
   },
   learn: {
     title: "Learn & Indian AQI Guide",
@@ -1489,7 +1870,7 @@ export const enDictionary: TranslationDictionary = {
   },
   footer: {
     promise: "VayuSetu (वायुसेतु) — Bilingual, privacy-first, zero fabricated AQI data",
-    phaseLabel: "Phase 7: Indoor Air Coach",
+    phaseLabel: "Phase 8: Better Choices",
     serviceLabel: "API Health",
     serviceChecking: "Checking...",
     serviceOk: "Online",

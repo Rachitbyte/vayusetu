@@ -93,7 +93,14 @@ export function App() {
             onNavigateToday={() => handleSelectSection("today")}
           />
         )}
-        {activeSection === "choices" && <BetterChoicesView t={t} />}
+        {activeSection === "choices" && (
+          <BetterChoicesView
+            t={t}
+            language={language}
+            snapshot={airLocation.activeSnapshot}
+            onNavigateToday={() => handleSelectSection("today")}
+          />
+        )}
         {activeSection === "learn" && <LearnView t={t} />}
       </main>
 

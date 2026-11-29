@@ -98,3 +98,11 @@
   1. Explicitly keep `indoorAqiMeasured: false` — never infer, estimate, or display an "indoor AQI" number from outdoor monitoring stations; outdoor AQI is used solely as ventilation/dilution context.
   2. Expose 4 explicit deterministic ventilation modes (`open_cross_ventilate`, `cautious_selective`, `keep_closed_vent_cooking`, `uncertain_stale_or_missing`), ensuring missing or `> 6h` stale outdoor data defaults conservatively (while preserving closed-window caution if last reported outdoor air was `Poor`/`Very Poor`/`Severe`).
   3. Cover all 6 household pollution sources, neutral mechanical HEPA/CADR/maintenance guidance (rejecting ozone generators and houseplant cleaning myths), all 5 room guides (`living_room`, `bedroom`, `kitchen`, `children_room`, `work_study`), and a 5-part general household routine with zero hourly air-quality forecasts.
+
+## 2026-11-29 — Phase 8 Better Choices (Emission Reduction vs. Personal Exposure Engine)
+
+- **Decision:** Implement `buildBetterChoicesPlan(snapshot)` in `src/lib/choices/choicesEngine.ts` (typed via `src/types/choices.ts`) composing `buildDailyPlannerPlan(snapshot)` so Personalized Recommendations and Cleaner Commuting align seamlessly with live CPCB AQI, dominant pollutant (`PM2.5`/`PM10`), freshness, and Smart Air Day Planner priorities.
+- **Safety & Anti-Fabrication Rules:**
+  1. Never conflate community emission reduction with personal exposure safety: open-air walking (`walk_short`) and cycling (`cycle_practical`) switch to `"avoid"` during `Poor`–`Severe` outdoor air (or when an individual sub-index exceeds `200`) and `"unverified"` when station data is stale or unavailable.
+  2. Never invent emission-reduction percentages, never recommend commercial product brands, and avoid unsupported claims about individual cleaning products or indoor sprays.
+  3. Everyday Action Plan (`Morning`, `During commuting`, `At work or school`, `At home`, `Evening`) stores optional today-only completion state strictly in browser `localStorage` (`vayusetu_daily_actions_v1`) with zero accounts or GPS history.

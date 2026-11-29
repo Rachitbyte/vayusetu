@@ -1,4 +1,15 @@
 import type {
+  CommuteContextBand,
+  CommuteExposureStatus,
+  CommuteOptionId,
+  EverydayActionItem,
+  EverydayStepId,
+  HouseholdChoiceId,
+  PersonalizedFocusKey,
+  ResponsibleConsumptionId,
+  SustainableHabitId,
+} from "../types/choices";
+import type {
   IndoorPurifierTopicId,
   IndoorRoomId,
   IndoorRoutinePeriodId,
@@ -348,11 +359,83 @@ export interface TranslationDictionary {
     subtitle: string;
     distinctionTitle: string;
     distinctionBody: string;
-    optionsTitle: string;
-    options: GuidanceItem[];
-    actionLogTitle: string;
-    actionLogEmpty: string;
-    actionLogPrivacy: string;
+    personalizedTitle: string;
+    personalizedSubtitle: string;
+    selectLocationCta: string;
+    plannerAlignmentLabel: string;
+    particulateAlert: string;
+    focusByKey: Record<
+      PersonalizedFocusKey,
+      {
+        badge: string;
+        headline: string;
+        body: string;
+      }
+    >;
+    commutingTitle: string;
+    commutingSubtitle: string;
+    commuteStatuses: Record<CommuteExposureStatus, string>;
+    commuteLabels: {
+      whatItIs: string;
+      whenItMakesSense: string;
+      practicalBenefit: string;
+      safetyLimitation: string;
+      currentExposureNote: string;
+    };
+    commuting: Record<
+      CommuteOptionId,
+      {
+        title: string;
+        whatItIs: string;
+        whenItMakesSense: string;
+        practicalBenefit: string;
+        safetyLimitation: string;
+        byBand: Record<CommuteContextBand, string>;
+      }
+    >;
+    habitsTitle: string;
+    habitsSubtitle: string;
+    habits: Record<
+      SustainableHabitId,
+      {
+        title: string;
+        detail: string;
+        practicalStep: string;
+      }
+    >;
+    householdTitle: string;
+    householdSubtitle: string;
+    household: Record<
+      HouseholdChoiceId,
+      {
+        title: string;
+        detail: string;
+        caveat: string;
+      }
+    >;
+    consumptionTitle: string;
+    consumptionSubtitle: string;
+    consumption: Record<
+      ResponsibleConsumptionId,
+      {
+        title: string;
+        detail: string;
+      }
+    >;
+    everydayTitle: string;
+    everydaySubtitle: string;
+    everydayResetLabel: string;
+    everydayProgressLabel: string;
+    everydayPrivacyNote: string;
+    everyday: Record<
+      EverydayStepId,
+      {
+        timeLabel: string;
+        actionTitle: string;
+        detail: string;
+        byExposureMode: Record<EverydayActionItem["exposureMode"], string>;
+      }
+    >;
   };
   learn: {
     title: string;
