@@ -26,9 +26,10 @@ export const DATAGOV_ATTRIBUTION = "Central Pollution Control Board (CPCB) via d
 
 const SNAPSHOT_TTL_MS = 8 * 60 * 1000; // 8 minutes
 const SNAPSHOT_STALE_GRACE_MS = 30 * 60 * 1000; // 30 minutes fallback if upstream errors
-const REQUEST_TIMEOUT_MS = 8_500;
+const REQUEST_TIMEOUT_MS = 12_000;
 const PAGE_LIMIT = 5000;
 const MAX_PAGES = 3;
+const DATAGOV_USER_AGENT = "VayuSetu/0.1.0 (AirQualityAssistant; +https://vayusetu2026.vercel.app)";
 
 export interface DataGovRawRecord {
   country?: unknown;
@@ -253,6 +254,25 @@ class UpstreamError extends Error {
   }
 }
 
+function sanitizeErrorSnippet(text: string): string {
+  return text
+    .replace(/api-key=[^&\s"']+/gi, "api-key=[REDACTED]")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 200);
+}
+
+function extractNetworkCauseCode(err: unknown): string | undefined {
+  if (!err || typeof err !== "object") return undefined;
+  const cause = (err as { cause?: unknown }).cause;
+  if (cause && typeof cause === "object") {
+    const code = (cause as { code?: unknown }).code;
+    if (typeof code === "string" && code.length > 0) return code;
+  }
+  const directCode = (err as { code?: unknown }).code;
+  return typeof directCode === "string" && directCode.length > 0 ? directCode : undefined;
+}
+
 async function fetchDataGovPage(
   apiKey: string,
   offset: number,
@@ -264,35 +284,120 @@ async function fetchDataGovPage(
   url.searchParams.set("limit", String(PAGE_LIMIT));
   url.searchParams.set("offset", String(offset));
 
+  console.info(
+    JSON.stringify({
+      event: "datagov_fetch_start",
+      resourceId: DATAGOV_RESOURCE_ID,
+      offset,
+      limit: PAGE_LIMIT,
+      keyPresent: apiKey.length > 0,
+      keyLength: apiKey.length,
+    })
+  );
+
   let response: Response;
   try {
     response = await fetchFn(url, {
       method: "GET",
-      headers: { Accept: "application/json" },
+      headers: {
+        Accept: "application/json",
+        "User-Agent": DATAGOV_USER_AGENT,
+      },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
   } catch (err) {
-    if (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) {
+    const errName = err instanceof Error ? err.name : "UnknownError";
+    const errMsg = err instanceof Error ? err.message : "unknown";
+    const causeCode = extractNetworkCauseCode(err);
+
+    console.error(
+      JSON.stringify({
+        event: "datagov_fetch_network_error",
+        errName,
+        errMsg: sanitizeErrorSnippet(errMsg),
+        causeCode: causeCode ?? null,
+      })
+    );
+
+    if (errName === "TimeoutError" || errName === "AbortError") {
       throw new UpstreamError("timeout", "data.gov.in request timed out.");
     }
-    throw new UpstreamError("error", "Unable to reach data.gov.in.");
+    const suffix = causeCode ? ` (${causeCode})` : "";
+    throw new UpstreamError("error", `Unable to reach data.gov.in${suffix}.`);
   }
 
+  const contentType = response.headers.get("content-type") ?? "unknown";
+
   if (response.status === 429) {
+    console.error(JSON.stringify({ event: "datagov_upstream_429", status: 429, contentType }));
     throw new UpstreamError("rate_limited", "data.gov.in rate limit exceeded.");
   }
 
+  if (response.status === 401 || response.status === 403) {
+    const errText = await response.text().catch(() => "");
+    console.error(
+      JSON.stringify({
+        event: "datagov_upstream_auth_error",
+        status: response.status,
+        contentType,
+        bodyPreview: sanitizeErrorSnippet(errText),
+      })
+    );
+    throw new UpstreamError("error", `data.gov.in rejected the request (HTTP ${response.status}).`);
+  }
+
   if (!response.ok) {
+    const errText = await response.text().catch(() => "");
+    console.error(
+      JSON.stringify({
+        event: "datagov_upstream_http_error",
+        status: response.status,
+        contentType,
+        bodyPreview: sanitizeErrorSnippet(errText),
+      })
+    );
     throw new UpstreamError("error", `data.gov.in returned status ${response.status}.`);
   }
 
-  const text = await response.text();
+  let text: string;
+  try {
+    text = await response.text();
+  } catch (err) {
+    const errName = err instanceof Error ? err.name : "UnknownError";
+    if (errName === "TimeoutError" || errName === "AbortError") {
+      throw new UpstreamError("timeout", "data.gov.in response stream timed out.");
+    }
+    throw new UpstreamError("error", "Failed while reading data.gov.in response.");
+  }
+
   if (text.length > 8 * 1024 * 1024) {
     throw new UpstreamError("error", "data.gov.in response exceeded safety size limit.");
   }
 
-  const parsed = JSON.parse(text) as DataGovApiPayload;
+  let parsed: DataGovApiPayload;
+  try {
+    parsed = JSON.parse(text) as DataGovApiPayload;
+  } catch {
+    console.error(
+      JSON.stringify({
+        event: "datagov_invalid_json",
+        status: response.status,
+        contentType,
+        bodyPreview: sanitizeErrorSnippet(text),
+      })
+    );
+    throw new UpstreamError("error", "data.gov.in returned a non-JSON response.");
+  }
+
   if (!parsed || !Array.isArray(parsed.records)) {
+    console.error(
+      JSON.stringify({
+        event: "datagov_unexpected_schema",
+        status: response.status,
+        contentType,
+        keys: parsed && typeof parsed === "object" ? Object.keys(parsed).slice(0, 10) : [],
+      })
+    );
     throw new UpstreamError("error", "Unexpected response structure from data.gov.in.");
   }
 

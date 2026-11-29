@@ -88,11 +88,14 @@ export async function handleApiRequest(request: Request, env: ServerEnv): Promis
       }
 
       const nearby = await service.getNearby(coords);
+      const primaryOk = nearby.providerStatuses.some(
+        (p) => p.provider === "cpcb_datagov" && p.status === "ok"
+      );
       const httpStatus = nearby.status === "unavailable" ? 503 : 200;
       return jsonResponse(
         nearby,
         httpStatus,
-        httpStatus === 200 ? edgeCacheHeaders : { "Cache-Control": "no-store" }
+        httpStatus === 200 && primaryOk ? edgeCacheHeaders : { "Cache-Control": "no-store" }
       );
     }
 
@@ -107,7 +110,14 @@ export async function handleApiRequest(request: Request, env: ServerEnv): Promis
       }
 
       const searchResult = await service.searchLocations(query);
-      return jsonResponse(searchResult, 200, edgeCacheHeaders);
+      const primaryOk = searchResult.providerStatuses.some(
+        (p) => p.provider === "cpcb_datagov" && p.status === "ok"
+      );
+      return jsonResponse(
+        searchResult,
+        200,
+        primaryOk ? edgeCacheHeaders : { "Cache-Control": "no-store" }
+      );
     }
 
     if (url.pathname.startsWith("/api/air/station/")) {
