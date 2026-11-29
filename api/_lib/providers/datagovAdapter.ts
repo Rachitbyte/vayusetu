@@ -204,8 +204,24 @@ export function buildSnapshotFromDataGovStation(
 ): AirQualitySnapshot {
   const nowMs = options.nowMs ?? Date.now();
   const freshness = classifyFreshness(station.observedAt, nowMs);
-  const derived = deriveCpcbAqiFromSubIndices(station.pollutants);
+
+  // Exclude pollutant rows whose timestamp lags >6h behind the station's latest observation
+  const stationObsMs = station.observedAt ? Date.parse(station.observedAt) : NaN;
+  const synchronizedPollutants = Number.isNaN(stationObsMs)
+    ? []
+    : station.pollutants.filter((r) => {
+        const rowMs = Date.parse(r.observedAt);
+        return !Number.isNaN(rowMs) && stationObsMs - rowMs <= 6 * 60 * 60 * 1000;
+      });
+
+  const derived = deriveCpcbAqiFromSubIndices(synchronizedPollutants, station.observedAt);
   const warnings = [...station.warnings, ...derived.warnings];
+
+  if (synchronizedPollutants.length < station.pollutants.length && station.observedAt) {
+    warnings.push(
+      "Some pollutant rows had older timestamps than the station update and were excluded from AQI calculation."
+    );
+  }
 
   if (options.staleCachedFallback) {
     warnings.push("Serving last cached CPCB snapshot because upstream API was unreachable.");

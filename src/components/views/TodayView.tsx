@@ -2,13 +2,18 @@ import { useRef } from "react";
 import type { useAirLocation } from "../../features/air-data/useAirLocation";
 import type { Language, NavSection, TranslationDictionary } from "../../i18n/types";
 import {
+  CPCB_CORE_POLLUTANTS,
   formatDistanceKm,
   formatObservedTimestamp,
   formatPollutantCode,
   getAqiCategoryBadgeClass,
+  type CoreCpcbPollutantCode,
 } from "../../lib/format/airFormat";
 import type { Confidence, Freshness } from "../../types/air";
+import { AqiScaleBar } from "../air-quality/AqiScaleBar";
+import { HealthPrecautionsCard } from "../air-quality/HealthPrecautionsCard";
 import { LocationControl } from "../air-quality/LocationControl";
+import { PollutantBreakdown } from "../air-quality/PollutantBreakdown";
 import { StationComparisonList } from "../air-quality/StationComparisonList";
 import { Button } from "../common/Button";
 import { Card } from "../common/Card";
@@ -53,6 +58,10 @@ function confidenceToTone(confidence: Confidence): StatusTone {
     default:
       return "neutral";
   }
+}
+
+function isCorePollutant(code: string | undefined): code is CoreCpcbPollutantCode {
+  return code !== undefined && (CPCB_CORE_POLLUTANTS as readonly string[]).includes(code);
 }
 
 export function TodayView({ t, language, airLocation, onNavigate }: TodayViewProps) {
@@ -266,33 +275,25 @@ export function TodayView({ t, language, airLocation, onNavigate }: TodayViewPro
                     )}
                   </div>
 
-                  {activeSnapshot.pollutants.length > 0 && (
-                    <div className="mt-4 border-t border-[var(--vs-border)] pt-3">
-                      <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--vs-text-muted)]">
-                        {t.today.pollutantsPreviewLabel}
+                  <div className="mt-4 border-t border-[var(--vs-border)] pt-4">
+                    <AqiScaleBar t={t} activeCategory={activeSnapshot.officialAqiCategory} />
+                  </div>
+
+                  <div className="mt-3 rounded-lg border border-[var(--vs-border)] bg-[var(--vs-surface)] px-3.5 py-2.5 text-xs">
+                    {isCorePollutant(activeSnapshot.dominantPollutant) ? (
+                      <p className="leading-relaxed text-[var(--vs-text-secondary)]">
+                        <strong className="text-[var(--vs-text)]">
+                          {t.today.dominantPollutantReasonTitle} (
+                          {formatPollutantCode(activeSnapshot.dominantPollutant)}):
+                        </strong>{" "}
+                        {t.today.pollutantInfo[activeSnapshot.dominantPollutant].whyItMatters}
                       </p>
-                      <ul className="mt-2 flex flex-wrap gap-2">
-                        {activeSnapshot.pollutants.map((reading) => (
-                          <li
-                            key={reading.pollutant}
-                            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--vs-border)] bg-[var(--vs-surface)] px-2.5 py-1 text-xs"
-                          >
-                            <span className="font-semibold text-[var(--vs-text)]">
-                              {formatPollutantCode(reading.pollutant)}
-                            </span>
-                            <span className="font-medium text-[var(--vs-primary)]">
-                              {reading.value}
-                            </span>
-                            <span className="text-[11px] text-[var(--vs-text-muted)]">
-                              {reading.valueKind === "cpcb_sub_index"
-                                ? t.today.subIndexUnitShort
-                                : reading.unit}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                    ) : (
+                      <p className="leading-relaxed text-[var(--vs-text-muted)]">
+                        {t.today.dominantPollutantUnavailableNote}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 {/* Mandatory Provenance Metadata */}
@@ -385,6 +386,18 @@ export function TodayView({ t, language, airLocation, onNavigate }: TodayViewPro
               </div>
             )}
           </Card>
+
+          {!isLoading && activeSnapshot && (
+            <>
+              <HealthPrecautionsCard
+                t={t}
+                aqi={activeSnapshot.officialAqi}
+                category={activeSnapshot.officialAqiCategory}
+                freshness={activeSnapshot.freshness}
+              />
+              <PollutantBreakdown t={t} snapshot={activeSnapshot} />
+            </>
+          )}
 
           {!isLoading && nearbyData && activeSnapshot && nearbyData.nearbyStations.length > 1 && (
             <StationComparisonList

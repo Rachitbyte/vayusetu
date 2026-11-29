@@ -1,5 +1,16 @@
 import type { IndianAqiCategory, PollutantCode, PollutantReading } from "../../src/types/air.js";
 
+const DOMINANT_TIE_PRIORITY: Record<PollutantCode, number> = {
+  pm25: 7,
+  pm10: 6,
+  no2: 5,
+  o3: 4,
+  co: 3,
+  so2: 2,
+  nh3: 1,
+  bc: 0,
+};
+
 export function classifyIndianAqiCategory(aqi: number): IndianAqiCategory {
   if (aqi <= 50) return "Good";
   if (aqi <= 100) return "Satisfactory";
@@ -18,9 +29,21 @@ export interface DerivedCpcbAqiResult {
 
 /**
  * Derives overall Indian National AQI from validated CPCB pollutant sub-indices (`0-500`).
- * Enforces CPCB's rule: minimum 3 distinct pollutants with at least one of PM2.5 or PM10.
+ * Enforces CPCB's rule: minimum 3 distinct pollutants with at least one of PM2.5 or PM10,
+ * and requires a valid station observation timestamp.
  */
-export function deriveCpcbAqiFromSubIndices(readings: PollutantReading[]): DerivedCpcbAqiResult {
+export function deriveCpcbAqiFromSubIndices(
+  readings: PollutantReading[],
+  observedAt?: string | null
+): DerivedCpcbAqiResult {
+  if (!observedAt || Number.isNaN(Date.parse(observedAt))) {
+    return {
+      warnings: [
+        "Overall CPCB AQI withheld because station observation timestamp is missing or invalid.",
+      ],
+    };
+  }
+
   const subIndices = readings.filter((r) => r.valueKind === "cpcb_sub_index");
   if (subIndices.length === 0) {
     return {
@@ -41,7 +64,11 @@ export function deriveCpcbAqiFromSubIndices(readings: PollutantReading[]): Deriv
 
   let top = subIndices[0];
   for (const reading of subIndices) {
-    if (reading.value > top.value) {
+    if (
+      reading.value > top.value ||
+      (reading.value === top.value &&
+        DOMINANT_TIE_PRIORITY[reading.pollutant] > DOMINANT_TIE_PRIORITY[top.pollutant])
+    ) {
       top = reading;
     }
   }

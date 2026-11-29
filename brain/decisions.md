@@ -70,3 +70,14 @@
 
 - **Decision:** Keep browser geolocation coordinates strictly in ephemeral React state (`useAirLocation`) and never write raw `latitude`/`longitude` to `localStorage`. On manual station selection from `/api/air/search`, query `/api/air/nearby` with the selected station's coordinates so the user also sees nearby alternative monitors within `25 km` and can switch between them.
 - **Reason:** Satisfies privacy-by-default rules (`master.md` §1.7 & §5.2) while preserving `Refresh`, `AbortController` request cancellation, and cross-tab station persistence during the current browser session.
+
+## 2026-11-29 — Phase 5 CPCB AQI Hardening & Pollutant Interpretation
+
+- **Backend AQI Calculation Audit (`cpcbAqi.ts` & `datagovAdapter.ts`):**
+  1. Require a valid observation timestamp (`observedAt`) before deriving overall AQI so undated readings never produce an unverified headline score.
+  2. Filter out station pollutant rows whose `last_update` lags more than `6 hours` behind the station's newest observation timestamp before applying the `>= 3` pollutants (including `PM2.5` or `PM10`) CPCB rule.
+  3. Apply a deterministic health-impact tie-break (`PM2.5 > PM10 > NO2 > O3 > CO > SO2 > NH3`) when two sub-indices share the maximum value.
+- **UI Interpretation (`AqiScaleBar`, `PollutantBreakdown`, `HealthPrecautionsCard`):**
+  1. Display the 6 CPCB National AQI bands (`Good`, `Satisfactory`, `Moderately Polluted`, `Poor`, `Very Poor`, `Severe`) while keeping the internal API literal `"Moderate"` backward-compatible.
+  2. Render all 7 CPCB pollutants (`PM2.5`, `PM10`, `NO2`, `SO2`, `CO`, `O3`, `NH3`) explicitly—distinguishing `CPCB Sub-Index (0–500)` from raw concentrations and showing `Unavailable (NA)` for missing pollutants rather than hiding them.
+  3. Show CPCB category health precautions strictly as non-diagnostic public-health guidance paired with stale-data (`> 6h`), missing-AQI, medical, and outdoor-vs-indoor caveats.

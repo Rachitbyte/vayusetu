@@ -44,6 +44,88 @@ export function formatObservedTimestamp(isoString: string, lang: Language): stri
   }
 }
 
+export const CPCB_CORE_POLLUTANTS: readonly PollutantCode[] = [
+  "pm25",
+  "pm10",
+  "no2",
+  "so2",
+  "co",
+  "o3",
+  "nh3",
+] as const;
+
+export type CoreCpcbPollutantCode = "pm25" | "pm10" | "no2" | "so2" | "co" | "o3" | "nh3";
+
+export interface CpcbBandMeta {
+  category: IndianAqiCategory;
+  range: string;
+  min: number;
+  max: number;
+  swatchHex: string;
+  segmentClass: string;
+}
+
+export const CPCB_AQI_BANDS: readonly CpcbBandMeta[] = [
+  {
+    category: "Good",
+    range: "0–50",
+    min: 0,
+    max: 50,
+    swatchHex: "#15803d",
+    segmentClass: "bg-[#16a34a] dark:bg-[#15803d]",
+  },
+  {
+    category: "Satisfactory",
+    range: "51–100",
+    min: 51,
+    max: 100,
+    swatchHex: "#65a30d",
+    segmentClass: "bg-[#84cc16] dark:bg-[#65a30d]",
+  },
+  {
+    category: "Moderate",
+    range: "101–200",
+    min: 101,
+    max: 200,
+    swatchHex: "#ca8a04",
+    segmentClass: "bg-[#eab308] dark:bg-[#ca8a04]",
+  },
+  {
+    category: "Poor",
+    range: "201–300",
+    min: 201,
+    max: 300,
+    swatchHex: "#ea580c",
+    segmentClass: "bg-[#f97316] dark:bg-[#ea580c]",
+  },
+  {
+    category: "Very Poor",
+    range: "301–400",
+    min: 301,
+    max: 400,
+    swatchHex: "#dc2626",
+    segmentClass: "bg-[#ef4444] dark:bg-[#dc2626]",
+  },
+  {
+    category: "Severe",
+    range: "401–500",
+    min: 401,
+    max: 500,
+    swatchHex: "#991b1b",
+    segmentClass: "bg-[#b91c1c] dark:bg-[#991b1b]",
+  },
+] as const;
+
+export function classifySubIndexCategory(value: number): IndianAqiCategory {
+  const rounded = Math.round(value);
+  if (rounded <= 50) return "Good";
+  if (rounded <= 100) return "Satisfactory";
+  if (rounded <= 200) return "Moderate";
+  if (rounded <= 300) return "Poor";
+  if (rounded <= 400) return "Very Poor";
+  return "Severe";
+}
+
 export function getAqiCategoryBadgeClass(category: IndianAqiCategory | undefined): string {
   switch (category) {
     case "Good":

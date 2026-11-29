@@ -131,6 +131,41 @@ export interface TranslationDictionary {
       "Good" | "Satisfactory" | "Moderate" | "Poor" | "Very Poor" | "Severe",
       string
     >;
+    aqiScaleTitle: string;
+    aqiScaleCurrentMarker: string;
+    dominantPollutantReasonTitle: string;
+    dominantPollutantUnavailableNote: string;
+    pollutantBreakdownTitle: string;
+    pollutantBreakdownSubtitle: string;
+    pollutantDominantBadge: string;
+    pollutantUnavailable: string;
+    pollutantUnavailableNote: string;
+    pollutantSubIndexUnit: string;
+    pollutantRangeLabel: string;
+    pollutantInfo: Record<
+      "pm25" | "pm10" | "no2" | "so2" | "co" | "o3" | "nh3",
+      {
+        name: string;
+        shortDesc: string;
+        whyItMatters: string;
+      }
+    >;
+    precautions: {
+      title: string;
+      subtitle: string;
+      nonMedicalNote: string;
+      limitationNote: string;
+      staleNote: string;
+      unavailableTitle: string;
+      unavailableBody: string;
+      byCategory: Record<
+        "Good" | "Satisfactory" | "Moderate" | "Poor" | "Very Poor" | "Severe",
+        {
+          headline: string;
+          steps: string[];
+        }
+      >;
+    };
     alternativesTitle: string;
     alternativesSubtitle: string;
     plannerTitle: string;

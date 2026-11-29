@@ -24,7 +24,7 @@ React + Vite + TS UI    api/_lib/router.ts & Validation
 
 ## 2. Architectural Boundaries
 
-- **Frontend (`src/`):** Pure presentation, state (`useAirLocation`, `usePreferences`), localization dictionaries, and client-side `localStorage` preferences/action log. Calls `/api/health`, `/api/air/nearby`, and `/api/air/search` via `src/features/air-data/airApi.ts` with `AbortController` cancellation. Never holds API keys, calls external AQI providers/Gemini directly, or persists exact GPS coordinates.
+- **Frontend (`src/`):** Pure presentation, state (`useAirLocation`, `usePreferences`), localization dictionaries (`src/i18n/`), formatting/CPCB classification helpers (`src/lib/format/airFormat.ts`), Phase 5 interpretation views (`AqiScaleBar`, `PollutantBreakdown`, `HealthPrecautionsCard`), and client-side `localStorage` preferences/action log. Calls `/api/health`, `/api/air/nearby`, and `/api/air/search` via `src/features/air-data/airApi.ts` with `AbortController` cancellation. Never holds API keys, calls external AQI providers/Gemini directly, or persists exact GPS coordinates.
 - **Serverless API (`api/*.ts` + `api/_lib/`):** Public endpoints reside in `api/*.ts` (e.g., `api/health.ts`) while shared helpers, adapters, schemas, deterministic rules, and Gemini proxy logic reside in `api/_lib/` (ignored as standalone routes by Vercel so Hobby function limits stay clean).
 - **Local Dev Parity (`vite.config.ts`):** `localApiDevPlugin` forwards `/api/*` requests during `npm run dev` to `api/_lib/router.ts` using Vite's `ssrLoadModule`.
 - **Shared Contracts (`src/types/`):** Normalized interfaces (`MonitoringStation`, `AirQualitySnapshot`, `PollutantReading`, `HealthResponse`) ensure frontend and backend share identical data shapes.

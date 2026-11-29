@@ -160,10 +160,130 @@ export const enDictionary: TranslationDictionary = {
     aqiCategories: {
       Good: "Good",
       Satisfactory: "Satisfactory",
-      Moderate: "Moderate",
+      Moderate: "Moderately Polluted",
       Poor: "Poor",
       "Very Poor": "Very Poor",
       Severe: "Severe",
+    },
+    aqiScaleTitle: "CPCB National AQI Scale (0–500)",
+    aqiScaleCurrentMarker: "Current band",
+    dominantPollutantReasonTitle: "Why the dominant pollutant matters",
+    dominantPollutantUnavailableNote:
+      "Dominant pollutant is withheld because this station update lacks valid CPCB sub-indices.",
+    pollutantBreakdownTitle: "Pollutant Breakdown (7 CPCB Pollutants)",
+    pollutantBreakdownSubtitle:
+      "Reported values from data.gov.in CPCB stations are 0–500 pollutant sub-indices (not raw µg/m³ or mg/m³ concentrations).",
+    pollutantDominantBadge: "Dominant pollutant",
+    pollutantUnavailable: "Unavailable (NA)",
+    pollutantUnavailableNote: "Not reported in this station update.",
+    pollutantSubIndexUnit: "CPCB Sub-Index",
+    pollutantRangeLabel: "Station min–max sub-index",
+    pollutantInfo: {
+      pm25: {
+        name: "Fine Particulate Matter",
+        shortDesc:
+          "Microscopic particles (≤ 2.5 µm) from vehicle exhaust, biomass burning, and industry.",
+        whyItMatters:
+          "PM2.5 is small enough to travel deep into the lungs and bloodstream, making it the primary driver of respiratory discomfort in urban India.",
+      },
+      pm10: {
+        name: "Coarse Particulate Matter",
+        shortDesc: "Inhalable dust and particles (≤ 10 µm) from roads, construction, and dry wind.",
+        whyItMatters:
+          "High PM10 irritates the nose, throat, and upper airways, especially near dusty roads and construction sites.",
+      },
+      no2: {
+        name: "Nitrogen Dioxide",
+        shortDesc:
+          "Combustion gas emitted mainly by road traffic, diesel generators, and industry.",
+        whyItMatters:
+          "NO2 can inflame airways and worsen asthma symptoms, especially along busy traffic corridors.",
+      },
+      so2: {
+        name: "Sulfur Dioxide",
+        shortDesc: "Gas produced by coal or heavy fuel burning and industrial boilers.",
+        whyItMatters:
+          "SO2 irritates the respiratory tract quickly, particularly for people with asthma or chronic bronchitis.",
+      },
+      co: {
+        name: "Carbon Monoxide",
+        shortDesc: "Colorless gas from incomplete fuel combustion in vehicles and generators.",
+        whyItMatters:
+          "Elevated CO reduces oxygen delivery in the blood and is risky near dense traffic idling or poorly vented spaces.",
+      },
+      o3: {
+        name: "Ground-Level Ozone",
+        shortDesc:
+          "Formed when sunlight reacts with vehicle and industrial gases, often in afternoons.",
+        whyItMatters:
+          "Ozone can irritate lung tissue and make deep breathing uncomfortable during afternoon outdoor exercise.",
+      },
+      nh3: {
+        name: "Ammonia",
+        shortDesc: "Alkaline gas linked to agriculture, waste decay, and industrial processes.",
+        whyItMatters:
+          "NH3 irritates eyes and airways at elevated levels and reacts in the air to form secondary PM2.5 particles.",
+      },
+    },
+    precautions: {
+      title: "Health Precautions",
+      subtitle: "Simple, non-diagnostic steps based on the CPCB National AQI category.",
+      nonMedicalNote:
+        "General public-health guidance based on CPCB advisories — not a medical diagnosis or personal treatment plan. Consult a qualified clinician if anyone has breathing difficulty.",
+      limitationNote:
+        "Station values measure outdoor ambient air around the monitor and do not reflect indoor smoke, kitchen emissions, or direct roadside exhaust.",
+      staleNote:
+        "Caution: this station observation is over 6 hours old (stale), so current outdoor conditions may have changed.",
+      unavailableTitle: "Precautions limited — official AQI unavailable",
+      unavailableBody:
+        "This station currently lacks enough synchronized CPCB pollutants (minimum 3 including PM2.5 or PM10) to compute an official overall AQI. Stay cautious if visible haze, smoke, or road dust is present and inspect a nearby station.",
+      byCategory: {
+        Good: {
+          headline: "Minimal impact for most people.",
+          steps: [
+            "Outdoor walking, cycling, and normal ventilation are generally comfortable.",
+            "Continue following regular outdoor dust precautions near busy roads or construction.",
+          ],
+        },
+        Satisfactory: {
+          headline: "Minor breathing discomfort possible for sensitive individuals.",
+          steps: [
+            "Most people can continue routine outdoor activity.",
+            "People with asthma, lung, or heart conditions should watch for coughing or shortness of breath.",
+          ],
+        },
+        Moderate: {
+          headline:
+            "Breathing discomfort possible for children, older adults, and people with lung or heart disease.",
+          steps: [
+            "Sensitive groups should shorten prolonged or heavy outdoor exertion.",
+            "Prefer lower-traffic streets or mornings/evenings when particulate smoke is lower, and keep windows closed if outdoor smoke enters.",
+          ],
+        },
+        Poor: {
+          headline:
+            "Breathing discomfort likely on prolonged exposure; added strain for heart conditions.",
+          steps: [
+            "Reduce prolonged or intense outdoor workouts, especially for children, elders, and asthma patients.",
+            "Consider a well-fitted N95/KN95 mask during longer traffic commutes and keep indoor cooking smoke well-vented safely.",
+          ],
+        },
+        "Very Poor": {
+          headline: "Respiratory illness risk rises on prolonged exposure.",
+          steps: [
+            "Move vigorous exercise indoors and keep outdoor time brief for children, older adults, and sensitive groups.",
+            "Keep outdoor smoky air out by shutting windows during peaks and use a well-fitted N95 mask if outdoor travel is necessary.",
+          ],
+        },
+        Severe: {
+          headline:
+            "Affects healthy people as well and poses serious risk to respiratory or heart patients.",
+          steps: [
+            "Avoid all outdoor physical exertion and stay indoors as much as practical, especially sensitive groups.",
+            "Wear a well-fitted N95/FFP2 mask for unavoidable outdoor trips and follow medical action plans immediately if symptoms appear.",
+          ],
+        },
+      },
     },
     alternativesTitle: "Other nearby monitoring stations",
     alternativesSubtitle:
@@ -332,7 +452,7 @@ export const enDictionary: TranslationDictionary = {
       {
         id: "moderate",
         range: "101–200",
-        label: "Moderate",
+        label: "Moderately Polluted",
         summary:
           "May cause breathing discomfort to people with lung or heart conditions, children, and older adults.",
         swatchHex: "#ca8a04",
@@ -470,7 +590,7 @@ export const enDictionary: TranslationDictionary = {
   },
   footer: {
     promise: "VayuSetu (वायुसेतु) — Bilingual, privacy-first, zero fabricated AQI data",
-    phaseLabel: "Phase 4: Live Location & Station Matching",
+    phaseLabel: "Phase 5: AQI & Pollutant Interpretation",
     serviceLabel: "API Health",
     serviceChecking: "Checking...",
     serviceOk: "Online",
