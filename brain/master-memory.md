@@ -2,7 +2,7 @@
 
 > **Product Name:** VayuSetu (वायुसेतु) — supersedes earlier working title `SaansSaathi` in `master.md`
 > **Last Updated:** 2026-11-29
-> **Current Phase:** Phase 4 complete — awaiting live device verification & approval for Phase 5
+> **Current Phase:** Phase 6 complete — awaiting live device verification & approval for Phase 7
 
 ## 1. Product Purpose & Core Promise
 
@@ -27,8 +27,8 @@ VayuSetu is a bilingual (English + Hindi), location-aware, privacy-first urban a
 - [x] **Phase 2:** Provider Research & API Verification (`data.gov.in` live-verified across Ahmedabad & 290 Indian cities with sanitized fixtures; OpenAQ v3 spec documented, live test optional/pending `OPENAQ_API_KEY`)
 - [x] **Phase 3:** Provider Adapters & Normalized Data Layer (completed & verified live on Vercel `bom1`)
 - [x] **Phase 4:** Location Detection & Station Matching (completed & verified)
-- [x] **Phase 5:** AQI & Pollutant Interpretation (implemented & ready for live owner verification)
-- [ ] **Phase 6:** Deterministic Recommendation Engine
+- [x] **Phase 5:** AQI & Pollutant Interpretation (completed & verified live)
+- [x] **Phase 6:** Deterministic Recommendation Engine (implemented & ready for live owner verification)
 - [ ] **Phase 7:** Gemini Integration
 - [ ] **Phase 8:** Indoor Air, Better Choices & Action Log
 - [ ] **Phase 9:** Reliability, Privacy, Security & Accessibility
@@ -52,4 +52,4 @@ Per product-owner workflow (updated 2026-11-26):
 
 ## 6. Next Steps
 
-Push Phase 5 AQI & Pollutant Interpretation to GitHub, verify live deployment on `https://vayusetu2026.vercel.app/` across desktop, tablet, and mobile devices in English and Hindi, and await owner approval before starting **Phase 6 — Deterministic Recommendation Engine**.
+Push Phase 6 Smart Air Day Planner to GitHub, verify live deployment on `https://vayusetu2026.vercel.app/` across desktop, tablet, and mobile devices in English and Hindi, and await owner approval before starting **Phase 7 — Gemini Integration**.

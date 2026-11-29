@@ -15,6 +15,7 @@ import { HealthPrecautionsCard } from "../air-quality/HealthPrecautionsCard";
 import { LocationControl } from "../air-quality/LocationControl";
 import { PollutantBreakdown } from "../air-quality/PollutantBreakdown";
 import { StationComparisonList } from "../air-quality/StationComparisonList";
+import { SmartAirPlanner } from "../planner/SmartAirPlanner";
 import { Button } from "../common/Button";
 import { Card } from "../common/Card";
 import {
@@ -442,39 +443,9 @@ export function TodayView({ t, language, airLocation, onNavigate }: TodayViewPro
           </Card>
         </div>
 
-        {/* Smart Air Day Planner Shell (Deterministic Rules in Phase 6) */}
+        {/* Phase 6: Deterministic Smart Air Day Planner */}
         <div className="lg:col-span-5">
-          <Card ariaLabelledBy="planner-heading" className="h-full">
-            <div className="space-y-1.5">
-              <h2 id="planner-heading" className="text-lg font-semibold text-[var(--vs-text)]">
-                {t.today.plannerTitle}
-              </h2>
-              <p className="text-sm text-[var(--vs-text-secondary)]">{t.today.plannerSubtitle}</p>
-            </div>
-
-            <div className="mt-3 rounded-lg border border-[var(--vs-amber-border)] bg-[var(--vs-amber-bg)] p-3 text-xs text-[var(--vs-amber-text)]">
-              {t.today.plannerNotice}
-            </div>
-
-            <ul className="mt-4 space-y-3">
-              {t.today.plannerCategories.map((item) => (
-                <li
-                  key={item.id}
-                  className="rounded-lg border border-[var(--vs-border)] bg-[var(--vs-surface-subtle)]/60 p-3.5"
-                >
-                  <h3 className="text-sm font-semibold text-[var(--vs-text)]">{item.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--vs-text-secondary)]">
-                    {item.detail}
-                  </p>
-                  {item.caveat && (
-                    <p className="mt-2 text-[11px] font-medium text-[var(--vs-text-muted)]">
-                      {item.caveat}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </Card>
+          <SmartAirPlanner t={t} language={language} snapshot={activeSnapshot} />
         </div>
       </div>
     </div>

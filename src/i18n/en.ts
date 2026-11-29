@@ -290,39 +290,612 @@ export const enDictionary: TranslationDictionary = {
       "Stations within 25 km are kept separate by source—never averaged into a single number.",
     plannerTitle: "Smart Air Day Planner",
     plannerSubtitle:
-      "Deterministic daily recommendations (Phase 6) and plain-language AI explanations (Phase 7) will tailor these cards to your live station.",
-    plannerNotice:
-      "Activity cards below show the structured planner categories. Strong 'safe now' advice is withheld whenever readings are unavailable or stale.",
-    plannerCategories: [
-      {
-        id: "outdoor-exercise",
-        title: "Outdoor exercise & morning walks",
-        detail:
-          "Compares validated PM2.5/PM10 and official CPCB AQI band against exertion guidance before suggesting outdoor workouts.",
-        caveat: "Wait for live station freshness before intense outdoor activity.",
+      "Deterministic daily recommendations from verified CPCB AQI data (no hourly forecasts or fabricated scores).",
+    planner: {
+      summaryTitle: "Today's Air-Quality Summary",
+      noStationTitle: "No station selected yet",
+      noStationBody:
+        "Choose your city/area or tap Use my location to unlock CPCB AQI-based activity, timing, and indoor ventilation guidance.",
+      staleAlert:
+        "Stale station data (> 6h old): outdoor 'Recommended' labels are withheld so older readings are not treated as clean air right now.",
+      delayedAlert:
+        "Delayed observation (2–6h old): use live visual judgment (visible smoke or dust) alongside these recommendations.",
+      unavailableAqiAlert:
+        "Official overall CPCB AQI is unavailable because fewer than 3 synchronized pollutants (including PM2.5 or PM10) were reported. Personalized AQI-band recommendations cannot be generated.",
+      partialPollutantsNote:
+        "Partial pollutant report: fewer than all 7 core CPCB pollutants are included in this station update.",
+      missingCorePollutantsNote:
+        "Both PM2.5 and PM10 are currently missing from this station update, limiting particulate exposure assessment.",
+      priorities: {
+        no_station: {
+          headline: "Select a location to personalize today's air plan.",
+          summary:
+            "General baseline tips remain visible below without claiming local outdoor air is clean or polluted.",
+        },
+        unavailable_aqi: {
+          headline: "General precautions only — station AQI cannot be confirmed.",
+          summary:
+            "Try another nearby station within 25 km or avoid intense outdoor exertion if smoke or heavy road dust is visible.",
+        },
+        unavailable_aqi_high_subindex: {
+          headline: "Caution: at least one measured pollutant sub-index exceeds 200.",
+          summary:
+            "Even though overall CPCB AQI is incomplete, one reported pollutant is in the Poor or worse range—limit strenuous outdoor activity.",
+        },
+        stale_data: {
+          headline: "Verify fresh conditions before intense outdoor activity.",
+          summary:
+            "The latest station update is over 6 hours old. Refresh or switch to a fresher nearby monitor if available.",
+        },
+        good: {
+          headline: "Good air quality (0–50): comfortable for most outdoor routines.",
+          summary:
+            "Normal outdoor walks, exercise, children's play, and cross-ventilation are generally comfortable.",
+        },
+        satisfactory: {
+          headline: "Satisfactory air quality (51–100): light caution for sensitive groups.",
+          summary:
+            "Most routines can proceed normally; children, elders, and asthma patients should watch for minor symptoms.",
+        },
+        moderate: {
+          headline: "Moderately Polluted (101–200): pace outdoor exertion.",
+          summary:
+            "Reduce prolonged heavy exertion if sensitive, choose quieter streets over busy roads, and keep windows balanced.",
+        },
+        poor: {
+          headline: "Poor air quality (201–300): limit prolonged outdoor exertion.",
+          summary:
+            "Shift intense workouts indoors, shorten children's outdoor play, keep windows shut during peaks, and consider an N95 mask on traffic commutes.",
+        },
+        very_poor: {
+          headline: "Very Poor air quality (301–400): prioritize indoor protection.",
+          summary:
+            "Avoid strenuous outdoor activity, keep children and older adults indoors as far as practical, and run clean indoor filtration if available.",
+        },
+        severe: {
+          headline: "Severe air quality (401–500): stay indoors and minimize exposure.",
+          summary:
+            "Pause all non-essential outdoor activity, seal smoky drafts where safe, use a well-fitted N95/FFP2 mask for urgent trips, and seek care for symptoms.",
+        },
       },
-      {
-        id: "commute-travel",
-        title: "Commute & school travel",
-        detail:
-          "Surfaces practical exposure precautions and lower-emission options without inventing unverified traffic or route air scores.",
-        caveat: "Roadside exposure can differ from background monitoring stations.",
+      activitiesTitle: "Activity Recommendations",
+      activitiesSubtitle:
+        "Deterministic status per activity based strictly on verified CPCB category and freshness.",
+      statuses: {
+        recommended: "Recommended",
+        caution: "Use Caution",
+        avoid: "Avoid Outdoors",
+        limited: "Limited Data",
       },
-      {
-        id: "windows-ventilation",
-        title: "Windows & home ventilation",
-        detail:
-          "Balances outdoor particulate levels with indoor cooking or smoke sources before suggesting opening or closing windows.",
-        caveat: "Outdoor station readings do not measure air inside your home.",
+      reasonLabel: "Why",
+      alternativeLabel: "Alternative",
+      dominantNotes: {
+        particulate:
+          "Particulate pollution is dominant — prioritize dust/smoke protection and N95 filtration over cloth masks.",
+        ozone:
+          "Ground-level ozone is dominant — sunlight can heighten afternoon irritation during deep breathing.",
+        carbon_monoxide:
+          "Carbon monoxide is dominant — keep distance from idling traffic and enclosed vehicle exhaust.",
+        gas_irritant:
+          "Gaseous traffic/combustion pollutants lead this reading — avoid congested corridors.",
       },
-      {
-        id: "family-care",
-        title: "Household precautions",
-        detail:
-          "Provides cautious public-health guidance for children and older adults without making medical diagnoses.",
-        caveat: "Follow your doctor's advice if anyone has breathing symptoms.",
+      activities: {
+        morning_walk: {
+          title: "Morning walk or jogging",
+          variants: {
+            no_station: {
+              reason: "No station is selected yet to evaluate local outdoor walking conditions.",
+              alternative: "Select your area first, or walk gently away from traffic smoke.",
+            },
+            unavailable_aqi: {
+              reason:
+                "Overall CPCB AQI is missing for this station, so walking safety cannot be confirmed.",
+              alternative:
+                "Check a nearby alternative station or opt for indoor stretching/treadmill.",
+            },
+            unavailable_aqi_high_subindex: {
+              reason:
+                "Incomplete overall AQI, but at least one reported pollutant sub-index exceeds 200.",
+              alternative:
+                "Switch to a light indoor walk or stretch indoors until full fresh data returns.",
+            },
+            stale_precaution: {
+              reason: "Station data is over 6 hours old and may not reflect current morning air.",
+              alternative:
+                "Keep pace light, avoid smoky streets, or exercise indoors until refreshed.",
+            },
+            good: {
+              reason: "Verified CPCB AQI is Good (0–50) with minimal expected respiratory impact.",
+              alternative: "Prefer parks or low-traffic lanes to avoid vehicle tailpipe fumes.",
+            },
+            satisfactory: {
+              reason: "Air quality is Satisfactory (51–100); comfortable for most walkers.",
+              alternative: "Sensitive individuals can shorten intense jogging along busy roads.",
+            },
+            moderate: {
+              reason:
+                "Moderately Polluted air (101–200) increases inhaled dose during brisk jogging.",
+              alternative:
+                "Switch jogging to brisk walking in low-traffic parks and pause if coughing.",
+            },
+            poor: {
+              reason:
+                "Poor AQI (201–300) raises breathing discomfort during prolonged outdoor cardio.",
+              alternative:
+                "Move brisk walks or jogs indoors, or keep outdoor errands brief with a fitted N95 mask.",
+            },
+            very_poor: {
+              reason:
+                "Very Poor AQI (301–400) significantly elevates respiratory stress while breathing deeply.",
+              alternative: "Replace outdoor walks with indoor walking, yoga, or home cardio.",
+            },
+            severe: {
+              reason:
+                "Severe AQI (401–500) poses health risk even to healthy adults during outdoor exertion.",
+              alternative: "Skip outdoor walks today and stick to gentle indoor mobility.",
+            },
+          },
+        },
+        outdoor_exercise: {
+          title: "Outdoor exercise",
+          variants: {
+            no_station: {
+              reason: "Station data is needed before recommending heavy outdoor workouts.",
+              alternative: "Warm up indoors and load nearby station data first.",
+            },
+            unavailable_aqi: {
+              reason:
+                "Cannot confirm official CPCB AQI because required pollutants are incomplete.",
+              alternative: "Prefer indoor strength/cardio workouts until verified readings load.",
+            },
+            unavailable_aqi_high_subindex: {
+              reason:
+                "At least one measured pollutant exceeds a 200 sub-index despite missing overall AQI.",
+              alternative: "Avoid strenuous outdoor training and train indoors instead.",
+            },
+            stale_precaution: {
+              reason:
+                "Readings exceed 6 hours in age; heavy breathing could increase unverified exposure.",
+              alternative: "Keep workouts indoors or check an alternative live monitor nearby.",
+            },
+            good: {
+              reason: "Verified CPCB Good band supports normal outdoor sports and training.",
+              alternative: "Stay hydrated and avoid exercising beside idling heavy traffic.",
+            },
+            satisfactory: {
+              reason:
+                "Satisfactory (51–100) may cause minor discomfort for people with asthma during hard training.",
+              alternative:
+                "Build in extra recovery breaks or keep high-intensity sets indoors if sensitive.",
+            },
+            moderate: {
+              reason:
+                "Deep breathing during intense workouts increases particulate and gas uptake at 101–200.",
+              alternative:
+                "Moderate effort outdoors or shift heavy intervals to a well-ventilated indoor space.",
+            },
+            poor: {
+              reason:
+                "High ventilation rates during vigorous workouts amplify Poor (201–300) air harm.",
+              alternative: "Move training indoors with minimal indoor smoke or filtered air.",
+            },
+            very_poor: {
+              reason:
+                "Very Poor air (301–400) makes strenuous outdoor sport unsafe on prolonged exposure.",
+              alternative: "Perform low-to-moderate strength, core, or mobility sessions inside.",
+            },
+            severe: {
+              reason: "Severe AQI (401–500) warns against all outdoor physical exertion.",
+              alternative: "Rest or do light indoor stretching while keeping exertion modest.",
+            },
+          },
+        },
+        children_play: {
+          title: "Children's outdoor play",
+          variants: {
+            no_station: {
+              reason: "Local station verification is missing to advise outdoor play safety.",
+              alternative: "Check nearby AQI before long outdoor sports, or use indoor games.",
+            },
+            unavailable_aqi: {
+              reason:
+                "Children breathe faster per body weight and lack a verified CPCB AQI band here.",
+              alternative: "Favor indoor play or calm outdoor time away from dusty/smoky areas.",
+            },
+            unavailable_aqi_high_subindex: {
+              reason: "One or more measured pollutants exceed 200 even without a full AQI summary.",
+              alternative: "Keep active play indoors today as a precaution.",
+            },
+            stale_precaution: {
+              reason:
+                "Outdated (> 6h) station status prevents confirming safe outdoor play conditions.",
+              alternative: "Check a fresher nearby monitor or choose supervised indoor play.",
+            },
+            good: {
+              reason:
+                "Good AQI (0–50) is generally suitable for active playground and school play.",
+              alternative: "Wash hands and face after dusty playground activity.",
+            },
+            satisfactory: {
+              reason:
+                "Satisfactory (51–100) is comfortable for most children, except sensitive asthma cases.",
+              alternative: "Take short breaks if a child coughs, wheezes, or gets tired quickly.",
+            },
+            moderate: {
+              reason:
+                "Children with sensitive airways can feel discomfort during active play at 101–200.",
+              alternative:
+                "Shorten high-energy outdoor sports or move active play indoors for sensitive kids.",
+            },
+            poor: {
+              reason:
+                "Poor air (201–300) exposes actively playing children to elevated particulates.",
+              alternative:
+                "Shift outdoor sports and running games to indoor halls or home activities.",
+            },
+            very_poor: {
+              reason: "Very Poor air (301–400) increases respiratory irritation risk for children.",
+              alternative: "Organize indoor games, crafts, and calm indoor movement.",
+            },
+            severe: {
+              reason: "Severe AQI (401–500) affects even healthy children outdoors.",
+              alternative:
+                "Keep children indoors with windows closed and smoke sources eliminated.",
+            },
+          },
+        },
+        commute: {
+          title: "Commuting to work",
+          variants: {
+            no_station: {
+              reason: "Cannot tailor commute exposure precautions without a local monitor reading.",
+              alternative:
+                "Carry a mask if crossing congested dusty junctions; prefer public transit where practical.",
+            },
+            unavailable_aqi: {
+              reason:
+                "Official CPCB AQI is incomplete, and busy roads often concentrate localized exhaust.",
+              alternative:
+                "Choose enclosed/low-emission transit and keep a well-fitted N95 mask handy.",
+            },
+            unavailable_aqi_high_subindex: {
+              reason:
+                "High individual pollutant reading (> 200) indicates likely roadside irritation.",
+              alternative:
+                "Avoid open two-wheeler or heavy roadside walking without a fitted N95 mask.",
+            },
+            stale_precaution: {
+              reason:
+                "Monitor reading is over 6 hours old and traffic corridors vary sharply by hour.",
+              alternative:
+                "Prefer metro/bus/shared ride over open roadside waits and keep an N95 mask ready.",
+            },
+            good: {
+              reason:
+                "Good ambient AQI (0–50) supports walking, cycling, or public transit commutes.",
+              alternative:
+                "Pick quieter side streets when walking/cycling away from heavy diesel traffic.",
+            },
+            satisfactory: {
+              reason:
+                "Satisfactory ambient air (51–100), though busy traffic junctions can be dustier.",
+              alternative: "Keep a basic mask available if sensitive on long open-road waits.",
+            },
+            moderate: {
+              reason:
+                "Moderately Polluted air (101–200) plus kerbside exhaust adds up on long open commutes.",
+              alternative:
+                "Use metro/bus/carpool with closed vents near jams or wear an N95 mask on scooters.",
+            },
+            poor: {
+              reason:
+                "Poor AQI (201–300) creates heavy exposure on open two-wheelers or congested walks.",
+              alternative:
+                "Prefer enclosed public transit, work flexibly if possible, or wear a tight-fitting N95 mask.",
+            },
+            very_poor: {
+              reason: "Very Poor air (301–400) makes prolonged roadside travel taxing.",
+              alternative:
+                "Combine errands, reduce non-essential trips, use enclosed transit, and wear an N95 mask.",
+            },
+            severe: {
+              reason: "Severe air (401–500) creates high exposure during commuting.",
+              alternative:
+                "Avoid unnecessary travel or work remotely if feasible; wear an N95/FFP2 mask for essential trips.",
+            },
+          },
+        },
+        indoor_exercise: {
+          title: "Indoor exercise",
+          variants: {
+            no_station: {
+              reason:
+                "Without outdoor data, moderate indoor movement avoids unverified outdoor spikes.",
+              alternative: "Keep rooms smoke-free and stop if indoor stuffiness or symptoms occur.",
+            },
+            unavailable_aqi: {
+              reason: "Missing overall AQI makes indoor workouts the safer controllable baseline.",
+              alternative:
+                "Exercise after kitchen smoke clears; avoid burning incense during workouts.",
+            },
+            unavailable_aqi_high_subindex: {
+              reason:
+                "High outdoor sub-index (> 200) makes keeping workouts indoors the safer option.",
+              alternative:
+                "Keep doors/windows closed from heavy traffic side and maintain moderate pace.",
+            },
+            stale_precaution: {
+              reason: "Outdated outdoor data favors keeping structured fitness routines indoors.",
+              alternative: "Train at moderate intensity in a clean, smoke-free room.",
+            },
+            good: {
+              reason:
+                "Good outdoor AQI lets you open a window briefly while keeping workouts indoors.",
+              alternative: "Cross-ventilate gently away from cooking fumes.",
+            },
+            satisfactory: {
+              reason: "Safe indoor baseline while keeping indoor dust settled via damp mopping.",
+              alternative: "Use fan circulation without stirring dry floor dust.",
+            },
+            moderate: {
+              reason: "Better alternative than heavy outdoor exercise when AQI is 101–200.",
+              alternative:
+                "Keep workouts away from smoky kitchens and consider HEPA filtration if available.",
+            },
+            poor: {
+              reason: "Preferable to outdoor cardio when outdoor AQI reaches Poor (201–300).",
+              alternative:
+                "Run a properly sized HEPA purifier if available and keep outdoor doors shut.",
+            },
+            very_poor: {
+              reason:
+                "Safer alternative to outdoor workouts, though extreme exertion should stay moderate indoors.",
+              alternative:
+                "Choose moderate yoga, bodyweight strength, or stretching inside clean rooms.",
+            },
+            severe: {
+              reason:
+                "Severe outdoor air leaks indoors over time, so keep indoor breathing intensity modest.",
+              alternative: "Stick to gentle mobility/stretching rather than heavy indoor sprints.",
+            },
+          },
+        },
+        ventilation: {
+          title: "Ventilation & fresh-air timing",
+          variants: {
+            no_station: {
+              reason:
+                "Outdoor station data is missing to confirm whether opening windows improves indoor air.",
+              alternative:
+                "Always exhaust cooking smoke directly outdoors, and avoid wide window opening if hazy.",
+            },
+            unavailable_aqi: {
+              reason: "Cannot confirm clean outdoor dilution air when CPCB AQI is unavailable.",
+              alternative:
+                "Use kitchen exhaust during cooking and keep roadside windows closed during peak traffic.",
+            },
+            unavailable_aqi_high_subindex: {
+              reason:
+                "At least one pollutant sub-index exceeds 200, making wide open windows risky.",
+              alternative:
+                "Keep windows closed except brief kitchen smoke venting, and use filtration if available.",
+            },
+            stale_precaution: {
+              reason:
+                "Outdoor readings are over 6 hours old; current outdoor smoke may have shifted.",
+              alternative:
+                "Ventilate briefly only if outdoor air looks clear and smell-free, while venting cooking.",
+            },
+            good: {
+              reason:
+                "Good outdoor AQI (0–50) allows healthy cross-ventilation to clear indoor CO2 and odors.",
+              alternative: "Open cross-windows briefly, keeping mesh screens clean of road dust.",
+            },
+            satisfactory: {
+              reason:
+                "Satisfactory AQI (51–100) supports routine ventilation away from direct traffic bursts.",
+              alternative: "Air out rooms away from peak road rush or nearby burning.",
+            },
+            moderate: {
+              reason:
+                "With 101–200 AQI, wide-open windows all day can bring fine outdoor dust indoors.",
+              alternative:
+                "Keep windows mostly closed near busy roads; vent briefly only for cooking steam/smoke.",
+            },
+            poor: {
+              reason:
+                "Poor outdoor air (201–300) degrades indoor air quickly when windows remain wide open.",
+              alternative:
+                "Keep exterior windows shut; vent kitchen only during cooking, and use HEPA filtration.",
+            },
+            very_poor: {
+              reason: "Very Poor outdoor air (301–400) should be kept outside as much as possible.",
+              alternative:
+                "Keep windows closed, seal obvious gaps safely, and manage indoor smoke at the source.",
+            },
+            severe: {
+              reason: "Severe outdoor AQI (401–500) rapidly infiltrates unsealed rooms.",
+              alternative:
+                "Keep windows/balcony doors shut and run maintained HEPA purifiers if available.",
+            },
+          },
+        },
       },
-    ],
+      timelineTitle: "Time-of-Day Planning",
+      timelineHonestyNote:
+        "Honesty check: Monitoring stations report current or recent observations, not hourly forecasts. Guidance below pairs routine daily patterns with your current verified AQI status and never claims an hour is cleaner without time-specific measurements.",
+      timelineOzoneExtra:
+        "Current dominant pollutant is Ozone (O3): sunlight can drive higher afternoon ozone formation—favor shaded or indoor exertion.",
+      periods: {
+        morning: {
+          label: "Morning",
+          timeHint: "Early commute & household prep",
+          byVariant: {
+            general:
+              "Use baseline caution near busy morning school/work traffic until local AQI is loaded.",
+            stale:
+              "Station data is over 6 hours old — avoid assuming morning air is clean until refreshed.",
+            low_risk:
+              "Current verified category supports routine outdoor errands and calm walks away from congested junctions.",
+            moderate_risk:
+              "Keep heavy morning cardio shorter or pick low-traffic lanes; children and sensitive adults should pace effort.",
+            high_risk:
+              "Avoid outdoor morning jogs; use indoor exercise and wear a fitted N95 mask on morning commutes.",
+          },
+        },
+        afternoon: {
+          label: "Afternoon",
+          timeHint: "Midday errands & sun hours",
+          byVariant: {
+            general:
+              "Combine errands to reduce extra road trips and prioritize smoke-free indoor cooking ventilation.",
+            stale:
+              "Refresh station reading during midday before scheduling outdoor sports or opening all windows.",
+            low_risk:
+              "Generally comfortable for normal outdoor routines; stay hydrated and use shaded routes in warm sun.",
+            moderate_risk:
+              "Keep windows on busy road sides mostly shut and avoid vigorous afternoon exertion outdoors.",
+            high_risk:
+              "Stay indoors with windows closed; delay non-essential trips or use enclosed transport with N95 protection.",
+          },
+        },
+        evening: {
+          label: "Evening",
+          timeHint: "Return commute & peak traffic",
+          byVariant: {
+            general:
+              "Heavy evening road traffic often raises kerbside exhaust — avoid lingering at busy junctions.",
+            stale:
+              "Do not assume evening conditions match an observation older than 6 hours; recheck station timestamp.",
+            low_risk:
+              "Suitable for evening walks away from rush-hour arterial roads; damp-mop settled dust indoors.",
+            moderate_risk:
+              "Return commute traffic adds roadside exposure — prefer enclosed public transit or N95 protection.",
+            high_risk:
+              "Keep evening family play indoors, shut exterior windows, and keep evening cooking smoke vented cleanly.",
+          },
+        },
+        night: {
+          label: "Night",
+          timeHint: "Sleep prep & indoor air",
+          byVariant: {
+            general:
+              "Keep bedrooms free of mosquito-coil smoke, incense, and unvented combustion before sleep.",
+            stale:
+              "Check the freshest nearby station reading before leaving bedroom windows open overnight.",
+            low_risk:
+              "Brief bedroom airing before sleep is comfortable when neighborhood smoke/odors are absent.",
+            moderate_risk:
+              "Close traffic-facing bedroom windows overnight and use clean indoor air circulation.",
+            high_risk:
+              "Keep windows shut overnight, eliminate all indoor combustion smoke, and run a maintained HEPA filter if available.",
+          },
+        },
+      },
+      travelTitle: "Low-Emission Travel Choices",
+      travelSubtitle:
+        "Practical travel habits that lower vehicle emissions and personal roadside exposure without unsupported percentage claims.",
+      travelOptions: {
+        short_walk: {
+          title: "Walk for suitable short journeys",
+          detail:
+            "Replaces short polluting two-wheeler or car cold-start trips on quiet local lanes.",
+          byExposure: {
+            general: "Best on low-traffic side streets when ambient air is verified comfortable.",
+            stale:
+              "Keep walks brief and away from heavy traffic smoke while readings are outdated.",
+            low: "Great fit right now — prefer shaded, low-traffic lanes.",
+            moderate:
+              "Keep walks short along quieter lanes; skip heavy roadside walking if sensitive.",
+            high: "Switch longer walks to enclosed transit, or wear a fitted N95 mask for unavoidable short trips.",
+          },
+        },
+        public_transport: {
+          title: "Use metro or public buses",
+          detail: "Moves more people per vehicle kilometer and lowers congestion emissions.",
+          byExposure: {
+            general:
+              "Prefer enclosed buses or metro corridors over open two-wheelers on dense roads.",
+            stale: "Reliable enclosed option when current outdoor station freshness is uncertain.",
+            low: "Practical low-emission option for medium and long city commutes.",
+            moderate:
+              "Prefer enclosed metro/AC buses to reduce direct tailpipe inhalation in traffic.",
+            high: "Strongly preferred over two-wheelers or open autos; pair with an N95 mask in stations.",
+          },
+        },
+        carpooling: {
+          title: "Carpool or share daily rides",
+          detail:
+            "Cuts duplicate single-occupant car or taxi trips along shared office/school routes.",
+          byExposure: {
+            general: "Coordinate neighborhood school or office rides to reduce peak-hour vehicles.",
+            stale: "Helps keep windows closed in traffic while reducing total road vehicle trips.",
+            low: "Great everyday habit to ease neighborhood traffic dust and fumes.",
+            moderate: "Keep cabin air on recirculation inside heavy traffic jams.",
+            high: "Useful when enclosed travel is essential; keep cabin filters clean and recirculation on.",
+          },
+        },
+        combine_errands: {
+          title: "Combine daily errands into one loop",
+          detail: "Avoids repeated cold-engine starts that emit more pollutants per kilometer.",
+          byExposure: {
+            general: "Plan groceries, banking, and pickups in a single planned trip.",
+            stale: "Minimizes extra unverified outdoor road exposure across the day.",
+            low: "Saves time, fuel, and unnecessary neighborhood traffic.",
+            moderate: "Reduces total time spent near congested markets and signals.",
+            high: "Helps stay indoors more of the day while still completing essential tasks.",
+          },
+        },
+        avoid_unnecessary_trips: {
+          title: "Avoid unnecessary vehicle trips",
+          detail:
+            "Use calls, remote errands, or flexible timing instead of avoidable peak-hour drives.",
+          byExposure: {
+            general: "Skip non-urgent drives and avoid idling engines while parked.",
+            stale: "Prudent step until a fresh station reading confirms clean outdoor conditions.",
+            low: "Reduces local emissions around schools, clinics, and residential lanes.",
+            moderate:
+              "Cutting discretionary traffic helps keep both personal and neighborhood air cleaner.",
+            high: "Priority choice today — postponing non-urgent trips directly reduces Poor/Severe exposure.",
+          },
+        },
+      },
+      indoorTitle: "Indoor Air Recommendations",
+      indoorSubtitle:
+        "Practical, evidence-aligned home habits — no ozone generators or houseplant air-cleaning myths.",
+      windowsPolicyNote: {
+        open_when_comfortable:
+          "Outdoor air band supports opening cross-windows briefly when nearby road smoke or dust is low.",
+        moderate_caution:
+          "Limit all-day window opening near traffic; vent briefly for cooking steam/smoke or when clean breeze returns.",
+        keep_closed:
+          "Keep exterior windows closed during Poor–Severe outdoor air except brief essential kitchen smoke venting.",
+        uncertain:
+          "Outdoor status is incomplete or stale — avoid leaving traffic-facing windows wide open, and vent indoor cooking smoke directly outside.",
+      },
+      indoorItems: {
+        windows_timing: {
+          title: "Windows & ventilation timing",
+          detail:
+            "Match window opening to verified outdoor AQI rather than guesswork, and always run kitchen exhaust when cooking.",
+        },
+        hepa_filtration: {
+          title: "Properly sized & maintained HEPA filtration",
+          detail:
+            "If using a room air purifier, choose one with a true HEPA filter sized for your room area, keep doors/windows closed while running, and replace filters on schedule.",
+        },
+        smoke_combustion_free: {
+          title: "Zero indoor smoke & unnecessary combustion",
+          detail:
+            "Avoid indoor tobacco smoke, mosquito coils, trash burning near windows, and heavy incense/candles; damp-mop dust instead of dry sweeping.",
+        },
+        myth_warning: {
+          title: "Avoid ozone generators & houseplant claims",
+          detail:
+            "Do not use ozone-generating 'purifiers' (ozone irritates lungs), and do not rely on houseplants to clean room air — filtration and source control do the real work.",
+        },
+      },
+    },
     quickLinksTitle: "Explore practical guidance available now",
     goToIndoor: "Open Indoor Air Coach",
     goToChoices: "Explore Better Choices",
@@ -590,7 +1163,7 @@ export const enDictionary: TranslationDictionary = {
   },
   footer: {
     promise: "VayuSetu (वायुसेतु) — Bilingual, privacy-first, zero fabricated AQI data",
-    phaseLabel: "Phase 5: AQI & Pollutant Interpretation",
+    phaseLabel: "Phase 6: Smart Air Day Planner",
     serviceLabel: "API Health",
     serviceChecking: "Checking...",
     serviceOk: "Online",

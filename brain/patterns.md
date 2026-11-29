@@ -23,6 +23,7 @@
 - **Responsive design:** Mobile-first layout supporting `320px` through `1920px` with zero horizontal overflow and ≥ `44 × 44px` touch targets on interactive controls.
 - **Color + Text + Icon:** Never communicate AQI category or warning state by color alone.
 - **Bilingual safety:** Keep all critical UI text, warnings, and labels in reviewed dictionaries (`en` / `hi`), with reliable Devanagari font fallback.
+- **Decoupled recommendation logic:** Keep deterministic domain rules (such as `src/lib/planner/recommendationEngine.ts`) strictly separate from React UI components; return typed semantic state/variant keys (`PlannerActivityVariantKey`, `TimeOfDayVariantKey`, etc.) resolved at render time via `src/i18n/en.ts` and `src/i18n/hi.ts` so TypeScript enforces full EN/HI coverage.
 
 ## 4. Testing Conventions
 

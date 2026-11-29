@@ -81,3 +81,12 @@
   1. Display the 6 CPCB National AQI bands (`Good`, `Satisfactory`, `Moderately Polluted`, `Poor`, `Very Poor`, `Severe`) while keeping the internal API literal `"Moderate"` backward-compatible.
   2. Render all 7 CPCB pollutants (`PM2.5`, `PM10`, `NO2`, `SO2`, `CO`, `O3`, `NH3`) explicitly—distinguishing `CPCB Sub-Index (0–500)` from raw concentrations and showing `Unavailable (NA)` for missing pollutants rather than hiding them.
   3. Show CPCB category health precautions strictly as non-diagnostic public-health guidance paired with stale-data (`> 6h`), missing-AQI, medical, and outdoor-vs-indoor caveats.
+
+## 2026-11-29 — Phase 6 Smart Air Day Planner (Deterministic Recommendation Engine)
+
+- **Decision:** Implement `buildDailyPlannerPlan(snapshot)` in `src/lib/planner/recommendationEngine.ts` (typed via `src/types/planner.ts`) purely deterministically from verified CPCB AQI categories, pollutant sub-indices, dominant pollutant, and freshness — keeping recommendation rules decoupled from React components and bilingual dictionaries (`src/i18n/en.ts`, `src/i18n/hi.ts`).
+- **Safety & Anti-Fabrication Rules:**
+  1. Never emit `"recommended"` outdoors or treat missing/stale (`> 6h`) AQI as clean air; downgrade stale outdoor items to `"caution"` (preserving `"avoid"` when last reported AQI was `Poor`/`Very Poor`/`Severe`).
+  2. When overall CPCB AQI is unavailable (`< 3` synchronized pollutants or missing `PM2.5`/`PM10`), withhold personalized band claims and inspect individual sub-indices conservatively (escalating to `"caution"` if any reported sub-index exceeds `200`).
+  3. Time-of-day blocks (`Morning`, `Afternoon`, `Evening`, `Night`) explicitly explain that monitoring stations do not provide hourly forecasts and never claim a future hour has cleaner air without time-specific data.
+  4. Travel options avoid unverified percentage reduction claims; indoor air guidance promotes appropriate HEPA maintenance and smoke/combustion avoidance while explicitly rejecting ozone generators and houseplant air-cleaning myths.

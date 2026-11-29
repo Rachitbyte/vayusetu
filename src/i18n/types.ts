@@ -1,3 +1,17 @@
+import type {
+  IndoorActionId,
+  IndoorWindowPolicy,
+  PlannerActivityId,
+  PlannerActivityStatus,
+  PlannerActivityVariantKey,
+  PlannerDominantModifier,
+  PlannerPriorityKey,
+  TimeOfDayPeriod,
+  TimeOfDayVariantKey,
+  TravelExposureBand,
+  TravelOptionId,
+} from "../types/planner";
+
 export type Language = "en" | "hi";
 
 export type ThemePreference = "light" | "dark" | "system";
@@ -170,8 +184,67 @@ export interface TranslationDictionary {
     alternativesSubtitle: string;
     plannerTitle: string;
     plannerSubtitle: string;
-    plannerNotice: string;
-    plannerCategories: GuidanceItem[];
+    planner: {
+      summaryTitle: string;
+      noStationTitle: string;
+      noStationBody: string;
+      staleAlert: string;
+      delayedAlert: string;
+      unavailableAqiAlert: string;
+      partialPollutantsNote: string;
+      missingCorePollutantsNote: string;
+      priorities: Record<PlannerPriorityKey, { headline: string; summary: string }>;
+      activitiesTitle: string;
+      activitiesSubtitle: string;
+      statuses: Record<PlannerActivityStatus, string>;
+      reasonLabel: string;
+      alternativeLabel: string;
+      dominantNotes: Record<PlannerDominantModifier, string>;
+      activities: Record<
+        PlannerActivityId,
+        {
+          title: string;
+          variants: Record<
+            PlannerActivityVariantKey,
+            {
+              reason: string;
+              alternative: string;
+            }
+          >;
+        }
+      >;
+      timelineTitle: string;
+      timelineHonestyNote: string;
+      timelineOzoneExtra: string;
+      periods: Record<
+        TimeOfDayPeriod,
+        {
+          label: string;
+          timeHint: string;
+          byVariant: Record<TimeOfDayVariantKey, string>;
+        }
+      >;
+      travelTitle: string;
+      travelSubtitle: string;
+      travelOptions: Record<
+        TravelOptionId,
+        {
+          title: string;
+          detail: string;
+          byExposure: Record<TravelExposureBand, string>;
+        }
+      >;
+      indoorTitle: string;
+      indoorSubtitle: string;
+      windowsPolicyNote: Record<IndoorWindowPolicy, string>;
+      indoorItems: Record<
+        IndoorActionId,
+        {
+          title: string;
+          detail: string;
+        }
+      >;
+    };
     quickLinksTitle: string;
     goToIndoor: string;
     goToChoices: string;
