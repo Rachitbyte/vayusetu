@@ -1524,6 +1524,137 @@ export const enDictionary: TranslationDictionary = {
         },
       },
     },
+    focus: {
+      title: "Home Air Assistant",
+      heroEyebrow: "Indoor Action Plan",
+      outdoorBoundaryBadge: "Outdoor stations do not measure indoor air",
+      summaryByMode: {
+        open_cross_ventilate:
+          "Outside air is relatively clean right now—air out rooms briefly, exhaust kitchen steam, and keep indoor smoke zero.",
+        cautious_selective:
+          "Outdoor air is moderate—keep main road windows closed, run kitchen exhaust while cooking, and keep indoor dust low.",
+        keep_closed_vent_cooking:
+          "Keep outdoor windows closed right now; run kitchen exhaust only while cooking and avoid indoor smoke or incense.",
+        uncertain_stale_or_missing:
+          "No fresh outdoor reading is verified nearby—keep street-side windows closed by default and focus on indoor smoke control.",
+      },
+      staleOutdoorReminder:
+        "No fresh outdoor reading is verified nearby—keep street-side windows closed by default and focus on indoor smoke control.",
+      particulateNote:
+        "Fine particles (PM2.5/PM10) dominate outside—keep doors sealed against street dust and avoid frying smoke or dry sweeping.",
+      actionsHeading: "Top Actions for Your Home",
+      equipmentHint: "Tailored to your home profile",
+      selectLocationCta: "Check or change location on Today",
+      statusLabels: {
+        do_now: "Do Now",
+        caution: "Be Careful",
+        verify_first: "Play It Safe",
+      },
+      reasonLabels: {
+        equipment_purifier: "Your Purifier",
+        equipment_ac: "Your AC",
+        equipment_exhaust: "Your Kitchen Exhaust",
+        interest_family: "Family Care",
+        outdoor_context: "Current Outdoor Context",
+      },
+      actions: {
+        ventilation_windows: {
+          title: "Manage Windows & Air Flow",
+          byMode: {
+            open_cross_ventilate:
+              "Open opposite windows briefly while outside air stays clear and calm.",
+            cautious_selective:
+              "Keep street-facing windows shut; crack a rear window briefly only during active cooking.",
+            keep_closed_vent_cooking:
+              "Keep outdoor windows closed and avoid pulling dusty or smoky air indoors.",
+            uncertain_stale_or_missing:
+              "Keep road-facing windows closed until fresh local outdoor readings are available.",
+          },
+        },
+        hepa_purifier: {
+          title: "Use HEPA Purifier Effectively",
+          byMode: {
+            open_cross_ventilate:
+              "Save filter life—run your purifier mainly during cooking spikes or bedroom rest.",
+            cautious_selective:
+              "Run your purifier in occupied bedrooms with doors and windows closed.",
+            keep_closed_vent_cooking:
+              "Run your purifier continuously in closed sleeping or living rooms.",
+            uncertain_stale_or_missing:
+              "Run your purifier in closed bedrooms overnight or during cooking while outdoor readings remain unverified.",
+          },
+        },
+        kitchen_exhaust: {
+          title: "Vent Kitchen Cooking Smoke",
+          byMode: {
+            open_cross_ventilate:
+              "Run your chimney/exhaust fan and cover pans to keep cooking steam low.",
+            cautious_selective:
+              "Switch on exhaust before high-heat frying or tadka and keep room doors shut.",
+            keep_closed_vent_cooking:
+              "Run kitchen exhaust while cooking and close connecting doors to bedrooms.",
+            uncertain_stale_or_missing:
+              "Always switch on kitchen exhaust during cooking and keep inner doors closed.",
+          },
+        },
+        ac_recirculation: {
+          title: "Set AC to Indoor Recirculation",
+          byMode: {
+            open_cross_ventilate:
+              "Standard ACs do not filter PM2.5—use recirculation only for cooling alongside brief airing.",
+            cautious_selective:
+              "Keep AC on recirculate mode so outdoor dust stays out; note standard ACs do not filter PM2.5.",
+            keep_closed_vent_cooking:
+              "Use closed recirculation with clean dust screens—remember standard ACs do not remove PM2.5.",
+            uncertain_stale_or_missing:
+              "Use indoor recirculation mode if cooling; note standard ACs do not remove fine PM2.5.",
+          },
+        },
+        source_control_cleaning: {
+          title: "Cut Indoor Smoke & Damp-Wipe Dust",
+          byMode: {
+            open_cross_ventilate:
+              "Use a damp cloth instead of dry brooms and limit incense or mosquito coils.",
+            cautious_selective:
+              "Skip incense, candles, and coils inside; damp-mop settled dust near entrances.",
+            keep_closed_vent_cooking:
+              "Keep indoor burning strictly zero and damp-wipe floors instead of dry sweeping.",
+            uncertain_stale_or_missing:
+              "Avoid incense, coils, and dry sweeping indoors so dust stays settled cleanly.",
+          },
+        },
+      },
+      detailsHeading: "Optional Details",
+      whyMattersTitle: "Why this matters",
+      whyMattersPoints: [
+        "Outdoor CPCB stations measure street and neighbourhood air—cooking fumes, incense, and dust decide what you actually breathe indoors.",
+        "Without a fresh outdoor check, keeping street-facing windows shut avoids unintentionally letting dusty or smoky air inside.",
+        "Dry sweeping kicks settled particles back up; damp mopping removes dust with far less floating grit.",
+      ],
+      learnMoreTitle: "Learn more (equipment & myths)",
+      learnMorePoints: [
+        {
+          title: "Common indoor pollution sources",
+          detail:
+            "High-heat frying/tadka, incense, dhoop, mosquito coils, candles, and indoor smoking can spike indoor particles above outdoor levels.",
+        },
+        {
+          title: "What air cleaners & ACs actually do",
+          detail:
+            "A true HEPA purifier cleans particles only in a closed room sized to its CADR. Standard split/window ACs cool air and trap large lint—they do not filter fine PM2.5.",
+        },
+        {
+          title: "Avoid ozone-generating air cleaners",
+          detail:
+            "Skip ionizers or ozone-generating purifiers—ozone irritates airways and can form harmful byproducts indoors.",
+        },
+        {
+          title: "Indoor plants limitation",
+          detail:
+            "Houseplants add greenery and comfort, not meaningful whole-room removal of PM2.5 or combustion gases.",
+        },
+      ],
+    },
   },
   choices: {
     title: "Better Choices",
@@ -1945,6 +2076,119 @@ export const enDictionary: TranslationDictionary = {
         },
       },
     },
+    focus: {
+      title: "Lower Emissions, Safely",
+      heroEyebrow: "Today's Clean Choice",
+      exposureVsEmissionPill: "Lower emissions vs. lower personal exposure",
+      headlineByBand: {
+        good: "Air is clear today—short walks, cycling away from main roads, or transit cut city emissions safely.",
+        moderate:
+          "Choose shared or combined trips today; avoid long roadside waiting or heavy exertion near traffic.",
+        high_pollution:
+          "Outdoor air is polluted—skip outdoor walking or cycling and cut emissions by skipping non-essential rides.",
+        stale_or_missing:
+          "Local outdoor air isn't verified right now—pick everyday low-emission habits that keep you out of roadside smoke.",
+      },
+      exposureNoteLabel: "Exposure safety",
+      primaryHeading: "Primary Choice for Today",
+      primaryBadge: "Top Pick",
+      alternativesHeading: "Practical Alternatives",
+      alternativeBadge: "Alternative",
+      outdoorCautionBanner:
+        "Outdoor walking/cycling recommendations are paused right now to protect your lungs—lowering city emissions does not protect you from high roadside smoke.",
+      selectLocationCta: "Check or change location on Today",
+      items: {
+        walk_or_cycle_calm: {
+          title: "Walk or Cycle Short Calm-Street Trips",
+          byBand: {
+            good: "Replace a short vehicle ride with a walk or cycle along quiet interior lanes.",
+            moderate: "Only brief walks on calm lanes—skip long cycling next to heavy traffic.",
+            high_pollution:
+              "Pause outdoor walking/cycling today; choose enclosed or postponed trips.",
+            stale_or_missing: "Wait for a fresh outdoor reading before long open walks or cycling.",
+          },
+          exposureTip: "Stick to shaded inner lanes away from diesel buses and construction dust.",
+        },
+        public_transit: {
+          title: "Take Metro or Bus Instead of Solo Rides",
+          byBand: {
+            good: "One transit ride moves dozens of commuters with far lower per-person exhaust.",
+            moderate: "Use metro or closed AC buses rather than solo two-wheelers in open traffic.",
+            high_pollution:
+              "If travel is unavoidable, use metro/enclosed transit with a well-fitted N95 mask.",
+            stale_or_missing:
+              "Enclosed metro or transit reduces per-trip fuel use when you do have to travel.",
+          },
+          exposureTip: "Wait away from idling exhaust pipes and wear an N95 in dusty stations.",
+        },
+        carpool_shared: {
+          title: "Share One Ride With Family or Co-Workers",
+          byBand: {
+            good: "Split one car or cab instead of running separate solo vehicles.",
+            moderate:
+              "Carpooling keeps windows rolled up against traffic fumes while cutting vehicle trips.",
+            high_pollution:
+              "For essential travel, share one closed-window vehicle instead of open rides.",
+            stale_or_missing: "Coordinate shared rides to avoid separate solo commutes.",
+          },
+          exposureTip: "Use cabin recirculation while stuck in slow-moving bottlenecks.",
+        },
+        combine_errands: {
+          title: "Bundle Errands Into One Loop",
+          byBand: {
+            good: "Group groceries, pharmacy, and pick-ups into a single planned outing.",
+            moderate: "Combine nearby stops into one shorter trip instead of multiple cold-starts.",
+            high_pollution:
+              "Group must-do errands once or use consolidated delivery to limit trips outside.",
+            stale_or_missing:
+              "Merge repeated short runs into one deliberate trip whenever possible.",
+          },
+          exposureTip: "Fewer cold engine starts mean less exhaust outside your door.",
+        },
+        avoid_unnecessary_trips: {
+          title: "Skip Non-Essential Road Trips Today",
+          byBand: {
+            good: "Handle quick follow-ups by call or message before starting a vehicle.",
+            moderate: "Move optional cross-town errands online or to a clearer day.",
+            high_pollution:
+              "The cleanest and safest trip in poor air is the vehicle journey you postpone.",
+            stale_or_missing: "Hold off optional errands until local readings refresh.",
+          },
+          exposureTip:
+            "Zero time spent near traffic means both zero tailpipe smoke and zero road exposure.",
+        },
+        no_burning_idling: {
+          title: "Stop Engine Idling & Trash Burning",
+          byBand: {
+            good: "Switch off engines at long signals and never burn dry leaves or household waste.",
+            moderate: "Keep lane waste smoke-free and turn off idling engines while waiting.",
+            high_pollution:
+              "Prevent leaf/waste fires nearby and switch off idling engines right away.",
+            stale_or_missing:
+              "Zero open burning and zero idling protect your immediate lane every day.",
+          },
+          exposureTip: "Local burning creates intense smoke right outside neighbouring homes.",
+        },
+      },
+      whyChoiceTitle: "Why this choice? (Emissions vs. exposure)",
+      whyChoiceSummaryByBand: {
+        good: "Verified Good/Satisfactory air makes low-impact short outdoor travel practical alongside transit or trip bundling.",
+        moderate:
+          "Moderate outdoor air favours enclosed shared travel and fewer trips over open roadside exertion.",
+        high_pollution:
+          "High outdoor pollution makes skipping open walking/cycling essential—cutting unnecessary trips protects both air and lungs.",
+        stale_or_missing:
+          "Because fresh outdoor readings aren't available, actions that cut emissions without extra outdoor time come first.",
+      },
+      distinctionSummary:
+        "Lower emissions vs. lower personal exposure: taking public transport or carpooling lowers city-wide pollution, but standing beside busy traffic still exposes you to fresh exhaust. Pair cleaner travel choices with respiratory care when outdoor air worsens.",
+      dailyHabitsHeading: "Quick Everyday Habits",
+      dailyHabits: [
+        "Switch off lights, fans, and chargers when rooms are empty.",
+        "Keep dry leaves and trash out of open fires—compost or bag for collection.",
+        "Carry reusable bags and bottles to cut single-use packaging waste.",
+      ],
+    },
   },
   learn: {
     title: "Learn & Indian AQI Guide",
@@ -2116,7 +2360,7 @@ export const enDictionary: TranslationDictionary = {
   },
   footer: {
     promise: "VayuSetu (वायुसेतु) — Bilingual, privacy-first, zero fabricated AQI data",
-    phaseLabel: "Phase 10: Vercel Production Validation",
+    phaseLabel: "10-Second UX Refinement",
     serviceLabel: "API Health",
     serviceChecking: "Checking...",
     serviceOk: "Online",

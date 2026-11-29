@@ -188,6 +188,7 @@ export function App() {
                     t={t}
                     language={language}
                     snapshot={airLocation.activeSnapshot}
+                    profile={profile}
                     onNavigateToday={() => handleSelectSection("today")}
                   />
                 )}
@@ -196,6 +197,7 @@ export function App() {
                     t={t}
                     language={language}
                     snapshot={airLocation.activeSnapshot}
+                    profile={profile}
                     onNavigateToday={() => handleSelectSection("today")}
                   />
                 )}

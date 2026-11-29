@@ -2,7 +2,7 @@
 
 > **Product Name:** VayuSetu (वायुसेतु) — supersedes earlier working title `SaansSaathi` in `master.md`
 > **Last Updated:** 2026-11-29
-> **Current Phase:** UX Redesign (10-Second Rule) complete — awaiting live review & Green signal for Phase 11
+> **Current Phase:** UX Refinement (10-Second Indoor Air & Better Choices) complete — awaiting live review & Green signal for Phase 11
 
 ## 1. Product Purpose & Core Promise
 
@@ -52,4 +52,4 @@ Per product-owner workflow (updated 2026-11-26):
 
 ## 6. Next Steps
 
-Push UX Redesign (**10-Second Rule** onboarding + personalized concise dashboard + progressive disclosure) to `main`, verify live on `https://vayusetu2026.vercel.app/`, and await explicit owner Green signal before starting **Phase 11**.
+Push UX Refinement (**10-Second Indoor Air & Better Choices**) to `main`, verify live on `https://vayusetu2026.vercel.app/`, and await explicit owner Green signal before starting **Phase 11**.

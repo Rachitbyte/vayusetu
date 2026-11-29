@@ -141,3 +141,15 @@
   - Displays compact location bar, simple CPCB AQI status, one-sentence condition explanation, freshness/confidence indicators, main pollutant chip, and top **2–3 personalized action cards** (`buildConciseDashboardPlan`) ordered deterministically by onboarding choices + live CPCB conditions.
   - Moves pollutant breakdown (`AqiScaleBar`, `PollutantBreakdown`, `HealthPrecautionsCard`), full station provenance/comparison, and recommendation rationale + `SmartAirPlanner` behind accessible progressive-disclosure toggles (`aria-expanded`), while keeping `Indoor Air`, `Better Choices`, and `Learn` as clean supporting destinations.
   - Explicitly notes that ordinary ACs do not remove `PM2.5` and never treats outdoor station AQI as indoor air quality.
+
+## 2026-11-29 — UX Refinement: 10-Second Indoor Air & Better Choices
+
+- **Decision:** Apply the **10-Second Rule** to `IndoorAirView.tsx` (backed by `src/lib/indoor/indoorFocusPlan.ts`) and `BetterChoicesView.tsx` (backed by `src/lib/choices/choicesFocusPlan.ts`), wiring `profile` from `App.tsx` while keeping `indoor.coach` and `choices` engine safety guarantees intact.
+- **Indoor Air (`IndoorAirView.tsx`):**
+  1. Leads with one clear, simple action sentence based on verified outdoor CPCB air (`open_when_comfortable`, `cautious_selective`, `keep_closed_vent_cooking`) or conservative unverified guidance, plus an explicit boundary badge stating that outdoor stations do not measure indoor air.
+  2. Displays at most **3 priority home actions** (windows, purifier maintenance, kitchen exhaust, AC recirculation, damp-dusting/source control) prioritized from `profile.homeEquipment` and household care.
+  3. Places background rationale (**"Why this matters"**) and technical equipment limits/myths (**"Learn more"**, explicitly noting standard ACs do not filter `PM2.5`, advising against ozone-generating air cleaners, and clarifying indoor plants do not meaningfully purify room air) behind collapsed-by-default `aria-expanded` toggles.
+- **Better Choices (`BetterChoicesView.tsx`):**
+  1. Shows **1 primary choice + 2 alternatives** separated cleanly between community emission reduction and personal respiratory exposure safety.
+  2. Suppresses outdoor walking/cycling recommendations whenever outdoor air is poor (`Poor`–`Severe` or individual sub-index `> 200`) or unverified (`stale_or_missing`), without inventing emission percentages or brand recommendations.
+  3. Places emission-vs-exposure context and concise daily habits inside a single collapsed-by-default **"Why this choice?"** disclosure.

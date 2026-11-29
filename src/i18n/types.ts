@@ -10,6 +10,12 @@ import type {
   SustainableHabitId,
 } from "../types/choices";
 import type {
+  IndoorActionCardId,
+  IndoorActionStatusKey,
+  IndoorMatchReasonKey,
+} from "../lib/indoor/indoorFocusPlan";
+import type { ConciseChoiceId } from "../lib/choices/choicesFocusPlan";
+import type {
   IndoorPurifierTopicId,
   IndoorRoomId,
   IndoorRoutinePeriodId,
@@ -411,6 +417,34 @@ export interface TranslationDictionary {
         }
       >;
     };
+    focus: {
+      title: string;
+      heroEyebrow: string;
+      outdoorBoundaryBadge: string;
+      summaryByMode: Record<IndoorVentilationMode, string>;
+      staleOutdoorReminder: string;
+      particulateNote: string;
+      actionsHeading: string;
+      equipmentHint: string;
+      selectLocationCta: string;
+      statusLabels: Record<IndoorActionStatusKey, string>;
+      reasonLabels: Record<IndoorMatchReasonKey, string>;
+      actions: Record<
+        IndoorActionCardId,
+        {
+          title: string;
+          byMode: Record<IndoorVentilationMode, string>;
+        }
+      >;
+      detailsHeading: string;
+      whyMattersTitle: string;
+      whyMattersPoints: string[];
+      learnMoreTitle: string;
+      learnMorePoints: Array<{
+        title: string;
+        detail: string;
+      }>;
+    };
   };
   choices: {
     title: string;
@@ -494,6 +528,32 @@ export interface TranslationDictionary {
         byExposureMode: Record<EverydayActionItem["exposureMode"], string>;
       }
     >;
+    focus: {
+      title: string;
+      heroEyebrow: string;
+      exposureVsEmissionPill: string;
+      headlineByBand: Record<CommuteContextBand, string>;
+      exposureNoteLabel: string;
+      primaryHeading: string;
+      primaryBadge: string;
+      alternativesHeading: string;
+      alternativeBadge: string;
+      outdoorCautionBanner: string;
+      selectLocationCta: string;
+      items: Record<
+        ConciseChoiceId,
+        {
+          title: string;
+          byBand: Record<CommuteContextBand, string>;
+          exposureTip: string;
+        }
+      >;
+      whyChoiceTitle: string;
+      whyChoiceSummaryByBand: Record<CommuteContextBand, string>;
+      distinctionSummary: string;
+      dailyHabitsHeading: string;
+      dailyHabits: string[];
+    };
   };
   learn: {
     title: string;
