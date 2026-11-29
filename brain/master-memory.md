@@ -2,7 +2,7 @@
 
 > **Product Name:** VayuSetu (वायुसेतु) — supersedes earlier working title `SaansSaathi` in `master.md`
 > **Last Updated:** 2026-11-29
-> **Current Phase:** Phase 10 complete — awaiting live owner review & Green signal for Phase 11
+> **Current Phase:** UX Redesign (10-Second Rule) complete — awaiting live review & Green signal for Phase 11
 
 ## 1. Product Purpose & Core Promise
 
@@ -52,4 +52,4 @@ Per product-owner workflow (updated 2026-11-26):
 
 ## 6. Next Steps
 
-Push Phase 10 production validation fixes (`vercel.json` immutable `/assets/*` caching, accurate `Learn` FAQ & `About Data` EN/HI copy, `README.md`, and `docs/PRODUCTION_READINESS.md`) to `main`, verify live on `https://vayusetu2026.vercel.app/`, and await explicit owner Green signal before **Phase 11**.
+Push UX Redesign (**10-Second Rule** onboarding + personalized concise dashboard + progressive disclosure) to `main`, verify live on `https://vayusetu2026.vercel.app/`, and await explicit owner Green signal before starting **Phase 11**.

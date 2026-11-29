@@ -19,6 +19,14 @@ import type {
   VentilationRuleId,
 } from "../types/indoor";
 import type {
+  ActionStatusBadgeKey,
+  ConciseActionBand,
+  PersonalizedActionId,
+  TodayMeaningKey,
+  TopActionCard,
+} from "../lib/planner/personalizedActions";
+import type { FocusInterestId, HomeEquipmentId, HouseholdGroupId } from "../types/preferences";
+import type {
   IndoorActionId,
   IndoorWindowPolicy,
   PlannerActivityId,
@@ -104,6 +112,32 @@ export interface TranslationDictionary {
     viewSource: string;
     selectStation: string;
     selectedStation: string;
+    editPreferences: string;
+  };
+  onboarding: {
+    stepLabel: string;
+    ofLabel: string;
+    optionalBadge: string;
+    backButton: string;
+    nextButton: string;
+    skipButton: string;
+    finishButton: string;
+    skipToDashboard: string;
+    editTitle: string;
+    saveAndClose: string;
+    interestsTitle: string;
+    interestsSubtitle: string;
+    interests: Record<FocusInterestId, { title: string; hint: string }>;
+    householdTitle: string;
+    householdSubtitle: string;
+    householdOptions: Record<HouseholdGroupId, { title: string; hint: string }>;
+    equipmentTitle: string;
+    equipmentSubtitle: string;
+    equipmentOptions: Record<HomeEquipmentId, { title: string; hint: string }>;
+    locationTitle: string;
+    locationSubtitle: string;
+    locationReadyNote: string;
+    locationSelectedCta: string;
   };
   locationCard: {
     eyebrow: string;
@@ -203,6 +237,29 @@ export interface TranslationDictionary {
     };
     alternativesTitle: string;
     alternativesSubtitle: string;
+    concise: {
+      locationPromptCompact: string;
+      reliabilityHeading: string;
+      mainPollutantChip: string;
+      meanings: Record<TodayMeaningKey, string>;
+      actionsHeading: string;
+      actionStatuses: Record<ActionStatusBadgeKey, string>;
+      actions: Record<
+        PersonalizedActionId,
+        {
+          title: string;
+          byBand: Record<ConciseActionBand, string>;
+        }
+      >;
+      detailsHeading: string;
+      detailsSubtitle: string;
+      pollutantsSectionTitle: string;
+      stationSectionTitle: string;
+      whySectionTitle: string;
+      whyIntroLabel: string;
+      reasonBadges: Record<TopActionCard["matchedReasonKey"], string>;
+      supportingHeading: string;
+    };
     plannerTitle: string;
     plannerSubtitle: string;
     planner: {

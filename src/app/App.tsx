@@ -5,6 +5,7 @@ import { Skeleton } from "../components/common/Skeleton";
 import { MobileBottomNav } from "../components/layout/MobileBottomNav";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import { SiteHeader } from "../components/layout/SiteHeader";
+import { OnboardingFlow } from "../components/onboarding/OnboardingFlow";
 import { TodayView } from "../components/views/TodayView";
 import { useAirLocation } from "../features/air-data/useAirLocation";
 import { usePreferences } from "../features/preferences/usePreferences";
@@ -12,6 +13,7 @@ import { enDictionary } from "../i18n/en";
 import type { NavSection, TranslationDictionary } from "../i18n/types";
 import { getPreferredScrollBehavior } from "../lib/a11y/motion";
 import type { HealthResponse } from "../types/air";
+import type { UserAirProfile } from "../types/preferences";
 
 const IndoorAirView = lazy(() =>
   import("../components/views/IndoorAirView").then((m) => ({ default: m.IndoorAirView }))
@@ -46,10 +48,13 @@ function SectionLoadingFallback({ label }: { label: string }) {
 }
 
 export function App() {
-  const { language, setLanguage, theme, toggleTheme } = usePreferences();
+  const { language, setLanguage, theme, toggleTheme, profile, saveProfile } = usePreferences();
   const airLocation = useAirLocation();
   const [activeSection, setActiveSection] = useState<NavSection>("today");
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [onboardingMode, setOnboardingMode] = useState<"closed" | "first_run" | "edit">(() =>
+    profile.completed ? "closed" : "first_run"
+  );
   const [health, setHealth] = useState<HealthState>({ status: "loading" });
   const [healthAttempt, setHealthAttempt] = useState(0);
   const [hiDict, setHiDict] = useState<TranslationDictionary | null>(null);
@@ -116,7 +121,15 @@ export function App() {
   const t = language === "hi" && hiDict ? hiDict : enDictionary;
 
   const handleSelectSection = (section: NavSection) => {
+    setOnboardingMode("closed");
     setActiveSection(section);
+    window.scrollTo({ top: 0, behavior: getPreferredScrollBehavior() });
+  };
+
+  const handleCompleteOnboarding = (nextProfile: UserAirProfile) => {
+    saveProfile(nextProfile);
+    setOnboardingMode("closed");
+    setActiveSection("today");
     window.scrollTo({ top: 0, behavior: getPreferredScrollBehavior() });
   };
 
@@ -145,34 +158,51 @@ export function App() {
         tabIndex={-1}
         className="mx-auto w-full max-w-6xl flex-1 px-3 py-5 sm:px-6 sm:py-7"
       >
-        {activeSection === "today" && (
-          <TodayView
+        {onboardingMode !== "closed" ? (
+          <OnboardingFlow
+            mode={onboardingMode}
             t={t}
             language={language}
+            onChangeLanguage={setLanguage}
+            initialProfile={profile}
             airLocation={airLocation}
-            onNavigate={handleSelectSection}
+            onComplete={handleCompleteOnboarding}
+            onSkipAll={handleCompleteOnboarding}
           />
-        )}
-        {activeSection !== "today" && (
-          <Suspense fallback={<SectionLoadingFallback label={t.a11y.loadingView} />}>
-            {activeSection === "indoor" && (
-              <IndoorAirView
+        ) : (
+          <>
+            {activeSection === "today" && (
+              <TodayView
                 t={t}
                 language={language}
-                snapshot={airLocation.activeSnapshot}
-                onNavigateToday={() => handleSelectSection("today")}
+                airLocation={airLocation}
+                profile={profile}
+                onOpenOnboarding={() => setOnboardingMode("edit")}
+                onNavigate={handleSelectSection}
               />
             )}
-            {activeSection === "choices" && (
-              <BetterChoicesView
-                t={t}
-                language={language}
-                snapshot={airLocation.activeSnapshot}
-                onNavigateToday={() => handleSelectSection("today")}
-              />
+            {activeSection !== "today" && (
+              <Suspense fallback={<SectionLoadingFallback label={t.a11y.loadingView} />}>
+                {activeSection === "indoor" && (
+                  <IndoorAirView
+                    t={t}
+                    language={language}
+                    snapshot={airLocation.activeSnapshot}
+                    onNavigateToday={() => handleSelectSection("today")}
+                  />
+                )}
+                {activeSection === "choices" && (
+                  <BetterChoicesView
+                    t={t}
+                    language={language}
+                    snapshot={airLocation.activeSnapshot}
+                    onNavigateToday={() => handleSelectSection("today")}
+                  />
+                )}
+                {activeSection === "learn" && <LearnView t={t} />}
+              </Suspense>
             )}
-            {activeSection === "learn" && <LearnView t={t} />}
-          </Suspense>
+          </>
         )}
       </main>
 

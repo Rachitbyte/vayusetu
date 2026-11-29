@@ -33,3 +33,7 @@ This log records bugs, provider quirks, failed approaches, root causes, and prev
 
 - **Hashed `/assets/*` revalidation:** Without an explicit `/assets/(.*)` header rule in `vercel.json`, Vercel defaulted Vite hashed chunks to `max-age=0, must-revalidate`. Adding `public, max-age=31536000, immutable` for `/assets/(.*)` fixes mobile repeat-visit asset caching while leaving `/` HTML `must-revalidate`.
 - **Copy drift in static modal/FAQ dictionaries:** Updating features across phases leaves early Phase 1 `Learn` FAQs and `About Data` bullets describing live features as "planned" or "Phase 1" unless reviewed against the live user journey in validation.
+
+### 2026-11-29 — Duplicate Card Wrapper & Heading Hierarchy in Reused LocationControl (UX Redesign)
+
+- **Nested card / duplicate `<h1>` pitfall:** Reusing `LocationControl` inside both `OnboardingFlow` Step 4 and `TodayView`'s inline change-location drawer created nested bordered cards and multiple `<h1>` elements when left in full-card mode. Adding a `compact` mode prop on `LocationControl` and changing its standalone heading to `<h2>` preserves one semantic `<h1>` per screen and clean card grouping.

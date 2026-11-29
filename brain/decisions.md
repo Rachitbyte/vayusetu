@@ -130,3 +130,14 @@
   2. Detected that `/assets/*.js` and `/assets/*.css` were served with `cache-control: public, max-age=0, must-revalidate`. Added explicit `public, max-age=31536000, immutable` header rule for `/assets/(.*)` in `vercel.json` so mobile revisits do not re-download hashed chunks.
   3. Found and corrected obsolete Phase 1/7 wording inside `Learn` FAQs (`faq-why-no-number`, `faq-gemini`) and `About Data` (`aboutModal.points`) in both `en.ts` and `hi.ts`, aligned `README.md`, and published factual `docs/PRODUCTION_READINESS.md`.
 - **Known Limitations Verified:** `OPENAQ_API_KEY` is unconfigured in production (`openaq: unconfigured`), caching/rate-limiting remain in-memory per serverless isolate paired with Vercel Edge CDN headers, and interactive device UX/accessibility inspection awaits manual live review prior to Phase 11.
+
+## 2026-11-29 — UX Redesign: The 10-Second Rule & Visual Onboarding Flow
+
+- **Decision:** Redesign the initial homepage (`TodayView.tsx`) and introduce a zero-typing 4-screen onboarding wizard (`OnboardingFlow.tsx`) persisted cleanly under `vayusetu_profile_v1` in `localStorage` via `usePreferences.ts`.
+- **Onboarding Design (Screens 1–4):**
+  1. Multi-select focus (`indoor_home`, `outdoor_exercise`, `daily_commute`, `family_children`, `outdoor_work`, `local_awareness`), single-select household scope (`just_me`, `family_and_me`, `children`, `older_adults`, `everyone`), multi-select home equipment (`ac`, `purifier`, `kitchen_exhaust`, `none`, `not_sure`), and Screen 4 Location (`Use my location` button + manual city search).
+  2. Steps 1–3 are optional/skippable and re-editable anytime via the **Preferences** control; exact GPS coordinates remain strictly in memory (`useAirLocation`) and are never written to `localStorage`.
+- **10-Second Dashboard & Personalization Rules (`src/lib/planner/personalizedActions.ts`):**
+  - Displays compact location bar, simple CPCB AQI status, one-sentence condition explanation, freshness/confidence indicators, main pollutant chip, and top **2–3 personalized action cards** (`buildConciseDashboardPlan`) ordered deterministically by onboarding choices + live CPCB conditions.
+  - Moves pollutant breakdown (`AqiScaleBar`, `PollutantBreakdown`, `HealthPrecautionsCard`), full station provenance/comparison, and recommendation rationale + `SmartAirPlanner` behind accessible progressive-disclosure toggles (`aria-expanded`), while keeping `Indoor Air`, `Better Choices`, and `Learn` as clean supporting destinations.
+  - Explicitly notes that ordinary ACs do not remove `PM2.5` and never treats outdoor station AQI as indoor air quality.

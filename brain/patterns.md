@@ -26,6 +26,7 @@
 - **Decoupled recommendation logic:** Keep deterministic domain rules (such as `src/lib/planner/recommendationEngine.ts`) strictly separate from React UI components; return typed semantic state/variant keys (`PlannerActivityVariantKey`, `TimeOfDayVariantKey`, etc.) resolved at render time via `src/i18n/en.ts` and `src/i18n/hi.ts` so TypeScript enforces full EN/HI coverage.
 - **Resilient network & motion boundaries:** Every client `fetch` enforces an explicit timeout + JSON structure check + retry trigger; every modal traps keyboard focus and restores prior focus on close (`AboutDataDialog`); scroll animations respect `prefers-reduced-motion` via `getPreferredScrollBehavior()`.
 - **Keep user-facing phase status & source copy current:** Ensure `About Data`, `Learn` FAQs, and `README.md` reflect real deployed behavior (never leaving Phase 1 "Planned" or placeholder messaging live in production).
+- **10-Second Rule & Progressive Disclosure:** Surface location/change controls, overall local AQI status, one short condition meaning, data freshness/reliability, and 2–3 prioritized personalized actions above the fold; keep technical pollutant breakdowns, provenance metadata, and multi-section planners inside accessible collapsed panels (`aria-expanded`). Personalization changes ordering/relevance only—never AQI thresholds or indoor vs. outdoor safety boundaries.
 
 ## 4. Testing Conventions
 

@@ -22,6 +22,7 @@ interface LocationControlProps {
   uiError: LocationUiError;
   canRetryError?: boolean;
   onRetryError?: () => void;
+  compact?: boolean;
   searchInputRef?: RefObject<HTMLInputElement | null>;
   onUseMyLocation: () => void;
   onSubmitSearch: (query: string) => void;
@@ -53,6 +54,7 @@ export function LocationControl({
   uiError,
   canRetryError = false,
   onRetryError,
+  compact = false,
   searchInputRef,
   onUseMyLocation,
   onSubmitSearch,
@@ -78,26 +80,10 @@ export function LocationControl({
     };
   }
 
-  return (
-    <Card ariaLabelledBy="location-heading">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge tone="info" label={t.locationCard.eyebrow} />
-          </div>
-          <h1
-            id="location-heading"
-            className="text-xl font-semibold tracking-tight text-[var(--vs-text)] sm:text-2xl"
-          >
-            {t.locationCard.title}
-          </h1>
-          <p className="max-w-2xl text-sm text-[var(--vs-text-secondary)]">
-            {t.locationCard.subtitle}
-          </p>
-          <p className="text-xs text-[var(--vs-text-muted)]">{t.locationCard.privacyNote}</p>
-        </div>
-
-        <div className="w-full shrink-0 space-y-3 lg:w-[410px]">
+  const controlsContent = (
+    <>
+      {compact ? (
+        <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--vs-border)] bg-[var(--vs-surface-subtle)] px-3 py-2 text-xs">
             <span className="font-medium text-[var(--vs-text-muted)]">
               {t.locationCard.currentSelectionLabel}:
@@ -107,18 +93,18 @@ export function LocationControl({
             </span>
           </div>
 
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2.5 sm:flex-row">
             <Button
               variant="primary"
               onClick={onUseMyLocation}
               disabled={isLocating || isLoadingNearby}
               icon={<LocationPinIcon className="h-4 w-4 shrink-0" />}
-              className="w-full"
+              className="shrink-0 sm:w-auto"
             >
               {isLocating ? t.controls.locating : t.controls.useMyLocation}
             </Button>
 
-            <form onSubmit={handleSearchSubmit} className="flex flex-col gap-2 sm:flex-row">
+            <form onSubmit={handleSearchSubmit} className="flex flex-1 flex-col gap-2 sm:flex-row">
               <label htmlFor="city-area-search" className="sr-only">
                 {t.controls.searchLabel}
               </label>
@@ -145,8 +131,78 @@ export function LocationControl({
               </Button>
             </form>
           </div>
+
+          <p className="text-xs text-[var(--vs-text-muted)]">{t.locationCard.privacyNote}</p>
         </div>
-      </div>
+      ) : (
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusBadge tone="info" label={t.locationCard.eyebrow} />
+            </div>
+            <h2
+              id="location-heading"
+              className="text-lg font-semibold tracking-tight text-[var(--vs-text)] sm:text-xl"
+            >
+              {t.locationCard.title}
+            </h2>
+            <p className="max-w-2xl text-sm text-[var(--vs-text-secondary)]">
+              {t.locationCard.subtitle}
+            </p>
+            <p className="text-xs text-[var(--vs-text-muted)]">{t.locationCard.privacyNote}</p>
+          </div>
+
+          <div className="w-full shrink-0 space-y-3 lg:w-[410px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--vs-border)] bg-[var(--vs-surface-subtle)] px-3 py-2 text-xs">
+              <span className="font-medium text-[var(--vs-text-muted)]">
+                {t.locationCard.currentSelectionLabel}:
+              </span>
+              <span className="font-medium text-[var(--vs-text)] break-words">
+                {selectedArea ? selectedArea.label : t.locationCard.notSelectedYet}
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+              <Button
+                variant="primary"
+                onClick={onUseMyLocation}
+                disabled={isLocating || isLoadingNearby}
+                icon={<LocationPinIcon className="h-4 w-4 shrink-0" />}
+                className="w-full"
+              >
+                {isLocating ? t.controls.locating : t.controls.useMyLocation}
+              </Button>
+
+              <form onSubmit={handleSearchSubmit} className="flex flex-col gap-2 sm:flex-row">
+                <label htmlFor="city-area-search" className="sr-only">
+                  {t.controls.searchLabel}
+                </label>
+                <div className="relative min-w-0 flex-1">
+                  <SearchIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--vs-text-muted)]" />
+                  <input
+                    ref={searchInputRef}
+                    id="city-area-search"
+                    type="search"
+                    enterKeyHint="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={t.controls.searchPlaceholder}
+                    className="min-h-[44px] w-full rounded-lg border border-[var(--vs-border-strong)] bg-[var(--vs-surface)] py-2 pr-3 pl-9 text-sm text-[var(--vs-text)] placeholder:text-[var(--vs-text-muted)]"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  variant="outline"
+                  disabled={isSearching || isLoadingNearby}
+                  className="shrink-0 sm:w-auto"
+                >
+                  {isSearching ? t.controls.searching : t.controls.searchButton}
+                </Button>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
 
       {errorBanner && (
         <div
@@ -237,6 +293,12 @@ export function LocationControl({
           )}
         </div>
       )}
-    </Card>
+    </>
   );
+
+  if (compact) {
+    return <div>{controlsContent}</div>;
+  }
+
+  return <Card ariaLabelledBy="location-heading">{controlsContent}</Card>;
 }

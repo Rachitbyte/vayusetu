@@ -58,6 +58,100 @@ export const enDictionary: TranslationDictionary = {
     viewSource: "View source",
     selectStation: "View station",
     selectedStation: "Selected",
+    editPreferences: "Preferences",
+  },
+  onboarding: {
+    stepLabel: "Step",
+    ofLabel: "of",
+    optionalBadge: "Optional",
+    backButton: "Back",
+    nextButton: "Continue",
+    skipButton: "Skip",
+    finishButton: "Go to my air plan",
+    skipToDashboard: "Skip to dashboard",
+    editTitle: "Update your air preferences",
+    saveAndClose: "Save & view today",
+    interestsTitle: "What matters most to you?",
+    interestsSubtitle: "Pick all that apply so we show the most helpful actions first.",
+    interests: {
+      indoor_home: {
+        title: "Cleaner air at home",
+        hint: "Ventilation, cooking smoke, and home cooling",
+      },
+      outdoor_exercise: {
+        title: "Walking & outdoor exercise",
+        hint: "Morning walks, running, and parks",
+      },
+      daily_commute: {
+        title: "Daily commute",
+        hint: "Bus, metro, two-wheeler, or walking trips",
+      },
+      family_children: {
+        title: "Family & children's activities",
+        hint: "Outdoor play and household precautions",
+      },
+      outdoor_work: {
+        title: "Outdoor work",
+        hint: "Longer hours spent outside",
+      },
+      local_awareness: {
+        title: "Understanding local air",
+        hint: "Main local pollutant at a glance",
+      },
+    },
+    householdTitle: "Who should we keep in mind?",
+    householdSubtitle: "Choose one option to help prioritize practical precautions.",
+    householdOptions: {
+      just_me: {
+        title: "Just me",
+        hint: "Focus on personal daily plans and commute",
+      },
+      family_and_me: {
+        title: "My family and me",
+        hint: "Balanced home, commute, and shared routines",
+      },
+      children: {
+        title: "Children in my household",
+        hint: "Prioritize outdoor play and school-hour guidance",
+      },
+      older_adults: {
+        title: "Older adults in my household",
+        hint: "Prioritize gentler pacing and cleaner indoor rest",
+      },
+      everyone: {
+        title: "Everyone around me",
+        hint: "Community-friendly commute and household habits",
+      },
+    },
+    equipmentTitle: "What do you have at home?",
+    equipmentSubtitle: "We tailor home ventilation and filter reminders accurately.",
+    equipmentOptions: {
+      ac: {
+        title: "Air conditioner",
+        hint: "Includes recirculation & filter care (ordinary ACs do not filter PM2.5)",
+      },
+      purifier: {
+        title: "Air purifier",
+        hint: "HEPA sizing, room closure & filter maintenance",
+      },
+      kitchen_exhaust: {
+        title: "Kitchen chimney / exhaust",
+        hint: "Venting cooking smoke directly outdoors",
+      },
+      none: {
+        title: "None of these",
+        hint: "Zero-cost ventilation, damp mopping & source control",
+      },
+      not_sure: {
+        title: "Not sure",
+        hint: "Simple everyday home tips with no assumptions",
+      },
+    },
+    locationTitle: "Pick your location",
+    locationSubtitle:
+      "We only request browser location if you tap the button, or you can search your city.",
+    locationReadyNote: "Your station is ready. Tap below to view your 10-second air plan.",
+    locationSelectedCta: "Open my air plan",
   },
   locationCard: {
     eyebrow: "Location & Station Context",
@@ -289,6 +383,157 @@ export const enDictionary: TranslationDictionary = {
     alternativesTitle: "Other nearby monitoring stations",
     alternativesSubtitle:
       "Stations within 25 km are kept separate by source—never averaged into a single number.",
+    concise: {
+      locationPromptCompact:
+        "Tap Use my location or search your city to check live local air quality.",
+      reliabilityHeading: "Data reliability",
+      mainPollutantChip: "Main driver",
+      meanings: {
+        no_station:
+          "Choose a location above to see verified local CPCB air quality and 2–3 next steps.",
+        unavailable_aqi:
+          "Official overall AQI is currently unavailable for this monitor, so outdoor safety cannot be confirmed.",
+        unavailable_high_subindex:
+          "Overall AQI is incomplete, but at least one local pollutant reading is elevated (> 200). Take extra care outdoors.",
+        stale:
+          "The latest monitor update is over 6 hours old. Refresh or pick another nearby station before heavy outdoor plans.",
+        delayed_good:
+          "Recent station air was clean-to-satisfactory (2–6h ago); glance outside for local road dust or smoke.",
+        delayed_moderate:
+          "Recent station air was Moderately Polluted (2–6h ago); pace heavy outdoor exertion near traffic.",
+        delayed_poor:
+          "Recent station air was Poor or worse (2–6h ago). Minimize strenuous outdoor exertion and watch local haze.",
+        good: "Air quality is Good. Most outdoor exercise, walks, and home airing are comfortable.",
+        satisfactory:
+          "Air quality is Satisfactory. Normal outdoor routines work well; watch for minor discomfort if sensitive.",
+        moderate:
+          "Air is Moderately Polluted. Shorten heavy outdoor workouts near busy roads and limit traffic-facing windows.",
+        poor: "Air quality is Poor. Move hard exercise indoors, protect children and elders, and shut traffic-facing windows.",
+        very_poor:
+          "Air quality is Very Poor. Stay indoors as much as practical, keep home smoke zero, and wear an N95 outdoors.",
+        severe:
+          "Air quality is Severe. Avoid outdoor physical exertion, seal smoky gaps safely, and protect vulnerable family members.",
+      },
+      actionsHeading: "Top 3 actions for you now",
+      actionStatuses: {
+        favorable: "Go ahead",
+        caution: "Take care",
+        protect: "Protect now",
+        verify: "Check first",
+      },
+      actions: {
+        home_ac: {
+          title: "AC & window balance (ordinary AC does not filter PM2.5)",
+          byBand: {
+            good_satisfactory:
+              "Open windows briefly for fresh cross-breezes rather than running closed AC all day; wash AC dust screens periodically.",
+            moderate:
+              "Use AC recirculation inside during busy traffic peaks and wipe dust screens weekly—remember cooling alone leaves fine smoke inside.",
+            poor_severe:
+              "Keep windows shut and use interior recirculation only if cooling, keeping indoor smoke zero; ordinary ACs do not remove PM2.5.",
+            stale_or_missing:
+              "Keep AC dust screens clean and avoid leaving street-facing windows propped open until fresh outdoor AQI is verified.",
+          },
+        },
+        home_purifier: {
+          title: "HEPA purifier & room sealing",
+          byBand: {
+            good_satisfactory:
+              "Save filter life by airing rooms naturally while outdoor smoke is low; vacuum the outer pre-filter weekly.",
+            moderate:
+              "Run your purifier in occupied bedrooms or study spaces with corridor doors closed, especially during cooking or traffic peaks.",
+            poor_severe:
+              "Shut exterior doors/windows and run your HEPA purifier steadily in the bedroom or main occupied room; check pre-filters weekly.",
+            stale_or_missing:
+              "Clean your pre-filter mesh and keep bedroom doors closed when using a purifier while outdoor status is unverified.",
+          },
+        },
+        home_ventilation: {
+          title: "Home ventilation & cooking exhaust",
+          byBand: {
+            good_satisfactory:
+              "Open opposite windows briefly for 10–15 minutes to freshen indoor air, and always exhaust kitchen tadka outdoors.",
+            moderate:
+              "Air rooms only from quiet courtyard sides away from traffic smoke, and run kitchen exhaust every time you fry or cook.",
+            poor_severe:
+              "Keep main windows closed; crack only a kitchen window or exhaust fan briefly while cooking, and damp-mop floor dust instead of sweeping.",
+            stale_or_missing:
+              "Always exhaust kitchen cooking smoke straight outside and avoid burning coils or incense indoors until fresh outdoor AQI returns.",
+          },
+        },
+        outdoor_exercise: {
+          title: "Walking & outdoor workouts",
+          byBand: {
+            good_satisfactory:
+              "Great time for a brisk walk, run, or park workout away from direct vehicle tailpipe lanes.",
+            moderate:
+              "Switch heavy outdoor sprints to calmer pacing in parks, or pause immediately if throat irritation or coughing starts.",
+            poor_severe:
+              "Move brisk workouts and jogs indoors today—deep heavy breathing outdoors increases inhaled pollutant dose.",
+            stale_or_missing:
+              "Keep pace gentle or exercise indoors until a fresh local station update confirms current outdoor conditions.",
+          },
+        },
+        children_care: {
+          title: "Family, children & elders",
+          byBand: {
+            good_satisfactory:
+              "Comfortable for children's playground time and relaxed walks for older family members.",
+            moderate:
+              "Shorten intense playground running for children or elders with asthma, and rest indoors away from smoky roads.",
+            poor_severe:
+              "Keep children's active play indoors, prioritize a calm smoke-free bedroom for elders, and follow clinical asthma plans if symptoms rise.",
+            stale_or_missing:
+              "Favor supervised indoor play or calmer outdoor pauses away from dust while nearby monitor readings are unverified.",
+          },
+        },
+        commute_travel: {
+          title: "Safer lower-emission commute",
+          byBand: {
+            good_satisfactory:
+              "Walk calm neighborhood paths, cycle safely, or ride metro/bus—switching off engines at red signals > 30s.",
+            moderate:
+              "Prefer metro or closed buses over long traffic waits, batch errands into one loop, and keep an N95 mask for open scooters.",
+            poor_severe:
+              "Postpone optional trips, use enclosed metro/bus/carpools instead of unmasked walking or two-wheelers, and wear a fitted N95 mask.",
+            stale_or_missing:
+              "Prefer enclosed public transit and batch errands cleanly rather than prolonged open roadside waiting.",
+          },
+        },
+        local_pollutant_focus: {
+          title: "Main pollutant to watch",
+          byBand: {
+            good_satisfactory:
+              "Even at low levels today, staying aware of the main local pollutant helps spot traffic or afternoon changes early.",
+            moderate:
+              "Focus precautions on today's dominant pollutant—it drives the CPCB band right now.",
+            poor_severe:
+              "Today's dominant pollutant is pushing air quality into a hazardous band—pair closed rooms with N95 protection outside.",
+            stale_or_missing:
+              "Open the pollutant breakdown below once a synchronized reading loads to see what drives air quality near you.",
+          },
+        },
+      },
+      detailsHeading: "Detailed data & explanations",
+      detailsSubtitle:
+        "Optional technical readings, provenance, and full guides when you want deeper context.",
+      pollutantsSectionTitle: "Pollutant breakdown & CPCB scale (0–500)",
+      stationSectionTitle: "Monitoring station, distance, timestamp & source",
+      whySectionTitle: "Why these 3 actions & full day breakdown",
+      whyIntroLabel: "Tailored using your selections",
+      reasonBadges: {
+        interest_home_ac: "Selected Home + AC",
+        interest_home_purifier: "Selected Air Purifier",
+        interest_home: "Selected Cleaner Home Air",
+        interest_exercise: "Selected Walking / Outdoor Work",
+        interest_family: "Selected Family / Children / Elders",
+        interest_commute: "Selected Daily Commute",
+        interest_awareness: "Selected Local Air Awareness",
+        safety_priority: "High-pollution safety priority",
+        default_balanced: "Balanced daily guidance",
+      },
+      supportingHeading: "Go deeper in VayuSetu",
+    },
     plannerTitle: "Smart Air Day Planner",
     plannerSubtitle:
       "Deterministic daily recommendations from verified CPCB AQI data (no hourly forecasts or fabricated scores).",
