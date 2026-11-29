@@ -106,3 +106,19 @@
   1. Never conflate community emission reduction with personal exposure safety: open-air walking (`walk_short`) and cycling (`cycle_practical`) switch to `"avoid"` during `Poor`–`Severe` outdoor air (or when an individual sub-index exceeds `200`) and `"unverified"` when station data is stale or unavailable.
   2. Never invent emission-reduction percentages, never recommend commercial product brands, and avoid unsupported claims about individual cleaning products or indoor sprays.
   3. Everyday Action Plan (`Morning`, `During commuting`, `At work or school`, `At home`, `Evening`) stores optional today-only completion state strictly in browser `localStorage` (`vayusetu_daily_actions_v1`) with zero accounts or GPS history.
+
+## 2026-11-29 — Phase 9 Hardening (Reliability, Privacy, Security, Accessibility & Code Splitting)
+
+- **Reliability & Provider Fault Tolerance:**
+  - `src/features/air-data/airApi.ts` adds `15s` timeouts (`AbortController`), runtime payload shape checks, and error typing (`rate_limited`, `invalid_input`, `service_unavailable`, `network`); `src/app/App.tsx` adds a `10s` timeout and retry support on `/api/health`.
+  - `useAirLocation.ts` tracks failed actions (`retryLastAction`) so `LocationControl` and `TodayView` expose inline **Retry** buttons across GPS timeouts/unavailable states, failed searches, and failed refreshes.
+  - `api/_lib/stationService.ts` wraps primary and secondary provider calls in isolated `try/catch` guards so one throwing provider never blocks the fallback provider.
+- **Privacy & Security:**
+  - Outbound GPS coordinates in `airApi.ts` and echoed `query` coordinates in `stationService.ts` round to `3` decimals (`~110m`); no coordinates or personal fields are written to `localStorage`, `sessionStorage`, cookies, or server logs.
+  - `vercel.json` sets `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and `Permissions-Policy: camera=(), microphone=(), geolocation=(self)`.
+  - `api/_lib/rateLimit.ts` prioritizes `x-vercel-forwarded-for` -> `x-real-ip` -> `x-forwarded-for`; `validation.ts` enforces length caps on coordinate strings (`<= 24` chars).
+- **Accessibility & Performance:**
+  - `AboutDataDialog.tsx` implements full keyboard `Tab`/`Shift+Tab` focus trapping, focus restoration on close, and body scroll lock.
+  - Interactive mobile controls meet `44px` minimum height; `getPreferredScrollBehavior()` enforces reduced-motion compliance.
+  - Lazy-loading `IndoorAirView`, `BetterChoicesView`, `LearnView`, and `hiDictionary` (`React.lazy` + `Suspense`) reduced the initial `dist/assets/index-*.js` chunk from `562.12 kB` (`144.39 kB` gzip) to `374.32 kB` (`111.18 kB` gzip) cleanly eliminating Vite's bundle size warning.
+- **Known Limitations:** Live interactive device verification (screen readers, real GPS prompts, Hindi chunk transition on slow 3G, and desktop/tablet/mobile light/dark visuals) relies on manual live-site verification because automated test suites are disabled in Phase 9.

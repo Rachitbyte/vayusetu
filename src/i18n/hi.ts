@@ -16,6 +16,7 @@ export const hiDictionary: TranslationDictionary = {
     openAboutDialog: "डेटा स्रोत और गोपनीयता जानकारी खोलें",
     closeDialog: "संवाद बंद करें",
     backToTop: "ऊपर जाएँ",
+    loadingView: "विभाग लोड हो रहा है...",
   },
   nav: {
     today: {
@@ -1654,7 +1655,7 @@ export const hiDictionary: TranslationDictionary = {
   },
   footer: {
     promise: "वायुसेतु (VayuSetu) — गोपनीयता-प्रथम, बिना किसी नकली AQI डेटा के",
-    phaseLabel: "चरण 8: बेहतर विकल्प",
+    phaseLabel: "चरण 9: विश्वसनीयता, गोपनीयता, सुरक्षा और सुगम्यता",
     serviceLabel: "API स्थिति",
     serviceChecking: "जाँच जारी...",
     serviceOk: "ऑनलाइन",

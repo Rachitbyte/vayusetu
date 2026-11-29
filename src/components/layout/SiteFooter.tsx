@@ -1,4 +1,5 @@
 import type { TranslationDictionary } from "../../i18n/types";
+import { getPreferredScrollBehavior } from "../../lib/a11y/motion";
 import type { HealthState } from "../common/AboutDataDialog";
 import { InfoCircleIcon } from "../common/Icons";
 
@@ -10,7 +11,7 @@ interface SiteFooterProps {
 
 export function SiteFooter({ t, health, onOpenAbout }: SiteFooterProps) {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: getPreferredScrollBehavior() });
   };
 
   return (

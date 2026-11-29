@@ -10,6 +10,7 @@ import {
   type CoreCpcbPollutantCode,
 } from "../../lib/format/airFormat";
 import type { Confidence, Freshness } from "../../types/air";
+import { getPreferredScrollBehavior } from "../../lib/a11y/motion";
 import { AqiScaleBar } from "../air-quality/AqiScaleBar";
 import { HealthPrecautionsCard } from "../air-quality/HealthPrecautionsCard";
 import { LocationControl } from "../air-quality/LocationControl";
@@ -79,17 +80,22 @@ export function TodayView({ t, language, airLocation, onNavigate }: TodayViewPro
     lastSearchQuery,
     uiError,
     cooldownActive,
+    canRetryError,
     requestMyLocation,
     submitManualSearch,
     selectSearchResult,
     refreshCurrentLocation,
     selectAlternativeStation,
     clearSearchResults,
+    retryLastAction,
   } = airLocation;
 
   const focusSearchControl = () => {
     searchInputRef.current?.focus();
-    searchInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    searchInputRef.current?.scrollIntoView({
+      behavior: getPreferredScrollBehavior(),
+      block: "center",
+    });
   };
 
   const isLoading = isLocating || isLoadingNearby;
@@ -106,6 +112,8 @@ export function TodayView({ t, language, airLocation, onNavigate }: TodayViewPro
         searchResults={searchResults}
         lastSearchQuery={lastSearchQuery}
         uiError={uiError}
+        canRetryError={canRetryError}
+        onRetryError={retryLastAction}
         searchInputRef={searchInputRef}
         onUseMyLocation={() => requestMyLocation(t.locationCard.gpsLabel)}
         onSubmitSearch={(q) => void submitManualSearch(q)}
@@ -183,8 +191,8 @@ export function TodayView({ t, language, airLocation, onNavigate }: TodayViewPro
                     <p className="text-sm">{t.locationCard.apiErrors[uiError.code].body}</p>
                   </div>
                 </div>
-                {selectedArea && (
-                  <Button size="sm" variant="outline" onClick={refreshCurrentLocation}>
+                {canRetryError && (
+                  <Button size="sm" variant="outline" onClick={retryLastAction}>
                     {t.controls.retry}
                   </Button>
                 )}

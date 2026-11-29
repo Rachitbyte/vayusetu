@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { TranslationDictionary } from "../../i18n/types";
 import type { HealthResponse } from "../../types/air";
+import { Button } from "./Button";
 import { CloseIcon, InfoCircleIcon } from "./Icons";
 import { Skeleton } from "./Skeleton";
 
@@ -12,24 +13,57 @@ interface AboutDataDialogProps {
   onClose: () => void;
   t: TranslationDictionary;
   health: HealthState;
+  onRetryHealth?: () => void;
 }
 
-export function AboutDataDialog({ open, onClose, t, health }: AboutDataDialogProps) {
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+export function AboutDataDialog({ open, onClose, t, health, onRetryHealth }: AboutDataDialogProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusables = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+      ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus();
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -45,6 +79,7 @@ export function AboutDataDialog({ open, onClose, t, health }: AboutDataDialogPro
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="about-data-title"
@@ -101,7 +136,14 @@ export function AboutDataDialog({ open, onClose, t, health }: AboutDataDialogPro
               </p>
             )}
             {health.status === "error" && (
-              <p className="text-[var(--vs-red-text)]">{t.aboutModal.healthError}</p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-[var(--vs-red-text)]">{t.aboutModal.healthError}</p>
+                {onRetryHealth && (
+                  <Button size="sm" variant="outline" onClick={onRetryHealth}>
+                    {t.controls.retry}
+                  </Button>
+                )}
+              </div>
             )}
           </div>
         </div>

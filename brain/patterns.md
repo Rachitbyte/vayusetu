@@ -24,6 +24,7 @@
 - **Color + Text + Icon:** Never communicate AQI category or warning state by color alone.
 - **Bilingual safety:** Keep all critical UI text, warnings, and labels in reviewed dictionaries (`en` / `hi`), with reliable Devanagari font fallback.
 - **Decoupled recommendation logic:** Keep deterministic domain rules (such as `src/lib/planner/recommendationEngine.ts`) strictly separate from React UI components; return typed semantic state/variant keys (`PlannerActivityVariantKey`, `TimeOfDayVariantKey`, etc.) resolved at render time via `src/i18n/en.ts` and `src/i18n/hi.ts` so TypeScript enforces full EN/HI coverage.
+- **Resilient network & motion boundaries:** Every client `fetch` enforces an explicit timeout + JSON structure check + retry trigger; every modal traps keyboard focus and restores prior focus on close (`AboutDataDialog`); scroll animations respect `prefers-reduced-motion` via `getPreferredScrollBehavior()`.
 
 ## 4. Testing Conventions
 

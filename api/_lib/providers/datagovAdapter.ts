@@ -272,7 +272,7 @@ class UpstreamError extends Error {
 
 function sanitizeErrorSnippet(text: string): string {
   return text
-    .replace(/api-key=[^&\s"']+/gi, "api-key=[REDACTED]")
+    .replace(/(api-key|x-api-key|key)=[^&\s"']+/gi, "$1=[REDACTED]")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 200);

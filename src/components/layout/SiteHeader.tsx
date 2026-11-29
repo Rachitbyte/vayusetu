@@ -111,7 +111,7 @@ export function SiteHeader({
               type="button"
               aria-pressed={language === "en"}
               onClick={() => onChangeLanguage("en")}
-              className={`min-h-[38px] cursor-pointer rounded-md px-2 text-xs font-semibold transition-colors sm:px-2.5 ${
+              className={`min-h-[44px] cursor-pointer rounded-md px-2.5 text-xs font-semibold transition-colors sm:min-h-[38px] ${
                 language === "en"
                   ? "bg-[var(--vs-primary)] text-[var(--vs-on-primary)]"
                   : "text-[var(--vs-text-secondary)] hover:text-[var(--vs-text)]"
@@ -123,7 +123,7 @@ export function SiteHeader({
               type="button"
               aria-pressed={language === "hi"}
               onClick={() => onChangeLanguage("hi")}
-              className={`min-h-[38px] cursor-pointer rounded-md px-2 text-xs font-semibold transition-colors sm:px-2.5 ${
+              className={`min-h-[44px] cursor-pointer rounded-md px-2.5 text-xs font-semibold transition-colors sm:min-h-[38px] ${
                 language === "hi"
                   ? "bg-[var(--vs-primary)] text-[var(--vs-on-primary)]"
                   : "text-[var(--vs-text-secondary)] hover:text-[var(--vs-text)]"

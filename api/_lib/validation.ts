@@ -8,7 +8,9 @@ export function parseCoordinates(
 
   const trimmedLat = latParam.trim();
   const trimmedLon = lonParam.trim();
-  if (!trimmedLat || !trimmedLon) return null;
+  if (!trimmedLat || !trimmedLon || trimmedLat.length > 24 || trimmedLon.length > 24) {
+    return null;
+  }
 
   const latitude = Number(trimmedLat);
   const longitude = Number(trimmedLon);

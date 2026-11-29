@@ -83,6 +83,7 @@ export interface TranslationDictionary {
     openAboutDialog: string;
     closeDialog: string;
     backToTop: string;
+    loadingView: string;
   };
   nav: Record<NavSection, { label: string; shortLabel: string; description: string }>;
   controls: {

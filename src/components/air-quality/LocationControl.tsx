@@ -20,6 +20,8 @@ interface LocationControlProps {
   searchResults: LocationSearchItem[] | null;
   lastSearchQuery: string;
   uiError: LocationUiError;
+  canRetryError?: boolean;
+  onRetryError?: () => void;
   searchInputRef?: RefObject<HTMLInputElement | null>;
   onUseMyLocation: () => void;
   onSubmitSearch: (query: string) => void;
@@ -49,6 +51,8 @@ export function LocationControl({
   searchResults,
   lastSearchQuery,
   uiError,
+  canRetryError = false,
+  onRetryError,
   searchInputRef,
   onUseMyLocation,
   onSubmitSearch,
@@ -147,13 +151,26 @@ export function LocationControl({
       {errorBanner && (
         <div
           role="alert"
-          className="mt-4 flex items-start gap-2.5 rounded-lg border border-[var(--vs-amber-border)] bg-[var(--vs-amber-bg)] p-3 text-sm text-[var(--vs-amber-text)]"
+          className="mt-4 flex flex-wrap items-start justify-between gap-3 rounded-lg border border-[var(--vs-amber-border)] bg-[var(--vs-amber-bg)] p-3 text-sm text-[var(--vs-amber-text)]"
         >
-          <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-          <div className="min-w-0 space-y-0.5">
-            <p className="font-semibold">{errorBanner.title}</p>
-            <p>{errorBanner.body}</p>
+          <div className="flex min-w-0 flex-1 items-start gap-2.5">
+            <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+            <div className="min-w-0 space-y-0.5">
+              <p className="font-semibold">{errorBanner.title}</p>
+              <p>{errorBanner.body}</p>
+            </div>
           </div>
+          {canRetryError && onRetryError && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={onRetryError}
+              disabled={isLocating || isLoadingNearby || isSearching}
+              className="shrink-0"
+            >
+              {t.controls.retry}
+            </Button>
+          )}
         </div>
       )}
 
@@ -171,7 +188,7 @@ export function LocationControl({
             <button
               type="button"
               onClick={onClearSearchResults}
-              className="min-h-[36px] cursor-pointer rounded-md px-2 text-xs font-medium text-[var(--vs-text-secondary)] hover:bg-[var(--vs-surface)] hover:text-[var(--vs-text)]"
+              className="min-h-[44px] cursor-pointer rounded-md px-3 text-xs font-medium text-[var(--vs-text-secondary)] hover:bg-[var(--vs-surface)] hover:text-[var(--vs-text)] sm:min-h-[36px] sm:px-2"
             >
               {t.a11y.closeDialog}
             </button>

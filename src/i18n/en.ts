@@ -16,6 +16,7 @@ export const enDictionary: TranslationDictionary = {
     openAboutDialog: "Open data sources and privacy details",
     closeDialog: "Close dialog",
     backToTop: "Back to top",
+    loadingView: "Loading section...",
   },
   nav: {
     today: {
@@ -1870,7 +1871,7 @@ export const enDictionary: TranslationDictionary = {
   },
   footer: {
     promise: "VayuSetu (वायुसेतु) — Bilingual, privacy-first, zero fabricated AQI data",
-    phaseLabel: "Phase 8: Better Choices",
+    phaseLabel: "Phase 9: Reliability, Privacy, Security & Accessibility",
     serviceLabel: "API Health",
     serviceChecking: "Checking...",
     serviceOk: "Online",

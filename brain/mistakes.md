@@ -23,3 +23,8 @@ This log records bugs, provider quirks, failed approaches, root causes, and prev
 - **`data.gov.in` lacks coordinate radius search:** Unlike OpenAQ (`coordinates` + `radius<=25000`), `data.gov.in` only filters by `city`/`state`/`station`/`pollutant_id`, so coordinate lookup requires server-side caching + Haversine matching.
 - **OpenAQ v3 `/latest` cannot be converted directly into CPCB AQI:** CPCB National AQI mandates 24-hour averages (`PM2.5`, `PM10`, `NO2`, `SO2`, `NH3`, `Pb`), 8-hour averages (`CO`, `O3`), and >= 3 pollutants (including `PM2.5` or `PM10`). Instantaneous/hourly `/latest` readings must be displayed as raw concentrations with units (`µg/m³`), never labeled as Indian AQI.
 - **Unauthenticated probe results verified:** `api.data.gov.in` returned HTTP `400` (`Authorization field missing`) and `api.openaq.org/v3` returned HTTP `401` (`Unauthorized`). Multi-city coverage testing remains blocked until `DATA_GOV_IN_API_KEY` and `OPENAQ_API_KEY` are provided.
+
+### 2026-11-29 — Initial Bundle Size Growth (`> 500 kB`) & Modal / Abort Race Prevention (Phase 9)
+
+- **Bundle bloat from eager i18n + views:** Eagerly importing both EN/HI dictionaries and all 4 views pushed `vite build` output to `562.12 kB`. Switching secondary tabs (`IndoorAirView`, `BetterChoicesView`, `LearnView`) to `React.lazy` and dynamically loading `hiDictionary` when `"hi"` is active reduced the initial bundle to `374.32 kB`.
+- **Health check abort vs. timeout race:** Canceling an in-flight `/api/health` request during cleanup or retry throws `AbortError` with `controller.signal.aborted === true`. Always distinguish timeout aborts (`timedOut` flag) from manual/cleanup aborts before setting UI error states.

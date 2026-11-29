@@ -22,6 +22,16 @@ export interface SelectedLocationLabel {
   coordinates: Coordinates;
 }
 
+type RetryDescriptor =
+  | {
+      type: "nearby";
+      coords: Coordinates;
+      areaMeta: SelectedLocationLabel;
+      preferredStationId?: string;
+    }
+  | { type: "gps"; gpsDisplayLabel: string }
+  | { type: "search"; query: string };
+
 const REFRESH_COOLDOWN_MS = 30_000;
 
 export function useAirLocation() {
@@ -41,6 +51,7 @@ export function useAirLocation() {
 
   const nearbyAbortRef = useRef<AbortController | null>(null);
   const searchAbortRef = useRef<AbortController | null>(null);
+  const lastFailedActionRef = useRef<RetryDescriptor | null>(null);
 
   useEffect(() => {
     return () => {
@@ -67,6 +78,7 @@ export function useAirLocation() {
 
       try {
         const result = await fetchNearbyAir(coords.latitude, coords.longitude, controller.signal);
+        lastFailedActionRef.current = null;
         setNearbyData(result);
 
         if (preferredStationId) {
@@ -84,6 +96,12 @@ export function useAirLocation() {
       } catch (err) {
         if (err instanceof Error && err.name === "AbortError") return;
         const code = err instanceof AirApiError ? err.code : "network";
+        lastFailedActionRef.current = {
+          type: "nearby",
+          coords,
+          areaMeta,
+          preferredStationId,
+        };
         setUiError({ kind: "api", code });
       } finally {
         if (!controller.signal.aborted) {
@@ -128,6 +146,10 @@ export function useAirLocation() {
           let reason: GeolocationErrorReason = "position_unavailable";
           if (geoErr.code === geoErr.PERMISSION_DENIED) reason = "permission_denied";
           else if (geoErr.code === geoErr.TIMEOUT) reason = "timeout";
+          lastFailedActionRef.current =
+            reason === "timeout" || reason === "position_unavailable"
+              ? { type: "gps", gpsDisplayLabel }
+              : null;
           setUiError({ kind: "geo", reason });
         },
         {
@@ -167,14 +189,17 @@ export function useAirLocation() {
       ) {
         const apiCode =
           primaryStatus.status === "rate_limited" ? "rate_limited" : "service_unavailable";
+        lastFailedActionRef.current = { type: "search", query: trimmed };
         setUiError({ kind: "api", code: apiCode });
         setSearchResults(null);
         return;
       }
+      lastFailedActionRef.current = null;
       setSearchResults(response.results);
     } catch (err) {
       if (err instanceof Error && err.name === "AbortError") return;
       const code = err instanceof AirApiError ? err.code : "network";
+      lastFailedActionRef.current = { type: "search", query: trimmed };
       setUiError({ kind: "api", code });
       setSearchResults(null);
     } finally {
@@ -219,6 +244,23 @@ export function useAirLocation() {
     setLastSearchQuery("");
   }, []);
 
+  const canRetryError =
+    uiError.kind === "api" ||
+    (uiError.kind === "geo" &&
+      (uiError.reason === "timeout" || uiError.reason === "position_unavailable"));
+
+  const retryLastAction = useCallback(() => {
+    const pending = lastFailedActionRef.current;
+    if (!pending) return;
+    if (pending.type === "nearby") {
+      void loadNearbyForCoordinates(pending.coords, pending.areaMeta, pending.preferredStationId);
+    } else if (pending.type === "gps") {
+      requestMyLocation(pending.gpsDisplayLabel);
+    } else {
+      void submitManualSearch(pending.query);
+    }
+  }, [loadNearbyForCoordinates, requestMyLocation, submitManualSearch]);
+
   const activeSnapshot: AirQualitySnapshot | null =
     nearbyData?.nearbyStations.find((s) => s.station.id === activeStationId) ??
     nearbyData?.selectedStation ??
@@ -235,11 +277,13 @@ export function useAirLocation() {
     lastSearchQuery,
     uiError,
     cooldownActive,
+    canRetryError,
     requestMyLocation,
     submitManualSearch,
     selectSearchResult,
     refreshCurrentLocation,
     selectAlternativeStation,
     clearSearchResults,
+    retryLastAction,
   };
 }

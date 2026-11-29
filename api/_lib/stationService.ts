@@ -95,7 +95,21 @@ export class AirDataService {
     const fetchedAt = now.toISOString();
     const clampedRadius = Math.min(DEFAULT_MAX_RADIUS_KM, Math.max(1, maxRadiusKm));
 
-    const primaryRes = await this.primary.findNearby(coords, clampedRadius, now);
+    let primaryRes;
+    try {
+      primaryRes = await this.primary.findNearby(coords, clampedRadius, now);
+    } catch {
+      primaryRes = {
+        snapshots: [],
+        status: {
+          provider: "cpcb_datagov" as const,
+          status: "error" as const,
+          attribution: "Central Pollution Control Board (CPCB) via data.gov.in",
+          message: "Primary CPCB provider query failed unexpectedly.",
+        },
+      };
+    }
+
     const providerStatuses: ProviderStatusSummary[] = [primaryRes.status];
     let combinedCandidates = [...primaryRes.snapshots];
 
@@ -105,9 +119,18 @@ export class AirDataService {
     );
 
     if (!hasFreshClosePrimary) {
-      const secondaryRes = await this.secondary.findNearby(coords, clampedRadius, now);
-      providerStatuses.push(secondaryRes.status);
-      combinedCandidates = combinedCandidates.concat(secondaryRes.snapshots);
+      try {
+        const secondaryRes = await this.secondary.findNearby(coords, clampedRadius, now);
+        providerStatuses.push(secondaryRes.status);
+        combinedCandidates = combinedCandidates.concat(secondaryRes.snapshots);
+      } catch {
+        providerStatuses.push({
+          provider: "openaq",
+          status: "error",
+          attribution: "OpenAQ API v3",
+          message: "Secondary OpenAQ query failed unexpectedly.",
+        });
+      }
     } else {
       providerStatuses.push({
         provider: "openaq",
@@ -137,8 +160,8 @@ export class AirDataService {
     return {
       status,
       query: {
-        latitude: Math.round(coords.latitude * 10_000) / 10_000,
-        longitude: Math.round(coords.longitude * 10_000) / 10_000,
+        latitude: Math.round(coords.latitude * 1_000) / 1_000,
+        longitude: Math.round(coords.longitude * 1_000) / 1_000,
         maxRadiusKm: clampedRadius,
       },
       selectedStation,
@@ -151,14 +174,37 @@ export class AirDataService {
 
   async searchLocations(query: string, now = new Date()): Promise<AirSearchResponse> {
     const fetchedAt = now.toISOString();
-    const primaryRes = await this.primary.searchLocations(query, now);
+    let primaryRes;
+    try {
+      primaryRes = await this.primary.searchLocations(query, now);
+    } catch {
+      primaryRes = {
+        results: [],
+        status: {
+          provider: "cpcb_datagov" as const,
+          status: "error" as const,
+          attribution: "Central Pollution Control Board (CPCB) via data.gov.in",
+          message: "Primary CPCB search failed unexpectedly.",
+        },
+      };
+    }
+
     const providerStatuses: ProviderStatusSummary[] = [primaryRes.status];
     let results: LocationSearchItem[] = [...primaryRes.results];
 
     if (results.length < 5) {
-      const secondaryRes = await this.secondary.searchLocations(query, now);
-      providerStatuses.push(secondaryRes.status);
-      results = results.concat(secondaryRes.results);
+      try {
+        const secondaryRes = await this.secondary.searchLocations(query, now);
+        providerStatuses.push(secondaryRes.status);
+        results = results.concat(secondaryRes.results);
+      } catch {
+        providerStatuses.push({
+          provider: "openaq",
+          status: "error",
+          attribution: "OpenAQ API v3",
+          message: "Secondary OpenAQ search failed unexpectedly.",
+        });
+      }
     }
 
     return {

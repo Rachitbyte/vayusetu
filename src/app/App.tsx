@@ -1,18 +1,49 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { AboutDataDialog, type HealthState } from "../components/common/AboutDataDialog";
+import { Card } from "../components/common/Card";
+import { Skeleton } from "../components/common/Skeleton";
 import { MobileBottomNav } from "../components/layout/MobileBottomNav";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import { SiteHeader } from "../components/layout/SiteHeader";
-import { BetterChoicesView } from "../components/views/BetterChoicesView";
-import { IndoorAirView } from "../components/views/IndoorAirView";
-import { LearnView } from "../components/views/LearnView";
 import { TodayView } from "../components/views/TodayView";
 import { useAirLocation } from "../features/air-data/useAirLocation";
 import { usePreferences } from "../features/preferences/usePreferences";
 import { enDictionary } from "../i18n/en";
-import { hiDictionary } from "../i18n/hi";
-import type { NavSection } from "../i18n/types";
+import type { NavSection, TranslationDictionary } from "../i18n/types";
+import { getPreferredScrollBehavior } from "../lib/a11y/motion";
 import type { HealthResponse } from "../types/air";
+
+const IndoorAirView = lazy(() =>
+  import("../components/views/IndoorAirView").then((m) => ({ default: m.IndoorAirView }))
+);
+const BetterChoicesView = lazy(() =>
+  import("../components/views/BetterChoicesView").then((m) => ({ default: m.BetterChoicesView }))
+);
+const LearnView = lazy(() =>
+  import("../components/views/LearnView").then((m) => ({ default: m.LearnView }))
+);
+
+const HEALTH_TIMEOUT_MS = 10_000;
+
+function SectionLoadingFallback({ label }: { label: string }) {
+  return (
+    <Card ariaLabelledBy="section-loading-label">
+      <div className="space-y-4" aria-live="polite">
+        <p
+          id="section-loading-label"
+          className="text-sm font-medium text-[var(--vs-text-secondary)]"
+        >
+          {label}
+        </p>
+        <Skeleton className="h-24 w-full rounded-xl" />
+        <div className="grid gap-4 md:grid-cols-2">
+          <Skeleton className="h-32 w-full rounded-xl" />
+          <Skeleton className="h-32 w-full rounded-xl" />
+        </div>
+      </div>
+    </Card>
+  );
+}
 
 export function App() {
   const { language, setLanguage, theme, toggleTheme } = usePreferences();
@@ -20,11 +51,32 @@ export function App() {
   const [activeSection, setActiveSection] = useState<NavSection>("today");
   const [aboutOpen, setAboutOpen] = useState(false);
   const [health, setHealth] = useState<HealthState>({ status: "loading" });
+  const [healthAttempt, setHealthAttempt] = useState(0);
+  const [hiDict, setHiDict] = useState<TranslationDictionary | null>(null);
 
-  const t = language === "hi" ? hiDictionary : enDictionary;
+  useEffect(() => {
+    if (language !== "hi" || hiDict !== null) return;
+    let cancelled = false;
+    void import("../i18n/hi")
+      .then((mod) => {
+        if (!cancelled) setHiDict(mod.hiDictionary);
+      })
+      .catch(() => {
+        // Keep enDictionary fallback cleanly if chunk fails temporarily on poor networks.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [language, hiDict]);
 
   useEffect(() => {
     const controller = new AbortController();
+    let timedOut = false;
+
+    const timer = globalThis.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, HEALTH_TIMEOUT_MS);
 
     async function checkHealth() {
       try {
@@ -33,23 +85,39 @@ export function App() {
           setHealth({ status: "error" });
           return;
         }
-        const data = (await response.json()) as HealthResponse;
-        setHealth({ status: "ready", data });
+        const data = (await response.json()) as Partial<HealthResponse>;
+        if (data?.status !== "ok" || typeof data.version !== "string") {
+          setHealth({ status: "error" });
+          return;
+        }
+        setHealth({ status: "ready", data: data as HealthResponse });
       } catch (err) {
-        if (err instanceof Error && err.name === "AbortError") {
+        if (err instanceof Error && err.name === "AbortError" && !timedOut) {
           return;
         }
         setHealth({ status: "error" });
+      } finally {
+        globalThis.clearTimeout(timer);
       }
     }
 
     void checkHealth();
-    return () => controller.abort();
-  }, []);
+    return () => {
+      globalThis.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [healthAttempt]);
+
+  const handleRetryHealth = () => {
+    setHealth({ status: "loading" });
+    setHealthAttempt((n) => n + 1);
+  };
+
+  const t = language === "hi" && hiDict ? hiDict : enDictionary;
 
   const handleSelectSection = (section: NavSection) => {
     setActiveSection(section);
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: getPreferredScrollBehavior() });
   };
 
   return (
@@ -85,30 +153,40 @@ export function App() {
             onNavigate={handleSelectSection}
           />
         )}
-        {activeSection === "indoor" && (
-          <IndoorAirView
-            t={t}
-            language={language}
-            snapshot={airLocation.activeSnapshot}
-            onNavigateToday={() => handleSelectSection("today")}
-          />
+        {activeSection !== "today" && (
+          <Suspense fallback={<SectionLoadingFallback label={t.a11y.loadingView} />}>
+            {activeSection === "indoor" && (
+              <IndoorAirView
+                t={t}
+                language={language}
+                snapshot={airLocation.activeSnapshot}
+                onNavigateToday={() => handleSelectSection("today")}
+              />
+            )}
+            {activeSection === "choices" && (
+              <BetterChoicesView
+                t={t}
+                language={language}
+                snapshot={airLocation.activeSnapshot}
+                onNavigateToday={() => handleSelectSection("today")}
+              />
+            )}
+            {activeSection === "learn" && <LearnView t={t} />}
+          </Suspense>
         )}
-        {activeSection === "choices" && (
-          <BetterChoicesView
-            t={t}
-            language={language}
-            snapshot={airLocation.activeSnapshot}
-            onNavigateToday={() => handleSelectSection("today")}
-          />
-        )}
-        {activeSection === "learn" && <LearnView t={t} />}
       </main>
 
       <SiteFooter t={t} health={health} onOpenAbout={() => setAboutOpen(true)} />
 
       <MobileBottomNav t={t} activeSection={activeSection} onSelectSection={handleSelectSection} />
 
-      <AboutDataDialog open={aboutOpen} onClose={() => setAboutOpen(false)} t={t} health={health} />
+      <AboutDataDialog
+        open={aboutOpen}
+        onClose={() => setAboutOpen(false)}
+        t={t}
+        health={health}
+        onRetryHealth={handleRetryHealth}
+      />
     </div>
   );
 }
